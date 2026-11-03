@@ -1,0 +1,3011 @@
+OPENSTREETMAP INVENTORY
+============================================================
+FILE: /Volumes/MacSSD/Games/New Folder/1.0/map/map.osm
+SIZE: 10.24 MB
+BOUNDS: {'minlat': '56.2103300', 'minlon': '93.4507400', 'maxlat': '56.2712900', 'maxlon': '93.5836000'}
+
+OBJECT COUNTS
+------------------------------------------------------------
+node: 42,128
+way: 6,792
+relation: 109
+TOTAL: 49,029
+
+ALL TAG KEYS
+------------------------------------------------------------
+highway: 3,662 objects
+  Unique values: 20
+    footway: 1,301
+    service: 1,234
+    crossing: 302
+    path: 135
+    bus_stop: 117
+    residential: 105
+    unclassified: 98
+    track: 94
+    steps: 70
+    tertiary: 60
+    secondary: 57
+    traffic_signals: 28
+    pedestrian: 22
+    street_lamp: 13
+    services: 8
+    tertiary_link: 8
+    cycleway: 5
+    speed_camera: 2
+    secondary_link: 2
+    living_street: 1
+  Examples: crossing, traffic_signals, traffic_signals
+
+building: 2,299 objects
+  Unique values: 26
+    yes: 972
+    apartments: 462
+    house: 293
+    industrial: 140
+    detached: 65
+    garages: 64
+    service: 61
+    retail: 54
+    garage: 29
+    terrace: 27
+    commercial: 26
+    kiosk: 21
+    school: 21
+    warehouse: 13
+    dormitory: 10
+    roof: 10
+    construction: 8
+    civic: 5
+    university: 4
+    office: 4
+    greenhouse: 4
+    public: 2
+    collapsed: 1
+    hospital: 1
+    train_station: 1
+    chapel: 1
+  Examples: kiosk, kiosk, kiosk
+
+addr:street: 1,750 objects
+  Unique values: 60
+  TOP 30 VALUES:
+    Южная улица: 132
+    Ленинградский проспект: 123
+    улица Ленина: 122
+    улица 60 лет ВЛКСМ: 99
+    улица Свердлова: 94
+    проспект Курчатова: 75
+    улица Горького: 73
+    Восточная улица: 72
+    Школьная улица: 69
+    Комсомольская улица: 57
+    Горный проезд: 44
+    Октябрьская улица: 42
+    улица Андреева: 38
+    Верхняя Саянская улица: 38
+    улица Маяковского: 36
+    Советская улица: 35
+    улица Советской Армии: 35
+    улица Пушкина: 31
+    Красноярская улица: 28
+    Парковая улица: 26
+    Трудовая улица: 26
+    Линейная улица: 26
+    улица Лысенко: 25
+    улица Матросова: 24
+    улица Островского: 23
+    улица Кирова: 22
+    улица 22-го Партсъезда: 22
+    улица Королёва: 21
+    Кооперативная улица: 20
+    проезд Мира: 19
+  Examples: проспект Курчатова, улица Кирова, Советская улица
+
+addr:housenumber: 1,738 objects
+  Unique values: 379
+  TOP 30 VALUES:
+    5: 45
+    4: 44
+    3: 39
+    7: 39
+    6: 36
+    8: 36
+    9: 35
+    13: 34
+    15: 34
+    1: 33
+    10: 32
+    14: 31
+    11: 30
+    2: 29
+    20: 29
+    12: 29
+    16: 28
+    17: 27
+    23: 27
+    19: 27
+    25: 25
+    21: 25
+    26: 23
+    18: 23
+    24: 23
+    27: 20
+    32: 20
+    30: 19
+    22: 19
+    28: 18
+  Examples: 13, 26, 25
+
+name: 1,378 objects
+  Unique values: 1,011
+  TOP 30 VALUES:
+    Ozon: 19
+    Ленинградский проспект: 15
+    Байкал: 13
+    Кантат: 12
+    проспект Курчатова: 10
+    улица Андреева: 10
+    Саянская улица: 9
+    Советская улица: 8
+    улица Ленина: 8
+    Сбербанк: 7
+    Южная улица: 7
+    Школьная улица: 7
+    улица Свердлова: 7
+    улица Крупской: 7
+    Восточная улица: 7
+    Жёлтый трейл: 7
+    Мороженное: 6
+    УПП: 6
+    улица Чапаева: 6
+    Пионерский проезд: 6
+    МТС: 5
+    Красный трейл: 5
+    Пятёрочка: 4
+    Командор: 4
+    Совкомбанк: 4
+    Березовские полуфабрикаты: 4
+    ОЦП: 4
+    улица 22-го Партсъезда: 4
+    Молодёжная улица: 4
+    Волхов: 3
+  Examples: Железногорск, Котопес, Отделение связи №662980
+
+addr:city: 1,350 objects
+  Unique values: 1
+    Железногорск: 1,350
+  Examples: Железногорск, Железногорск, Железногорск
+
+addr:country: 1,200 objects
+  Unique values: 1
+    RU: 1,200
+  Examples: RU, RU, RU
+
+building:levels: 1,046 objects
+  Unique values: 12
+    1: 284
+    2: 209
+    4: 189
+    5: 162
+    9: 94
+    3: 58
+    12: 20
+    10: 19
+    7: 6
+    6: 2
+    8: 2
+    11: 1
+  Examples: 1, 4, 1
+
+amenity: 803 objects
+  Unique values: 58
+  TOP 30 VALUES:
+    parking: 165
+    waste_disposal: 84
+    payment_terminal: 78
+    atm: 63
+    waste_basket: 48
+    bench: 38
+    kindergarten: 34
+    pharmacy: 28
+    bank: 23
+    cafe: 22
+    post_box: 19
+    school: 19
+    post_office: 12
+    fuel: 12
+    hospital: 11
+    toilets: 10
+    police: 10
+    fast_food: 9
+    clock: 9
+    courthouse: 7
+    fountain: 6
+    recycling: 6
+    library: 6
+    social_facility: 6
+    restaurant: 5
+    doctors: 5
+    car_wash: 4
+    dentist: 4
+    driving_school: 4
+    music_school: 4
+  Examples: post_office, post_office, bank
+
+surface: 698 objects
+  Unique values: 12
+    asphalt: 629
+    unpaved: 20
+    concrete: 17
+    ground: 7
+    gravel: 6
+    paving_stones: 6
+    grass: 5
+    dirt: 3
+    metal: 2
+    paved: 1
+    sand: 1
+    wood: 1
+  Examples: asphalt, asphalt, asphalt
+
+bicycle: 530 objects
+  Unique values: 4
+    yes: 497
+    no: 28
+    dismount: 3
+    designated: 2
+  Examples: no, no, yes
+
+shop: 489 objects
+  Unique values: 70
+  TOP 30 VALUES:
+    convenience: 76
+    kiosk: 60
+    supermarket: 31
+    clothes: 25
+    outpost: 24
+    beauty: 21
+    chemist: 18
+    department_store: 15
+    mobile_phone: 14
+    car_repair: 13
+    alcohol: 13
+    florist: 12
+    doityourself: 10
+    furniture: 9
+    hardware: 8
+    optician: 7
+    hairdresser: 7
+    jewelry: 7
+    car: 5
+    butcher: 5
+    newsagent: 5
+    glaziery;window_blind: 5
+    electronics: 5
+    gift: 4
+    garden_centre: 4
+    mall: 4
+    variety_store: 4
+    computer: 3
+    travel_agency: 3
+    books: 3
+  Examples: pet, computer, optician
+
+opening_hours: 488 objects
+  Unique values: 235
+  TOP 30 VALUES:
+    24/7: 58
+    Mo-Su 09:00-21:00: 23
+    08:00-23:00: 22
+    08:00-22:00: 12
+    10:00-20:00: 12
+    Mo-Su 10:00-21:00: 10
+    Mo-Fr 09:00-13:00,14:00-18:00: 8
+    09:00-21:00: 8
+    Mo-Su 10:00-20:00: 8
+    09:00-22:00: 7
+    09:00-23:00: 6
+    10:00-19:00: 5
+    Mo-Fr 10:00-19:00: 5
+    Mo-Fr 10:00-20:00; Sa-Su 10:00-18:00: 5
+    08:00-24:00: 5
+    Mo-Sa 10:00-19:00: 5
+    08:00-21:00: 5
+    Mo-Su 10:00-22:00: 5
+    Mo-Fr 10:00-19:00; Sa-Su 10:00-17:00: 4
+    Mo-Fr 10:00-19:00; Sa 10:00-17:00: 4
+    09:00-20:00: 4
+    08:00-20:00: 4
+    10:00-22:00: 3
+    Mo-Fr 08:00-13:45,14:00-20:00; Sa 10:00-13:45,14:00-17:00: 3
+    Mo-Fr 10:00-14:00,15:00-19:00; Sa 10:00-17:00: 3
+    Mo-Fr 10:00-20:00; Sa-Su 10:00-19:00: 3
+    Mo-Su 10:00-19:00: 3
+    Mo-Fr 09:00-18:00; Sa 09:00-15:00: 3
+    Mo-Fr 09:00-19:00: 3
+    Mo-Fr 09:00-18:00: 3
+  Examples: 10:00-20:30, Mo-Fr 10:00-14:00,15:00-19:00; Sa 09:00-16:00, 10:00-19:00
+
+foot: 396 objects
+  Unique values: 3
+    yes: 391
+    designated: 3
+    no: 2
+  Examples: yes, yes, yes
+
+barrier: 386 objects
+  Unique values: 9
+    fence: 166
+    gate: 90
+    wall: 79
+    entrance: 27
+    block: 7
+    yes: 7
+    lift_gate: 6
+    bollard: 2
+    kissing_gate: 2
+  Examples: gate, gate, lift_gate
+
+power: 376 objects
+  Unique values: 6
+    tower: 271
+    substation: 71
+    pole: 15
+    line: 10
+    generator: 5
+    cable_distribution_cabinet: 4
+  Examples: tower, tower, tower
+
+wheelchair: 371 objects
+  Unique values: 4
+    no: 302
+    yes: 56
+    limited: 12
+    notes=yes: 1
+  Examples: no, no, no
+
+landuse: 363 objects
+  Unique values: 14
+    grass: 165
+    garages: 67
+    forest: 58
+    residential: 29
+    industrial: 16
+    allotments: 9
+    village_green: 5
+    cemetery: 3
+    landfill: 3
+    recreation_ground: 2
+    greenhouse_horticulture: 2
+    construction: 2
+    military: 1
+    railway: 1
+  Examples: garages, garages, garages
+
+source: 325 objects
+  Unique values: 6
+    rosreestr: 299
+    Bing: 19
+    GPS: 3
+    http://ombudsmankk.ru/: 2
+    kasservice: 1
+    cadastre: 1
+  Examples: rosreestr, rosreestr, rosreestr
+
+crossing: 324 objects
+  Unique values: 5
+    uncontrolled: 218
+    traffic_signals: 58
+    unmarked: 38
+    marked: 5
+    no: 5
+  Examples: traffic_signals, traffic_signals, traffic_signals
+
+phone: 318 objects
+  Unique values: 307
+  TOP 30 VALUES:
+    +7 3919 739260: 2
+    +7 391 2718983: 2
+    +7 800 5500500: 2
+    +7 3919 769500: 2
+    +7 3919 746252: 2
+    +7 3919 754433: 2
+    +7 3919 742096;+7 3919 748560: 2
+    +73919708686: 2
+    +79832019168: 2
+    +7 3919 762400: 2
+    +7 3919 720152: 2
+    +7 3919 749598: 1
+    +7 3919 762110: 1
+    +7 3919 740276: 1
+    +7 3919 740240: 1
+    +7 3919 729235: 1
+    +7 3919 770123: 1
+    +7 3919 725552;+7 3919 759444: 1
+    +7 3919 721601;+7 3919 751691: 1
+    +7 3919 720072: 1
+    +7 3919 756386: 1
+    +7 391 2771390-855: 1
+    +7 3919 770247: 1
+    +7 3919 726079: 1
+    +7 3919 722012: 1
+    +7 3919 752445: 1
+    +7 3919 746351;+7 3919 746625: 1
+    +7 3919 740824;+7 3919 740825: 1
+    +7 3919 759417;+7 913 5706022: 1
+    +7 3919 752514: 1
+  Examples: +7 3919 749598, +7 3919 762110, +7 3919 740276
+
+fixme: 314 objects
+  Unique values: 9
+    yes: 296
+    continue: 8
+    3 магазина, дубликаты?: 3
+    official_name: 2
+    name=: 1
+    В здании или открытого типа?: 1
+    add proper tags:игрушки , Настольные игры, подарки: 1
+    check adress: 1
+    Правильное название official_name: 1
+  Examples: name=, yes, yes
+
+website: 291 objects
+  Unique values: 224
+  TOP 30 VALUES:
+    https://www.sm-komandor.ru/: 6
+    http://www.ovd26.ru: 6
+    https://gelgor.krk.sudrf.ru/: 5
+    https://bibligor.ru/: 5
+    http://kb51.ru/: 5
+    https://russianpost.ru/: 4
+    https://www.sberbank.ru/: 4
+    https://www.meridian-k26.ru/: 4
+    https://www.eniseymed.ru/: 4
+    https://www.admk26.ru/o_gorode/cam: 3
+    https://krasyar.ru/: 3
+    http://www.eurostyle26.ru/: 3
+    http://kraspivo.ru/postavshhiki-i-proizvoditeli/zheleznogorskoe-pivo/: 3
+    http://www.it.krskstate.ru/term: 3
+    http://www.sch180.nichost.ru/: 3
+    https://foto-colibri.ru/: 2
+    https://www.soglasie.ru/: 2
+    http://www.krasnoyarsk.sibir.rt.ru/: 2
+    https://www.goragentstvo.ru/: 2
+    https://admk26.ru/prochee/pfr: 2
+    https://sovcombank.ru/: 2
+    https://apteka-sia.ru/: 2
+    https://kras.megafon.ru/: 2
+    https://www.k26.ru/: 2
+    https://www.grscompany.com/: 2
+    http://www.nadejdamco.ru/: 2
+    http://vk.com/club30661299: 2
+    http://www.cge51.ru/: 2
+    http://www.globus-sib.ru/: 2
+    https://alieparusa64.ucoz.ru/: 2
+  Examples: https://russianpost.ru/, https://zheleznogorsk.positronica.ru/, https://russianpost.ru/
+
+emergency: 276 objects
+  Unique values: 2
+    fire_hydrant: 275
+    phone: 1
+  Examples: phone, fire_hydrant, fire_hydrant
+
+living_street: 258 objects
+  Unique values: 1
+    yes: 258
+  Examples: yes, yes, yes
+
+footway: 219 objects
+  Unique values: 3
+    sidewalk: 123
+    crossing: 95
+    steps: 1
+  Examples: sidewalk, sidewalk, sidewalk
+
+brand: 211 objects
+  Unique values: 44
+    krasplat: 55
+    Сбербанк: 31
+    Ozon: 16
+    kasservice: 14
+    Газпромбанк: 13
+    ВТБ: 8
+    citypay: 6
+    Альфа-Банк: 5
+    Пятёрочка: 4
+    Совкомбанк: 4
+    Промсвязьбанк: 4
+    Т-Банк: 4
+    Красный Яр: 3
+    Командор: 3
+    СДЭК: 3
+    Согласие: 2
+    585 Золотой: 2
+    Мегафон: 2
+    Росбанк: 2
+    DNS: 2
+    Л'Этуаль: 2
+    Спортмастер: 2
+    Инвитро: 2
+    Фасоль: 2
+    Перекрёсток: 1
+    Теремок: 1
+    Эльдорадо: 1
+    svyaznoy: 1
+    Связной: 1
+    Gloria Jeans: 1
+    Шатура: 1
+    Мелодия здоровья: 1
+    Samsung: 1
+    Yves Rocher: 1
+    Галамарт: 1
+    Билайн: 1
+    DHL: 1
+    Lada: 1
+    Wildberries: 1
+    ЧебурекМи: 1
+    Авито: 1
+    Додо Пицца: 1
+    Цветочный салон Мак: 1
+    Виктория: 1
+  Examples: Сбербанк, Красный Яр, Пятёрочка
+
+operator: 208 objects
+  Unique values: 65
+  TOP 30 VALUES:
+    ПАО Сбербанк: 32
+    АО "Почта России": 27
+    Банк ГПБ (АО): 12
+    Балтийский: 6
+    Банк ВТБ (ПАО): 6
+    Полиция России: 6
+    УЖТ ГХК: 6
+    ПАО РОСБАНК: 5
+    АО "Альфа-Банк": 5
+    Березовские полуфабрикаты: 5
+    Центральная аптека №51: 4
+    ЕнисейМед: 4
+    Центральная городская библиотека им. М. Горького: 4
+    АО «ТБанк»: 4
+    ГХК: 4
+    Совкомбанк: 3
+    правительство Красноярского края: 3
+    РОСА: 3
+    Клиническая больница №51 ФМБА России: 3
+    МП ПАТП: 3
+    Экодом: 2
+    Сиблек: 2
+    Командор: 2
+    "Азиатско-Тихоокеанский Банк" (АО): 2
+    Ростелеком: 2
+    Сан Саныч: 2
+    Городское Агентство Недвижимости: 2
+    ПАО "Совкомбанк": 2
+    Аптека СИА: 2
+    telepay: 2
+  Examples: АО "Почта России", АО "Почта России", ПАО Сбербанк
+
+natural: 175 objects
+  Unique values: 12
+    wood: 82
+    grassland: 24
+    water: 19
+    wetland: 17
+    scrub: 13
+    tree: 6
+    tree_row: 5
+    beach: 3
+    bare_rock: 2
+    shingle: 2
+    rock: 1
+    cliff: 1
+  Examples: tree, tree, rock
+
+oneway: 172 objects
+  Unique values: 2
+    yes: 93
+    no: 79
+  Examples: yes, yes, yes
+
+ref: 166 objects
+  Unique values: 132
+  TOP 30 VALUES:
+    289-290: 9
+    3: 6
+    2: 4
+    1: 4
+    4: 4
+    5: 3
+    9: 3
+    10: 3
+    110: 2
+    7: 2
+    1325: 2
+    11: 2
+    13: 2
+    8-800-200-3912: 2
+    662980: 1
+    662978: 1
+    7701/015: 1
+    662970: 1
+    90877: 1
+    7701/02: 1
+    J045069: 1
+    0880: 1
+    57: 1
+    32: 1
+    844: 1
+    1182: 1
+    1018: 1
+    26: 1
+    389060: 1
+    891: 1
+  Examples: 662980, 662978, 7701/015
+
+leisure: 158 objects
+  Unique values: 14
+    playground: 63
+    pitch: 47
+    sports_centre: 14
+    sauna: 8
+    fitness_station: 8
+    dance: 4
+    stadium: 4
+    marina: 2
+    park: 2
+    track: 2
+    garden: 1
+    ice_rink: 1
+    resort: 1
+    common: 1
+  Examples: sauna, sauna, sauna
+
+access: 155 objects
+  Unique values: 6
+    no: 60
+    private: 46
+    yes: 29
+    customers: 17
+    destination: 2
+    permissive: 1
+  Examples: private, yes, yes
+
+addr:postcode: 143 objects
+  Unique values: 5
+    662978: 95
+    662980: 30
+    662971: 11
+    662970: 4
+    662972: 3
+  Examples: 662971, 662978, 662978
+
+lanes: 143 objects
+  Unique values: 3
+    2: 130
+    1: 10
+    4: 3
+  Examples: 2, 2, 2
+
+contact:website: 135 objects
+  Unique values: 53
+  TOP 30 VALUES:
+    https://www.sberbank.ru/: 24
+    https://www.gazprombank.ru/: 12
+    https://www.ozon.ru: 11
+    https://www.ozon.ru/: 7
+    https://www.rosbank.ru/: 6
+    https://www.vtb.ru/: 6
+    https://alfabank.ru: 5
+    https://sovcombank.ru/: 4
+    https://www.tbank.ru/: 4
+    https://rosaflowers24.ru/: 3
+    https://mts.ru: 3
+    https://www.atb.su/: 2
+    https://www.585zolotoy.ru: 2
+    https://www.psbank.ru/: 2
+    https://www.vtb.ru: 2
+    https://www.dns-shop.ru/: 2
+    https://www.cdek.ru/: 2
+    https://www.invitro.ru/: 2
+    https://boxberry.ru: 2
+    https://www.admk26.ru: 1
+    https://5ka.ru: 1
+    https://www.azs-opti.ru: 1
+    https://krsk-sbit.ru: 1
+    https://www.united.ru/: 1
+    https://www.eldorado.ru/: 1
+    http://krascavs.ru/: 1
+    https://www.gloria-jeans.ru/: 1
+    https://www.klimat124.ru/: 1
+    https://втормет24.рф: 1
+    https://www.yves-rocher.ru/: 1
+  Examples: https://www.admk26.ru, https://5ka.ru, https://www.azs-opti.ru
+
+brand:wikidata: 133 objects
+  Unique values: 39
+    Q205012: 31
+    Q2365235: 16
+    Q1924338: 12
+    Q1549389: 8
+    Q1377835: 5
+    Q1768969: 4
+    Q4426566: 4
+    Q649100: 4
+    Q4457878: 4
+    Q125516493: 3
+    Q61876152: 3
+    Q28665980: 3
+    Q4426689: 2
+    Q4031865: 2
+    Q1720713: 2
+    Q1119857: 2
+    Q4036922: 2
+    Q18400706: 2
+    Q4438176: 2
+    Q4200546: 2
+    Q132005368: 2
+    Q1684639: 1
+    Q4455593: 1
+    Q4531492: 1
+    Q65371: 1
+    Q4139985: 1
+    Q126596908: 1
+    Q110278680: 1
+    Q20718: 1
+    Q1477321: 1
+    Q109852014: 1
+    Q402880: 1
+    Q489815: 1
+    Q35676: 1
+    Q24933714: 1
+    Q129419587: 1
+    Q4034642: 1
+    Q61949318: 1
+    Q4111046: 1
+  Examples: Q205012, Q125516493, Q1768969
+
+contact:phone: 127 objects
+  Unique values: 55
+  TOP 30 VALUES:
+    +7 800 5555550: 24
+    +7 495 2321000: 18
+    +7 800 1000701: 12
+    +7 800 1002424: 7
+    +7 800 2500890: 5
+    +7 800 7008822: 4
+    +7 800 7758888: 2
+    +7 800 5555585: 2
+    +7 800 2006696: 2
+    +7 495 7873333;+7 800 3330303: 2
+    +7 905 9756000;+7 913 5583193: 2
+    +7 800 2003630: 2
+    +7 800 1000006: 2
+    +7 800 2348000: 2
+    +7 3919 765615: 1
+    +7 800 5555505: 1
+    +7 800 7005151: 1
+    +7 391 9746843;+7 800 7002457: 1
+    +7 800 2009700: 1
+    +7 495 7888878: 1
+    +7 800 2502525: 1
+    +7 391 2666999;+7 391 9722027: 1
+    +7 3919 739343: 1
+    +7 800 5058282: 1
+    +7 913 5075148: 1
+    +7 800 7707999: 1
+    +7 800 2001327;+7 908 0197063: 1
+    +7 902 9418822: 1
+    +7 391 9743340;+7 391 9753878;+7 913 5585755: 1
+    +7 391 9743340;+7 391 9749440;+7 391 9753878;+7 913 5585755: 1
+  Examples: +7 3919 765615, +7 800 5555505, +7 800 7005151
+
+email: 122 objects
+  Unique values: 116
+  TOP 30 VALUES:
+    ddrk@k26.ru: 3
+    office@gts.k26.ru: 2
+    dou64@cdo.atomlink.ru;NVR@cdo.atomlink.ru: 2
+    e-commerce@sportmaster.ru: 2
+    info@sm-komandor.ru: 2
+    Zgel1@geograftur.ru: 1
+    mail@alfabank.ru: 1
+    295rvb@mail.ru: 1
+    podium50450@yandex.ru: 1
+    zheleznogorsk@sfo.rosinv.ru: 1
+    krpzhelezn@krp.ru: 1
+    sokm@k26.ru: 1
+    info@goragentstvo.ru: 1
+    tpo2931@rambler.ru: 1
+    informnews@mail.ru: 1
+    spasskievorota@mail.ru: 1
+    vladimir-chepizhenko@rambler.ru: 1
+    kms-gelezn@mail.ru: 1
+    Shop.Zheleznogorsk.Sibgor@dns-shop.ru: 1
+    ihp26@mail.ru: 1
+    a-travel-a@mail.ru: 1
+    support@atomlink.ru: 1
+    vash_office@mail.ru: 1
+    virgo-v@yandex.ru: 1
+    zakaz@ikea-dostavka.ru: 1
+    zaim292-0000k26@mail.ru: 1
+    kreol-occ@qip.ru: 1
+    makarova.nad@mail.ru: 1
+    promalp@mail333.com: 1
+    svn@samy.ru: 1
+  Examples: Zgel1@geograftur.ru, mail@alfabank.ru, 295rvb@mail.ru
+
+public_transport: 120 objects
+  Unique values: 3
+    platform: 117
+    station: 2
+    stop_position: 1
+  Examples: platform, platform, platform
+
+bus: 119 objects
+  Unique values: 1
+    yes: 119
+  Examples: yes, yes, yes
+
+type: 116 objects
+  Unique values: 6
+    multipolygon: 89
+    restriction: 16
+    heat: 4
+    route: 4
+    boundary: 2
+    art: 1
+  Examples: art, multipolygon, heat
+
+name:en: 104 objects
+  Unique values: 47
+    Kurchatov Street: 10
+    Lenin Street: 8
+    Sberbank: 7
+    Sverdlov Street: 7
+    Chapaev Street: 6
+    Pyaterochka: 4
+    Sovcom Bank: 4
+    Krasny Yar: 3
+    Kirov Street: 3
+    Gorky Street: 3
+    Zheleznogorsk: 2
+    Soglasie: 2
+    585 Zolotoy: 2
+    MegaFon: 2
+    Promsvyazbank: 2
+    VTB Bank: 2
+    DNS: 2
+    Sportmaster: 2
+    Invitro: 2
+    Fasol: 2
+    Baykal: 2
+    School 91: 2
+    Lenin: 1
+    Alfa-Bank: 1
+    Teremok: 1
+    Gazprombank: 1
+    Svyaznoy: 1
+    Shatura: 1
+    Yacht Club: 1
+    Segun: 1
+    Absolem: 1
+    Beeline: 1
+    Zdravcity: 1
+    Lada Dеталь: 1
+    Avito: 1
+    Dodo Pizza: 1
+    House of Culture: 1
+    Rosbank: 1
+    Satellite Communications Center: 1
+    Central Park: 1
+    Lesnaya: 1
+    Head office AO ISS: 1
+    School No. 91: 1
+    Lenin Square: 1
+    Izba Rock: 1
+    Krasnoyarsk Krai: 1
+    Closed administrative-territorial formation of Zheleznogorsk: 1
+  Examples: Zheleznogorsk, Sberbank, Krasny Yar
+
+brand:ru: 100 objects
+  Unique values: 25
+    Сбербанк: 31
+    Газпромбанк: 12
+    ВТБ: 8
+    Альфа-Банк: 5
+    Пятёрочка: 4
+    Совкомбанк: 4
+    Промсвязьбанк: 4
+    Т-Банк: 4
+    Красный Яр: 3
+    Командор: 3
+    Согласие: 2
+    585 Золотой: 2
+    Мегафон: 2
+    Росбанк: 2
+    ДНС: 2
+    Спортмастер: 2
+    Фасоль: 2
+    Перекрёсток: 1
+    Теремок: 1
+    Связной: 1
+    Шатура: 1
+    Билайн: 1
+    Лада: 1
+    Авито: 1
+    Додо Пицца: 1
+  Examples: Сбербанк, Красный Яр, Пятёрочка
+
+brand:en: 99 objects
+  Unique values: 24
+    Sberbank: 31
+    Gazprombank: 12
+    VTB Bank: 8
+    Alfa-Bank: 5
+    Pyaterochka: 4
+    Sovcom Bank: 4
+    Promsvyazbank: 4
+    T-Bank: 4
+    Krasny Yar: 3
+    Komandor: 3
+    Soglasie: 2
+    585 Zolotoy: 2
+    MegaFon: 2
+    Rosbank: 2
+    DNS: 2
+    Sportmaster: 2
+    Fasol: 2
+    Perekryostok: 1
+    Teremok: 1
+    Svyaznoy: 1
+    Shatura: 1
+    Beeline: 1
+    Lada: 1
+    Dodo Pizza: 1
+  Examples: Sberbank, Krasny Yar, Pyaterochka
+
+name:ru: 98 objects
+  Unique values: 42
+    проспект Курчатова: 10
+    улица Ленина: 8
+    Сбербанк: 7
+    улица Свердлова: 7
+    улица Чапаева: 6
+    Пятёрочка: 4
+    Совкомбанк: 4
+    Красный Яр: 3
+    улица Кирова: 3
+    улица Горького: 3
+    Железногорск: 2
+    Согласие: 2
+    585 Золотой: 2
+    Мегафон: 2
+    Промсвязьбанк: 2
+    ВТБ: 2
+    ДНС: 2
+    Спортмастер: 2
+    Инвитро: 2
+    Фасоль: 2
+    Байкал: 2
+    Ленин: 1
+    Альфа-Банк: 1
+    Теремок: 1
+    Газпромбанк: 1
+    Связной: 1
+    Шатура: 1
+    Яхт-клуб: 1
+    Филиал АО "Спутниковая система"Гонец": 1
+    ООО ОКБ КИПиА: 1
+    Билайн: 1
+    Лада Деталь: 1
+    Додо Пицца: 1
+    улица Генерала Царевского: 1
+    Дом Культуры: 1
+    Росбанк: 1
+    Центральный парк: 1
+    Площадь Ленина: 1
+    Скальник «‎Изба»‎: 1
+    Красноярский край: 1
+    ЗАТО Железногорск: 1
+    Ленинградский пляж: 1
+  Examples: Железногорск, Сбербанк, Красный Яр
+
+payment:notes: 85 objects
+  Unique values: 2
+    yes: 83
+    no: 2
+  Examples: yes, yes, yes
+
+office: 84 objects
+  Unique values: 15
+    government: 29
+    telecommunication: 14
+    insurance: 9
+    lawyer: 6
+    estate_agent: 5
+    research: 4
+    travel_agent: 4
+    accountant: 3
+    company: 3
+    newspaper: 2
+    energy_supplier: 1
+    ngo: 1
+    logistics: 1
+    advertising_agency: 1
+    architect: 1
+  Examples: government, energy_supplier, insurance
+
+operator:wikidata: 83 objects
+  Unique values: 8
+    Q1502763: 27
+    Q205012: 24
+    Q1924338: 11
+    Q1549389: 8
+    Q1188211: 6
+    Q1377835: 4
+    Q649100: 2
+    Q1119857: 1
+  Examples: Q1502763, Q1502763, Q1502763
+
+sidewalk: 80 objects
+  Unique values: 2
+    both: 79
+    right: 1
+  Examples: both, both, both
+
+level: 78 objects
+  Unique values: 7
+    0: 25
+    1: 20
+    2: 15
+    -1: 14
+    4: 2
+    5: 1
+    3: 1
+  Examples: -1, 0, -1
+
+payment:cash: 77 objects
+  Unique values: 1
+    yes: 77
+  Examples: yes, yes, yes
+
+payment:mastercard: 68 objects
+  Unique values: 2
+    yes: 65
+    no: 3
+  Examples: yes, yes, yes
+
+payment:visa: 68 objects
+  Unique values: 2
+    yes: 65
+    no: 3
+  Examples: yes, yes, yes
+
+service: 67 objects
+  Unique values: 8
+    parking_aisle: 32
+    driveway: 16
+    spur: 10
+    yard: 3
+    video_rental: 2
+    siding: 2
+    alley: 1
+    drive-through: 1
+  Examples: video_rental, video_rental, parking_aisle
+
+sport: 65 objects
+  Unique values: 23
+    soccer: 15
+    basketball: 9
+    fitness: 8
+    multi: 5
+    tennis: 4
+    athletics: 3
+    volleyball: 3
+    hockey: 2
+    ice_hockey: 2
+    billiards: 1
+    boxing: 1
+    swimming: 1
+    soccer;athletics;ice_skating: 1
+    10pin: 1
+    multi;basketball;volleyball;soccer;boxing;judo;tennis: 1
+    multi;gymnastics;fitness;soccer;gorodki;basketball;volleyball;tennis;table_tennis: 1
+    billiard;swimming;athletics: 1
+    karting: 1
+    running: 1
+    skiing: 1
+    table_tennis: 1
+    beachvolleyball: 1
+    cycling;running: 1
+  Examples: athletics, billiards, athletics
+
+man_made: 64 objects
+  Unique values: 12
+    pipeline: 12
+    surveillance: 11
+    pier: 8
+    chimney: 7
+    tower: 6
+    storage_tank: 6
+    mast: 4
+    street_cabinet: 3
+    water_works: 2
+    wastewater_plant: 2
+    planter: 2
+    works: 1
+  Examples: surveillance, surveillance, surveillance
+
+maxspeed: 62 objects
+  Unique values: 4
+    60: 35
+    40: 25
+    30: 1
+    5: 1
+  Examples: 60, 60, 60
+
+location: 60 objects
+  Unique values: 4
+    indoor: 57
+    overground: 1
+    outdoor: 1
+    underground: 1
+  Examples: indoor, indoor, indoor
+
+voltage: 59 objects
+  Unique values: 6
+    fixme: 40
+    110000: 15
+    3000: 1
+    400: 1
+    320: 1
+    6300: 1
+  Examples: fixme, 110000, 110000
+
+bench: 58 objects
+  Unique values: 1
+    yes: 58
+  Examples: yes, yes, yes
+
+fee: 55 objects
+  Unique values: 2
+    no: 50
+    yes: 5
+  Examples: no, no, no
+
+description: 51 objects
+  Unique values: 38
+    общеразвивающего вида с приоритетным осуществлением деятельности по познавательно-речевому направлению развития детей: 6
+    комбинированного вида: 4
+    Терминал электронного правительства Красноярского края: 3
+    общеразвивающего вида с приоритетным осуществлением физического и социально-нравственного направлений развития воспитанников: 2
+    общеразвивающего вида с приоритетным осуществлением деятельности по физическому направлению развития детей: 2
+    компенсирующего вида: 2
+    Ночью темно: 1
+    Худ. В. А. Григорьев. Открытие: 1978 г.: 1
+    Филиал №2 (Пригородный): 1
+    Худ. А. И. Козьмин. Открытие: 01.09.1982 г.: 1
+    Стела с горельефом и мемориальной доской в память об А. Г. Андрееве, одном из первостроителей города, начальнике Управления строительства.: 1
+    Дополнительный офис нашей компании. Рассполагается на втором этаже Центральной гостиницы. Здесь вам окажут помощь при подборе необходимого вам жилья или продаже. Так же вам помогут снять или сдать ваше жилье.: 1
+    Главный офис нашей компании. Вход со стороны ул. Королева. Отдельное крыльцо. Здесь вам окажут полный спектр услуг, связанных с рынком недвижимости.: 1
+    Точка общественного питания: 1
+    Отдел взаимодействия со страхователями и взыскания задолженности, отдел персонифицированного учёта: 1
+    мини-офис: 1
+    Служба продаж: 1
+    Студия семейного кино: 1
+    кундалини йога: 1
+    фитнес йога: 1
+    Бутылка-0.5р.: 1
+    Железногорский: 1
+    4 спортивных зала, раздевалки и душевые общей площадью 625 кв. м: 1
+    Новогодняя Елка: 1
+    Отделение дзюдо располагается в специализированном спортивном зале площадью 235 кв. м. Отделение греко-римской борьбы раполагается в специализированном спортивном зале площадью 145 кв.м: 1
+    общеразвивающего вида с приоретерным осуществлением деятельности по познавательно-речевому направлению развития детей: 1
+    общеразвивающего вида с приоритетным осуществлением деятельности по познавательно – речевому направлению развития детей: 1
+    для малосемейных: 1
+    Творческо-производственная база: 1
+    Филиал №6: 1
+    общеразвивающего вида с приоритетным осуществлением деятельности по художественно-эстетическому направлению развития детей: 1
+    Юр. лица: 1
+    Подъезд к Лодочной станции: 1
+    АЯН - 80 коп.: 1
+    для детей раннего возраста: 1
+    Это гать через болото. Местами доски уже сгнили, передвижение возможно, но затруднено. В весенний период, вероятно, невозможно.: 1
+    Маршрут №1: АСТ -> Микрорайон №2А -> Дом Быта -> АСТ: 1
+    Маршрут №9: АСТ -> Дом Быта -> Микрорайон №2А -> АСТ: 1
+  Examples: Ночью темно, Худ. В. А. Григорьев. Открытие: 1978 г., Филиал №2 (Пригородный)
+
+parking: 50 objects
+  Unique values: 3
+    surface: 47
+    lane: 2
+    street_side: 1
+  Examples: surface, surface, surface
+
+crossing:markings: 49 objects
+  Unique values: 3
+    no: 35
+    zebra: 8
+    yes: 6
+  Examples: no, no, no
+
+parking:condition: 48 objects
+  Unique values: 1
+    residents: 48
+  Examples: residents, residents, residents
+
+backrest: 44 objects
+  Unique values: 2
+    yes: 41
+    no: 3
+  Examples: yes, yes, yes
+
+material: 44 objects
+  Unique values: 4
+    wood: 31
+    concrete: 9
+    brick: 2
+    stone: 2
+  Examples: wood, wood, wood
+
+name:etymology:wikidata: 44 objects
+  Unique values: 11
+    Q1394: 8
+    Q298384: 7
+    Q215637: 7
+    Q333236: 6
+    Q166073: 4
+    Q207682: 3
+    Q12706: 3
+    Q7200: 2
+    Q132964: 2
+    Q42976: 1
+    Q5685: 1
+  Examples: Q42976, Q207682, Q207682
+
+healthcare: 41 objects
+  Unique values: 8
+    pharmacy: 19
+    hospital: 11
+    doctor: 3
+    alternative: 2
+    dentist: 2
+    laboratory: 2
+    centre: 1
+    birthing_centre: 1
+  Examples: pharmacy, pharmacy, pharmacy
+
+shelter: 41 objects
+  Unique values: 2
+    yes: 38
+    no: 3
+  Examples: yes, yes, yes
+
+entrance: 40 objects
+  Unique values: 4
+    staircase: 32
+    main: 5
+    service: 2
+    secondary: 1
+  Examples: main, secondary, main
+
+contact:vk: 38 objects
+  Unique values: 19
+    https://vk.com/ozon: 8
+    https://vk.com/alfabank: 4
+    https://vk.com/tbank/: 4
+    https://vk.com/pyaterochka: 3
+    https://vk.com/rosa_zheleznogorsk: 3
+    https://vk.com/vtb: 2
+    https://vk.com/dnsstore: 2
+    https://vk.com/public212278387: 1
+    https://vk.com/eldorado_stores: 1
+    https://vk.com/id376702599: 1
+    https://vk.com/more_zhele: 1
+    https://vk.com/club192609546: 1
+    https://vk.com/soglasie_sk: 1
+    https://vk.com/etot_mir24: 1
+    https://vk.com/invitro: 1
+    kofevarka24: 1
+    zdravcity: 1
+    https://vk.com/dodo: 1
+    https://vk.com/raskleika.reklama: 1
+  Examples: https://vk.com/public212278387, https://vk.com/pyaterochka, https://vk.com/eldorado_stores
+
+alt_name: 38 objects
+  Unique values: 32
+    Магазин №30: 3
+    Управление Промышленных Предприятий: 2
+    ДНС: 2
+    GRS: 2
+    Красноярск-26: 2
+    ЖЕЛЕЗНОГОРСК 10: 1
+    ЖЕЛЕЗНОГОРСК 8: 1
+    ЖЕЛЕЗНОГОРСК: 1
+    Пятерочка: 1
+    Балтийский: 1
+    ЖЕЛЕЗНОГОРСК 2: 1
+    ЖЕЛЕЗНОГОРСК 1: 1
+    Ревякина Ирина Геннадьевна: 1
+    ЖЕЛЕЗНОГОРСК 7: 1
+    Киоск №89: 1
+    Мира 25: 1
+    Урал: 1
+    Сибирский федеральный университет: 1
+    Дворец культуры имени 40-летия Октября: 1
+    Спартак: 1
+    Орбита: 1
+    Заозерный: 1
+    Детская Школа Искусств имени М.П.Мусоргского: 1
+    Специальное управление ФПС № 2 МЧС России: 1
+    Магазин №155: 1
+    Магазин №170: 1
+    ЖЕЛЕЗНОГОРСК 6: 1
+    Ангара: 1
+    Киоск №49: 1
+    Павильон №100: 1
+    ЖК «Рябиновый»: 1
+    Гимназия №96 им В.П. Астафьева: 1
+  Examples: ЖЕЛЕЗНОГОРСК 10, ЖЕЛЕЗНОГОРСК 8, ЖЕЛЕЗНОГОРСК
+
+railway: 36 objects
+  Unique values: 6
+    rail: 20
+    level_crossing: 8
+    crossing: 4
+    station: 2
+    buffer_stop: 1
+    disused: 1
+  Examples: level_crossing, level_crossing, level_crossing
+
+lit: 36 objects
+  Unique values: 2
+    yes: 23
+    no: 13
+  Examples: yes, yes, yes
+
+contact:email: 34 objects
+  Unique values: 30
+    585@zolotoy.ru: 2
+    info@vtb.ru: 2
+    office@kras.sgmk.ru: 2
+    info@invitro.ru: 2
+    kancel@admk26.krskcit.ru: 1
+    vopros@5ka.ru: 1
+    opti-info@yandex.ru: 1
+    kanz@es.krasnoyarsk.ru: 1
+    customer@eldorado.ru: 1
+    Help@gloria-jeans.ru: 1
+    Kharchev.s@dns-shop.ru: 1
+    denis_pavlov_1980@list.ru: 1
+    info@psbank.ru: 1
+    klimat120@mail.ru: 1
+    280-74-41@bk.ru: 1
+    contact@yves-rocher.ru: 1
+    kya.zheleznogorsk@baby-club.ru: 1
+    serg-9567-ru2010@mail.ru: 1
+    BormovaGN@ugsk.ru: 1
+    reklama@liniilubvi.ru: 1
+    fr074-direktor@galamart.ru: 1
+    as.hrapova@cdek.ru: 1
+    yu.kursinov@cdek.ru: 1
+    shop@beeline.ru: 1
+    ruwebcustomer@dhl.ru: 1
+    bzaim2014@mail.ru: 1
+    krasnoyarsk@pecom.ru: 1
+    feedback@dodopizza.com: 1
+    k.kaiumov@cdek.ru: 1
+    info@audionika.ru: 1
+  Examples: kancel@admk26.krskcit.ru, vopros@5ka.ru, opti-info@yandex.ru
+
+bin: 32 objects
+  Unique values: 1
+    yes: 32
+  Examples: yes, yes, yes
+
+waterway: 32 objects
+  Unique values: 3
+    river: 23
+    stream: 8
+    ditch: 1
+  Examples: river, river, river
+
+layer: 31 objects
+  Unique values: 2
+    1: 22
+    -1: 9
+  Examples: 1, -1, 1
+
+addr:door: 29 objects
+  Unique values: 27
+    3-07: 2
+    25: 2
+    43: 1
+    69: 1
+    14: 1
+    3-01: 1
+    1: 1
+    227: 1
+    500: 1
+    166: 1
+    2-08: 1
+    311: 1
+    2-09: 1
+    3-92: 1
+    55: 1
+    3-19: 1
+    1-16: 1
+    206: 1
+    1-6: 1
+    4-11: 1
+    15: 1
+    3-08: 1
+    3-12: 1
+    503: 1
+    304: 1
+    40: 1
+    223: 1
+  Examples: 43, 69, 14
+
+tunnel: 27 objects
+  Unique values: 3
+    building_passage: 16
+    culvert: 9
+    yes: 2
+  Examples: yes, yes, building_passage
+
+official_name: 26 objects
+  Unique values: 24
+    Муниципальное казенное образовательное учреждение средняя общеобразовательная школа № 101 с углубленным изучением математики и информатики: 2
+    Школа №91. начальные классы: 2
+    ИП Савельев: 1
+    Сектор № 3 "Судебно-экспертное учреждение федеральной противопожарной службы № 93 "Испытательная пожарная лаборатория" Министерства Российской Федерации по делам гражданской обороны, чрезвычайным ситуациям и ликвидации последствий стихийных бедствий": 1
+    Управление по делам гражданской обороны, чрезвычайным ситуациям и режима ЗАТО Железногорск: 1
+    Центр управления в кризисных ситуациях Сибирского регионального центра по делам гражданской обороны, чрезвычайным ситуациям и ликвидации последствий стихийных бедствий: 1
+    ОО "Железногорский" Филиала № 5440 Банка ВТБ (ПАО): 1
+    ИП Катков В.Н.: 1
+    Федеральная служба Российской Федерации по контролю за оборотом наркотиков. Железногорский межрайонный отдел: 1
+    Железногорский территориальный отдел агентства ЗАГС Красноярского края: 1
+    Родильный дом: 1
+    Сибирский институт проектирования предприятий машиностроения: 1
+    Специальное управление федеральной противопожарной службы № 2 Министерства Российской Федерации по делам гражданской обороны, чрезвычайным ситуациям и ликвидации последствий стихийных бедствий: 1
+    КГБОУ КШИ «Норильский кадетский корпус»: 1
+    Отдел УФСБ РФ по Красноярскому краю в г. Железногорске: 1
+    Муниципальное образовательное учреждение дополнительного образования детей Дворец творчества детей и молодежи: 1
+    Столовая №15 Заря: 1
+    Инспекция Федеральной налоговой службы по г.Железногорску Красноярского края: 1
+    Водолазно-спасательная станция: 1
+    Муниципальное образовательное учреждение средняя общеобразовательная школа № 91: 1
+    Детский сад - ясли №40 "Медвежонок": 1
+    Красноярский край: 1
+    Муниципальное бюджетное общеобразовательное учреждение "Лицей №102 имени академика Михаила Фёдоровича Решетнёва": 1
+    Муниципальное образовательное учреждение средняя общеобразовательная школа № 106 с углубленным изучением математики и физики: 1
+  Examples: ИП Савельев, Сектор № 3 "Судебно-экспертное учреждение федеральной противопожарной службы № 93 "Испытательная пожарная лаборатория" Министерства Российской Федерации по делам гражданской обороны, чрезвычайным ситуациям и ликвидации последствий стихийных бедствий", Управление по делам гражданской обороны, чрезвычайным ситуациям и режима ЗАТО Железногорск
+
+colour: 26 objects
+  Unique values: 1
+    brown: 26
+  Examples: brown, brown, brown
+
+incline: 25 objects
+  Unique values: 2
+    up: 19
+    down: 6
+  Examples: up, down, down
+
+dispensing: 21 objects
+  Unique values: 2
+    no: 12
+    yes: 9
+  Examples: no, no, yes
+
+tourism: 21 objects
+  Unique values: 8
+    information: 6
+    attraction: 4
+    hotel: 3
+    museum: 2
+    picnic_site: 2
+    zoo: 2
+    viewpoint: 1
+    camp_site: 1
+  Examples: museum, information, information
+
+historic: 20 objects
+  Unique values: 1
+    memorial: 20
+  Examples: memorial, memorial, memorial
+
+building:facade:colour: 20 objects
+  Unique values: 5
+    #5eff00: 7
+    #fbff7f: 7
+    #00fff: 3
+    #ffdede: 2
+    #00FFFF: 1
+  Examples: #00fff, #00fff, #00FFFF
+
+brand:wikipedia: 19 objects
+  Unique values: 7
+    ru:Ozon.ru: 8
+    ru:Т-Банк: 4
+    DNS (сеть магазинов): 2
+    ru:СДЭК: 2
+    ru:Пятёрочка: 1
+    ru:Альфа-банк: 1
+    ru:Согласие (компания): 1
+  Examples: ru:Пятёрочка, ru:Альфа-банк, DNS (сеть магазинов)
+
+collection_times: 19 objects
+  Unique values: 17
+    Mo-Fr 17:00; Sa 18:25: 2
+    Mo-Fr 09:00; Sa 09:00: 2
+    Mo-Fr 17:50; Sa 19:15: 1
+    Mo-Fr 17:20; Sa 18:40: 1
+    Mo-Fr 17:15; Sa 18:40: 1
+    Mo-Fr 16:45; Sa 18:10: 1
+    Mo-Fr 18:00; Sa 19:20: 1
+    Mo-Fr 17:55; Sa 19:20: 1
+    Mo-Fr 17:25; Sa 18:45: 1
+    Mo-Fr 17:10; Sa 18:35: 1
+    Mo-Fr 16:00; Sa 19:25: 1
+    Mo-Fr 17:05; Sa 18:30: 1
+    Mo-Fr 16:50; Sa 18:15: 1
+    Mo-Fr 17:25; Sa 18:50: 1
+    Mo-Fr 17:50; Sa 19:10: 1
+    Mo-Fr 17:55; Sa 19:15: 1
+    Mo-Fr 16:45; Sa 18:05: 1
+  Examples: Mo-Fr 17:50; Sa 19:15, Mo-Fr 17:20; Sa 18:40, Mo-Fr 17:15; Sa 18:40
+
+contact:instagram: 19 objects
+  Unique values: 10
+    https://www.instagram.com/ozonru: 8
+    https://instagram.com/rosa_zheleznogorsk: 3
+    https://instagram.com/eldorado_stores: 1
+    https://www.instagram.com/bulka_.bakery/: 1
+    https://instagram.com/vash.climat: 1
+    https://instagram.com/more_zhele: 1
+    https://www.instagram.com/babyclub.zheleznogorsk/: 1
+    https://www.instagram.com/sk_soglasie/: 1
+    https://www.instagram.com/etot_mir24/: 1
+    https://www.instagram.com/dodopizza: 1
+  Examples: https://instagram.com/eldorado_stores, https://www.instagram.com/bulka_.bakery/, https://instagram.com/vash.climat
+
+capacity: 19 objects
+  Unique values: 10
+    8: 5
+    20: 4
+    5: 3
+    12: 1
+    4: 1
+    80: 1
+    6: 1
+    10: 1
+    2: 1
+    19: 1
+  Examples: 12, 4, 80
+
+motorcar: 18 objects
+  Unique values: 1
+    yes: 18
+  Examples: yes, yes, yes
+
+abandoned: 18 objects
+  Unique values: 1
+    yes: 18
+  Examples: yes, yes, yes
+
+ford: 18 objects
+  Unique values: 1
+    yes: 18
+  Examples: yes, yes, yes
+
+bridge: 18 objects
+  Unique values: 1
+    yes: 18
+  Examples: yes, yes, yes
+
+contact:facebook: 17 objects
+  Unique values: 8
+    https://www.facebook.com/ozon.ru: 8
+    https://www.facebook.com/vtbgroup: 2
+    https://www.facebook.com/dnsshop: 2
+    https://www.facebook.com/pyaterochka: 1
+    https://www.facebook.com/Eldorado.Stores: 1
+    https://facebook.com/babyclubru: 1
+    https://www.facebook.com/soglasie.sk: 1
+    https://www.facebook.com/dodopizza/: 1
+  Examples: https://www.facebook.com/pyaterochka, https://www.facebook.com/Eldorado.Stores, https://www.facebook.com/vtbgroup
+
+contact:twitter: 17 objects
+  Unique values: 5
+    https://twitter.com/Ozon_ru: 8
+    https://twitter.com/tbank_ru/: 4
+    https://twitter.com/vtb: 2
+    https://twitter.com/dnsshop: 2
+    https://twitter.com/soglasie_sk: 1
+  Examples: https://twitter.com/vtb, https://twitter.com/dnsshop, https://twitter.com/vtb
+
+supervised: 16 objects
+  Unique values: 2
+    no: 15
+    yes: 1
+  Examples: yes, no, no
+
+area: 16 objects
+  Unique values: 1
+    yes: 16
+  Examples: yes, yes, yes
+
+residential: 16 objects
+  Unique values: 3
+    rural: 9
+    urban: 6
+    apartments: 1
+  Examples: urban, rural, rural
+
+restriction: 16 objects
+  Unique values: 5
+    no_left_turn: 7
+    no_straight_on: 3
+    no_right_turn: 2
+    no_u_turn: 2
+    only_straight_on: 2
+  Examples: no_left_turn, no_right_turn, no_left_turn
+
+drive_through: 15 objects
+  Unique values: 1
+    no: 15
+  Examples: no, no, no
+
+note: 14 objects
+  Unique values: 5
+    http://wiki.openstreetmap.org/wiki/RU:ВикиПроект_Россия/ЗАТО_и_другие_зоны_со_строгим_контролем: 10
+    Численность населения ниже 90000 - явно не сити: 1
+    узнать часы работы, на двери другие написаны: 1
+    ТП-41 РУ-04кВ ТР-Р 2 320кВА: 1
+    по данным Notes снесено: 1
+  Examples: Численность населения ниже 90000 - явно не сити, http://wiki.openstreetmap.org/wiki/RU:ВикиПроект_Россия/ЗАТО_и_другие_зоны_со_строгим_контролем, http://wiki.openstreetmap.org/wiki/RU:ВикиПроект_Россия/ЗАТО_и_другие_зоны_со_строгим_контролем
+
+disused: 14 objects
+  Unique values: 1
+    yes: 14
+  Examples: yes, yes, yes
+
+park_ride: 14 objects
+  Unique values: 2
+    no: 13
+    bus: 1
+  Examples: no, bus, no
+
+internet_access: 13 objects
+  Unique values: 3
+    wlan: 10
+    no: 2
+    terminal: 1
+  Examples: wlan, wlan, no
+
+width: 13 objects
+  Unique values: 6
+    3: 4
+    1: 3
+    2: 3
+    0.5: 1
+    4: 1
+    0.3: 1
+  Examples: 0.5, 1, 4
+
+wetland: 13 objects
+  Unique values: 3
+    swamp: 9
+    marsh: 3
+    fen: 1
+  Examples: swamp, fen, swamp
+
+clothes: 12 objects
+  Unique values: 7
+    women;underwear: 3
+    women: 2
+    men: 2
+    denim: 2
+    hats: 1
+    wedding: 1
+    children;women: 1
+  Examples: women;underwear, women;underwear, hats
+
+gvr:code: 12 objects
+  Unique values: 1
+    17010300512216100021203: 12
+  Examples: 17010300512216100021203, 17010300512216100021203, 17010300512216100021203
+
+surveillance: 11 objects
+  Unique values: 2
+    outdoor: 7
+    public: 4
+  Examples: public, public, public
+
+leaf_type: 11 objects
+  Unique values: 2
+    mixed: 7
+    needleleaved: 4
+  Examples: needleleaved, mixed, mixed
+
+place: 10 objects
+  Unique values: 5
+    allotments: 4
+    town: 2
+    square: 2
+    village: 1
+    neighbourhood: 1
+  Examples: town, allotments, square
+
+cuisine: 10 objects
+  Unique values: 7
+    coffee_shop: 3
+    sushi: 2
+    crepe;russian: 1
+    mexican: 1
+    german;kebab: 1
+    coffee_shop;international: 1
+    pizza: 1
+  Examples: coffee_shop, crepe;russian, sushi
+
+craft: 10 objects
+  Unique values: 8
+    computer: 3
+    clockmaker: 1
+    shoemaker: 1
+    roofer: 1
+    printing: 1
+    pottery: 1
+    sawmill: 1
+    yes: 1
+  Examples: clockmaker, computer, shoemaker
+
+tower:type: 10 objects
+  Unique values: 1
+    communication: 10
+  Examples: communication, communication, communication
+
+covered: 10 objects
+  Unique values: 1
+    yes: 10
+  Examples: yes, yes, yes
+
+gauge: 10 objects
+  Unique values: 1
+    1520: 10
+  Examples: 1520, 1520, 1520
+
+height: 10 objects
+  Unique values: 5
+    2: 4
+    4: 3
+    8: 1
+    12: 1
+    6: 1
+  Examples: 8, 2, 2
+
+branch: 9 objects
+  Unique values: 5
+    Восточно-Сибирский банк: 4
+    Городские аптеки: 2
+    №7701 Физ лица: 1
+    1: 1
+    О: 1
+  Examples: Восточно-Сибирский банк, Городские аптеки, Восточно-Сибирский банк
+
+contact:youtube: 9 objects
+  Unique values: 5
+    https://www.youtube.com/channel/UC42Djx5cN5-A9b15lDGgVPw: 3
+    https://www.youtube.com/user/vtbgroup: 2
+    https://www.youtube.com/c/DNSSHOPvideo: 2
+    https://www.youtube.com/user/eldoradovideo: 1
+    https://www.youtube.com/channel/UCV2qMrP5Q5joEpmsB6yVaBw: 1
+  Examples: https://www.youtube.com/channel/UC42Djx5cN5-A9b15lDGgVPw, https://www.youtube.com/user/eldoradovideo, https://www.youtube.com/user/vtbgroup
+
+display: 9 objects
+  Unique values: 2
+    digital: 8
+    analog: 1
+  Examples: digital, analog, digital
+
+visibility: 9 objects
+  Unique values: 3
+    house: 4
+    street: 4
+    area: 1
+  Examples: house, area, street
+
+check_date: 9 objects
+  Unique values: 1
+    2022-05-03: 9
+  Examples: 2022-05-03, 2022-05-03, 2022-05-03
+
+wires: 9 objects
+  Unique values: 1
+    double: 9
+  Examples: double, double, double
+
+contact:telegram: 8 objects
+  Unique values: 3
+    https://t.me/tbank/: 4
+    https://t.me/tspyaterochka: 3
+    adm_zheleznogorsk: 1
+  Examples: adm_zheleznogorsk, https://t.me/tspyaterochka, https://t.me/tspyaterochka
+
+old_name: 8 objects
+  Unique values: 8
+    Красноярск-26: 1
+    Снежинка: 1
+    Лесной: 1
+    Кулинария №49: 1
+    Восход: 1
+    Елочка: 1
+    Кинотеатр Родина: 1
+    Солнышко: 1
+  Examples: Красноярск-26, Снежинка, Лесной
+
+atm: 8 objects
+  Unique values: 2
+    yes: 7
+    no: 1
+  Examples: yes, yes, no
+
+horse: 8 objects
+  Unique values: 2
+    yes: 4
+    no: 4
+  Examples: yes, yes, yes
+
+motorcycle: 8 objects
+  Unique values: 1
+    yes: 8
+  Examples: yes, yes, yes
+
+traffic_calming: 8 objects
+  Unique values: 3
+    bump: 4
+    hump: 3
+    table: 1
+  Examples: hump, hump, table
+
+support: 8 objects
+  Unique values: 1
+    wall_mounted: 8
+  Examples: wall_mounted, wall_mounted, wall_mounted
+
+line_attachment: 8 objects
+  Unique values: 1
+    anchor: 8
+  Examples: anchor, anchor, anchor
+
+contact:ok: 7 objects
+  Unique values: 4
+    https://ok.ru/tbank/: 4
+    https://ok.ru/pyaterochka: 1
+    https://ok.ru/eldorado.stores: 1
+    https://ok.ru/342515500019: 1
+  Examples: https://ok.ru/pyaterochka, https://ok.ru/eldorado.stores, https://ok.ru/342515500019
+
+thermometer: 7 objects
+  Unique values: 2
+    yes: 6
+    no: 1
+  Examples: yes, yes, yes
+
+seats: 7 objects
+  Unique values: 2
+    5: 6
+    3: 1
+  Examples: 5, 5, 5
+
+substation: 7 objects
+  Unique values: 1
+    minor_distribution: 7
+  Examples: minor_distribution, minor_distribution, minor_distribution
+
+fence_type: 7 objects
+  Unique values: 3
+    chain_link: 5
+    barbed_wire: 1
+    pole: 1
+  Examples: barbed_wire, chain_link, chain_link
+
+route: 7 objects
+  Unique values: 2
+    bus: 4
+    piste: 3
+  Examples: piste, piste, piste
+
+addr:region: 6 objects
+  Unique values: 1
+    Красноярский край: 6
+  Examples: Красноярский край, Красноярский край, Красноярский край
+
+name:de: 6 objects
+  Unique values: 5
+    Schelesnogorsk: 2
+    Stadterbauer: 1
+    Städtische Kläranlage: 1
+    Region Krasnojarsk: 1
+    Geschlossenes administrativ-territoriales Gebilde Schelesnogorsk: 1
+  Examples: Schelesnogorsk, Stadterbauer, Städtische Kläranlage
+
+noexit: 6 objects
+  Unique values: 1
+    yes: 6
+  Examples: yes, yes, yes
+
+operator:en: 6 objects
+  Unique values: 1
+    Police of Russia: 6
+  Examples: Police of Russia, Police of Russia, Police of Russia
+
+operator:ru: 6 objects
+  Unique values: 1
+    Полиция России: 6
+  Examples: Полиция России, Полиция России, Полиция России
+
+training: 6 objects
+  Unique values: 2
+    music: 5
+    theatre: 1
+  Examples: music, music, theatre
+
+social_facility:for: 6 objects
+  Unique values: 4
+    senior;disabled: 3
+    juvenile: 1
+    orphan: 1
+    mental_health;drug_addicted: 1
+  Examples: juvenile, senior;disabled, orphan
+
+electrified: 6 objects
+  Unique values: 2
+    no: 5
+    contact_line: 1
+  Examples: no, contact_line, no
+
+usage: 6 objects
+  Unique values: 1
+    industrial: 6
+  Examples: industrial, industrial, industrial
+
+building:facade:material: 6 objects
+  Unique values: 1
+    brick: 6
+  Examples: brick, brick, brick
+
+tracktype: 6 objects
+  Unique values: 2
+    grade4: 3
+    grade5: 3
+  Examples: grade4, grade4, grade4
+
+name:ja: 5 objects
+  Unique values: 4
+    ジェレズノゴルスク: 2
+    サヤンスキー: 1
+    クラスノヤルスク地方: 1
+    ジェレズノゴルスク閉鎖行政地域: 1
+  Examples: ジェレズノゴルスク, サヤンスキー, クラスノヤルスク地方
+
+tactile_paving: 5 objects
+  Unique values: 2
+    yes: 3
+    no: 2
+  Examples: no, no, yes
+
+kerb: 5 objects
+  Unique values: 2
+    flush: 3
+    no: 2
+  Examples: flush, flush, flush
+
+government: 5 objects
+  Unique values: 4
+    pension_fund: 2
+    prosecutor: 1
+    register_office: 1
+    social_welfare: 1
+  Examples: pension_fund, prosecutor, register_office
+
+payment:credit_cards: 5 objects
+  Unique values: 1
+    yes: 5
+  Examples: yes, yes, yes
+
+recycling_type: 5 objects
+  Unique values: 1
+    centre: 5
+  Examples: centre, centre, centre
+
+social_facility: 5 objects
+  Unique values: 2
+    group_home: 3
+    outreach: 2
+  Examples: outreach, group_home, group_home
+
+information: 5 objects
+  Unique values: 2
+    terminal: 3
+    board: 2
+  Examples: board, terminal, terminal
+
+attraction: 5 objects
+  Unique values: 3
+    carousel: 3
+    big_wheel: 1
+    amusement_ride: 1
+  Examples: big_wheel, carousel, amusement_ride
+
+communication:mobile_phone: 5 objects
+  Unique values: 1
+    yes: 5
+  Examples: yes, yes, yes
+
+cables: 5 objects
+  Unique values: 2
+    6: 3
+    3: 2
+  Examples: 3, 6, 6
+
+smoothness: 5 objects
+  Unique values: 3
+    excellent: 2
+    bad: 2
+    impassable: 1
+  Examples: excellent, excellent, bad
+
+water: 5 objects
+  Unique values: 3
+    river: 3
+    pond: 1
+    lake: 1
+  Examples: pond, river, lake
+
+building:part: 5 objects
+  Unique values: 1
+    yes: 5
+  Examples: yes, yes, yes
+
+name:uk: 4 objects
+  Unique values: 3
+    Желєзногорськ: 2
+    Красноярський край: 1
+    ЗАТЕ Железногорск: 1
+  Examples: Желєзногорськ, Красноярський край, ЗАТЕ Железногорск
+
+smoking: 4 objects
+  Unique values: 2
+    no: 3
+    yes: 1
+  Examples: yes, no, no
+
+fire_hydrant:type: 4 objects
+  Unique values: 1
+    underground: 4
+  Examples: underground, underground, underground
+
+date: 4 objects
+  Unique values: 2
+    no: 3
+    yes: 1
+  Examples: no, yes, no
+
+lawyer: 4 objects
+  Unique values: 1
+    notary: 4
+  Examples: notary, notary, notary
+
+recycling:glass_bottles: 4 objects
+  Unique values: 1
+    yes: 4
+  Examples: yes, yes, yes
+
+short_name: 4 objects
+  Unique values: 4
+    МКУ "ЦСПСиД": 1
+    Мак: 1
+    СЮТ: 1
+    МБУК ЦГДБ им.А.П.Гайдара: 1
+  Examples: МКУ "ЦСПСиД", Мак, СЮТ
+
+motor_vehicle: 4 objects
+  Unique values: 2
+    no: 3
+    yes: 1
+  Examples: yes, no, no
+
+emergency:exit: 4 objects
+  Unique values: 1
+    yes: 4
+  Examples: yes, yes, yes
+
+memorial: 4 objects
+  Unique values: 3
+    statue: 2
+    war_memorial: 1
+    person: 1
+  Examples: war_memorial, statue, person
+
+shelter_type: 4 objects
+  Unique values: 2
+    gazebo: 2
+    picnic_shelter: 2
+  Examples: gazebo, gazebo, picnic_shelter
+
+payment:debit_cards: 4 objects
+  Unique values: 1
+    yes: 4
+  Examples: yes, yes, yes
+
+currency:CNY: 4 objects
+  Unique values: 2
+    yes: 3
+    no: 1
+  Examples: yes, yes, yes
+
+currency:EUR: 4 objects
+  Unique values: 1
+    yes: 4
+  Examples: yes, yes, yes
+
+currency:RUB: 4 objects
+  Unique values: 1
+    yes: 4
+  Examples: yes, yes, yes
+
+currency:USD: 4 objects
+  Unique values: 2
+    yes: 3
+    no: 1
+  Examples: yes, yes, yes
+
+junction: 4 objects
+  Unique values: 1
+    roundabout: 4
+  Examples: roundabout, roundabout, roundabout
+
+segregated: 4 objects
+  Unique values: 1
+    no: 4
+  Examples: no, no, no
+
+name:fr: 3 objects
+  Unique values: 2
+    Jeleznogorsk: 2
+    Kraï de Krasnoïarsk: 1
+  Examples: Jeleznogorsk, Kraï de Krasnoïarsk, Jeleznogorsk
+
+start_date: 3 objects
+  Unique values: 3
+    1950: 1
+    2026: 1
+    2018-12-20: 1
+  Examples: 1950, 2026, 2018-12-20
+
+wikidata: 3 objects
+  Unique values: 3
+    Q135869: 1
+    Q6563: 1
+    Q18407843: 1
+  Examples: Q135869, Q6563, Q18407843
+
+wikipedia: 3 objects
+  Unique values: 3
+    ru:Железногорск (Красноярский край): 1
+    ru:Красноярский край: 1
+    ru:Железногорск (ЗАТО): 1
+  Examples: ru:Железногорск (Красноярский край), ru:Красноярский край, ru:Железногорск (ЗАТО)
+
+internet_access:fee: 3 objects
+  Unique values: 2
+    yes: 2
+    no: 1
+  Examples: yes, yes, no
+
+contact:whatsapp: 3 objects
+  Unique values: 1
+    https://api.whatsapp.com/send/?phone=79865555505&text&type=phone_number&app_absent=0: 3
+  Examples: https://api.whatsapp.com/send/?phone=79865555505&text&type=phone_number&app_absent=0, https://api.whatsapp.com/send/?phone=79865555505&text&type=phone_number&app_absent=0, https://api.whatsapp.com/send/?phone=79865555505&text&type=phone_number&app_absent=0
+
+not:brand:wikidata: 3 objects
+  Unique values: 3
+    Q4111046: 1
+    Q4426566: 1
+    Q1924338: 1
+  Examples: Q4111046, Q4426566, Q1924338
+
+takeaway: 3 objects
+  Unique values: 1
+    yes: 3
+  Examples: yes, yes, yes
+
+vending: 3 objects
+  Unique values: 1
+    drinks: 3
+  Examples: drinks, drinks, drinks
+
+license_classes: 3 objects
+  Unique values: 2
+    B: 2
+    A;B;C;D;E: 1
+  Examples: B, B, A;B;C;D;E
+
+religion: 3 objects
+  Unique values: 2
+    christian: 2
+    muslim: 1
+  Examples: christian, christian, muslim
+
+military: 3 objects
+  Unique values: 2
+    checkpoint: 2
+    office: 1
+  Examples: office, checkpoint, checkpoint
+
+leaf_cycle: 3 objects
+  Unique values: 2
+    mixed: 2
+    evergreen: 1
+  Examples: evergreen, mixed, mixed
+
+cutting: 3 objects
+  Unique values: 1
+    no: 3
+  Examples: no, no, no
+
+circuits: 3 objects
+  Unique values: 2
+    2: 2
+    1: 1
+  Examples: 1, 2, 2
+
+substance: 3 objects
+  Unique values: 1
+    heat: 3
+  Examples: heat, heat, heat
+
+capacity:disabled: 3 objects
+  Unique values: 1
+    no: 3
+  Examples: no, no, no
+
+trail_visibility: 3 objects
+  Unique values: 2
+    excellent: 2
+    bad: 1
+  Examples: excellent, excellent, bad
+
+piste:difficulty: 3 objects
+  Unique values: 1
+    easy: 3
+  Examples: easy, easy, easy
+
+piste:grooming: 3 objects
+  Unique values: 1
+    classic: 3
+  Examples: classic, classic, classic
+
+piste:type: 3 objects
+  Unique values: 1
+    downhill: 3
+  Examples: downhill, downhill, downhill
+
+name:be: 2 objects
+  Unique values: 2
+    Жалезнагорск: 1
+    Краснаярскі край: 1
+  Examples: Жалезнагорск, Краснаярскі край
+
+name:ca: 2 objects
+  Unique values: 2
+    Jeleznogorsk: 1
+    Territori de Krasnoiarsk: 1
+  Examples: Jeleznogorsk, Territori de Krasnoiarsk
+
+name:cs: 2 objects
+  Unique values: 2
+    Železnogorsk: 1
+    Krasnojarský kraj: 1
+  Examples: Železnogorsk, Krasnojarský kraj
+
+name:es: 2 objects
+  Unique values: 2
+    Zheleznogorsk: 1
+    Krai de Krasnoyarsk: 1
+  Examples: Zheleznogorsk, Krai de Krasnoyarsk
+
+name:fi: 2 objects
+  Unique values: 2
+    Železnogorsk: 1
+    Krasnojarskin aluepiiri: 1
+  Examples: Železnogorsk, Krasnojarskin aluepiiri
+
+name:hr: 2 objects
+  Unique values: 2
+    Željeznogorsk: 1
+    Krasnojarski kraj: 1
+  Examples: Željeznogorsk, Krasnojarski kraj
+
+name:hu: 2 objects
+  Unique values: 2
+    Zseleznogorszk: 1
+    Krasznojarszki határterület: 1
+  Examples: Zseleznogorszk, Krasznojarszki határterület
+
+name:nl: 2 objects
+  Unique values: 2
+    Zjeleznogorsk: 1
+    Kraj Krasnojarsk: 1
+  Examples: Zjeleznogorsk, Kraj Krasnojarsk
+
+name:pl: 2 objects
+  Unique values: 2
+    Żeleznogorsk: 1
+    Kraj Krasnojarski: 1
+  Examples: Żeleznogorsk, Kraj Krasnojarski
+
+name:sv: 2 objects
+  Unique values: 2
+    Zjeleznogorsk: 1
+    Krasnojarsk kraj: 1
+  Examples: Zjeleznogorsk, Krasnojarsk kraj
+
+name:zh: 2 objects
+  Unique values: 2
+    热列兹诺戈尔斯克: 1
+    克拉斯诺亚尔斯克边疆区: 1
+  Examples: 热列兹诺戈尔斯克, 克拉斯诺亚尔斯克边疆区
+
+official_status: 2 objects
+  Unique values: 2
+    ru:город: 1
+    ru:ЗАТО: 1
+  Examples: ru:город, ru:ЗАТО
+
+population: 2 objects
+  Unique values: 2
+    82723: 1
+    2837988: 1
+  Examples: 82723, 2837988
+
+image: 2 objects
+  Unique values: 2
+    http://109.196.208.59:8093/stream.flv: 1
+    http://mpkbu.ru/static/logo.png: 1
+  Examples: http://109.196.208.59:8093/stream.flv, http://mpkbu.ru/static/logo.png
+
+fire_hydrant:diameter: 2 objects
+  Unique values: 1
+    150: 2
+  Examples: 150, 150
+
+barometer: 2 objects
+  Unique values: 2
+    no: 1
+    yes: 1
+  Examples: no, yes
+
+payment:contactless: 2 objects
+  Unique values: 1
+    yes: 2
+  Examples: yes, yes
+
+bic: 2 objects
+  Unique values: 1
+    VTBRRUMM: 2
+  Examples: VTBRRUMM, VTBRRUMM
+
+operator:wikipedia: 2 objects
+  Unique values: 1
+    ru:Банк ВТБ: 2
+  Examples: ru:Банк ВТБ, ru:Банк ВТБ
+
+healthcare:speciality: 2 objects
+  Unique values: 2
+    haematology: 1
+    dentist: 1
+  Examples: haematology, dentist
+
+dance:teaching: 2 objects
+  Unique values: 1
+    yes: 2
+  Examples: yes, yes
+
+board_type: 2 objects
+  Unique values: 2
+    notice: 1
+    board: 1
+  Examples: notice, board
+
+check_date:crossing: 2 objects
+  Unique values: 1
+    2023-10-28: 2
+  Examples: 2023-10-28, 2023-10-28
+
+fax: 2 objects
+  Unique values: 2
+    +73919746307: 1
+    +73919733531: 1
+  Examples: +73919746307, +73919733531
+
+bicycle_parking: 2 objects
+  Unique values: 2
+    stands: 1
+    yes: 1
+  Examples: stands, yes
+
+crossing:barrier: 2 objects
+  Unique values: 1
+    no: 2
+  Examples: no, no
+
+club: 2 objects
+  Unique values: 2
+    computer: 1
+    sport: 1
+  Examples: computer, sport
+
+building:flats: 2 objects
+  Unique values: 2
+    54: 1
+    78: 1
+  Examples: 54, 78
+
+fuel:octane_92: 2 objects
+  Unique values: 1
+    yes: 2
+  Examples: yes, yes
+
+fuel:octane_95: 2 objects
+  Unique values: 1
+    yes: 2
+  Examples: yes, yes
+
+generator:method: 2 objects
+  Unique values: 1
+    combustion: 2
+  Examples: combustion, combustion
+
+generator:source: 2 objects
+  Unique values: 1
+    coal: 2
+  Examples: coal, coal
+
+area:highway: 2 objects
+  Unique values: 1
+    footway: 2
+  Examples: footway, footway
+
+sac_scale: 2 objects
+  Unique values: 1
+    hiking: 2
+  Examples: hiking, hiking
+
+ski: 2 objects
+  Unique values: 1
+    no: 2
+  Examples: no, no
+
+snowmobile: 2 objects
+  Unique values: 1
+    yes: 2
+  Examples: yes, yes
+
+admin_level: 2 objects
+  Unique values: 2
+    4: 1
+    6: 1
+  Examples: 4, 6
+
+boundary: 2 objects
+  Unique values: 1
+    administrative: 2
+  Examples: administrative, administrative
+
+from: 2 objects
+  Unique values: 1
+    АСТ (АвтоСпецранс): 2
+  Examples: АСТ (АвтоСпецранс), АСТ (АвтоСпецранс)
+
+to: 2 objects
+  Unique values: 1
+    АСТ (АвтоСпецранс): 2
+  Examples: АСТ (АвтоСпецранс), АСТ (АвтоСпецранс)
+
+ele: 1 objects
+  Unique values: 1
+    150: 1
+  Examples: 150
+
+flag: 1 objects
+  Unique values: 1
+    https://upload.wikimedia.org/wikipedia/commons/5/58/Flag_of_Zheleznogorsk.svg: 1
+  Examples: https://upload.wikimedia.org/wikipedia/commons/5/58/Flag_of_Zheleznogorsk.svg
+
+loc_name: 1 objects
+  Unique values: 1
+    Соцгород;Девятка;Атомград;п/я 9;: 1
+  Examples: Соцгород;Девятка;Атомград;п/я 9;
+
+name:ar: 1 objects
+  Unique values: 1
+    جيليزنوغورسك: 1
+  Examples: جيليزنوغورسك
+
+name:bg: 1 objects
+  Unique values: 1
+    Железногорск: 1
+  Examples: Железногорск
+
+name:eo: 1 objects
+  Unique values: 1
+    Ĵeleznogorsk: 1
+  Examples: Ĵeleznogorsk
+
+name:et: 1 objects
+  Unique values: 1
+    Železnogorsk: 1
+  Examples: Železnogorsk
+
+name:fa: 1 objects
+  Unique values: 1
+    ژلزنوگورسک: 1
+  Examples: ژلزنوگورسک
+
+name:gl: 1 objects
+  Unique values: 1
+    Zheleznogorsk: 1
+  Examples: Zheleznogorsk
+
+name:id: 1 objects
+  Unique values: 1
+    Zheleznogorsk: 1
+  Examples: Zheleznogorsk
+
+name:io: 1 objects
+  Unique values: 1
+    Jeleznogorsk: 1
+  Examples: Jeleznogorsk
+
+name:it: 1 objects
+  Unique values: 1
+    Železnogorsk: 1
+  Examples: Železnogorsk
+
+name:ko: 1 objects
+  Unique values: 1
+    젤레즈노고르스크: 1
+  Examples: 젤레즈노고르스크
+
+name:nb: 1 objects
+  Unique values: 1
+    Zjeleznogorsk: 1
+  Examples: Zjeleznogorsk
+
+name:nn: 1 objects
+  Unique values: 1
+    Zjeleznogorsk: 1
+  Examples: Zjeleznogorsk
+
+name:os: 1 objects
+  Unique values: 1
+    Железногорск: 1
+  Examples: Железногорск
+
+name:pt: 1 objects
+  Unique values: 1
+    Zheleznogorsk: 1
+  Examples: Zheleznogorsk
+
+name:ru:word_stress: 1 objects
+  Unique values: 1
+    Железного́рск: 1
+  Examples: Железного́рск
+
+name:sr: 1 objects
+  Unique values: 1
+    Жељезногорск: 1
+  Examples: Жељезногорск
+
+name:tl: 1 objects
+  Unique values: 1
+    Zheleznogorsk: 1
+  Examples: Zheleznogorsk
+
+name:tr: 1 objects
+  Unique values: 1
+    Jeleznogorsk: 1
+  Examples: Jeleznogorsk
+
+name:tt: 1 objects
+  Unique values: 1
+    Железногорск: 1
+  Examples: Железногорск
+
+name:vi: 1 objects
+  Unique values: 1
+    Zheleznogorsk: 1
+  Examples: Zheleznogorsk
+
+old_name:de: 1 objects
+  Unique values: 1
+    Krasnojarsk-26: 1
+  Examples: Krasnojarsk-26
+
+old_name:en: 1 objects
+  Unique values: 1
+    Krasnoyarsk-26: 1
+  Examples: Krasnoyarsk-26
+
+old_name:ru: 1 objects
+  Unique values: 1
+    Красноярск-26: 1
+  Examples: Красноярск-26
+
+population:date: 1 objects
+  Unique values: 1
+    2021-01-01: 1
+  Examples: 2021-01-01
+
+postal_code: 1 objects
+  Unique values: 1
+    662970: 1
+  Examples: 662970
+
+sqkm: 1 objects
+  Unique values: 1
+    456,6: 1
+  Examples: 456,6
+
+payment:union_card: 1 objects
+  Unique values: 1
+    yes: 1
+  Examples: yes
+
+url: 1 objects
+  Unique values: 1
+    https://sibghk.ru/press-center/museum-mcc.html: 1
+  Examples: https://sibghk.ru/press-center/museum-mcc.html
+
+faces: 1 objects
+  Unique values: 1
+    3: 1
+  Examples: 3
+
+crossing:island: 1 objects
+  Unique values: 1
+    no: 1
+  Examples: no
+
+payment:app: 1 objects
+  Unique values: 1
+    yes: 1
+  Examples: yes
+
+disused:shop: 1 objects
+  Unique values: 1
+    furniture: 1
+  Examples: furniture
+
+addr:unit: 1 objects
+  Unique values: 1
+    17: 1
+  Examples: 17
+
+studio: 1 objects
+  Unique values: 1
+    video: 1
+  Examples: video
+
+manhole: 1 objects
+  Unique values: 1
+    unknown: 1
+  Examples: unknown
+
+design: 1 objects
+  Unique values: 1
+    three-level: 1
+  Examples: three-level
+
+furniture: 1 objects
+  Unique values: 1
+    office: 1
+  Examples: office
+
+recycling:plastic_bags: 1 objects
+  Unique values: 1
+    yes: 1
+  Examples: yes
+
+kids_area: 1 objects
+  Unique values: 1
+    indoor: 1
+  Examples: indoor
+
+rental: 1 objects
+  Unique values: 1
+    skate: 1
+  Examples: skate
+
+ref:mkrf_theaters: 1 objects
+  Unique values: 1
+    16516: 1
+  Examples: 16516
+
+drink:raw_milk: 1 objects
+  Unique values: 1
+    retail: 1
+  Examples: retail
+
+disused:amenity: 1 objects
+  Unique values: 1
+    ice_cream: 1
+  Examples: ice_cream
+
+utility: 1 objects
+  Unique values: 1
+    power: 1
+  Examples: power
+
+int_name: 1 objects
+  Unique values: 1
+    Ozon.ru: 1
+  Examples: Ozon.ru
+
+seamark:harbour:category: 1 objects
+  Unique values: 1
+    marina: 1
+  Examples: marina
+
+seamark:type: 1 objects
+  Unique values: 1
+    harbour: 1
+  Examples: harbour
+
+vehicle: 1 objects
+  Unique values: 1
+    no: 1
+  Examples: no
+
+advertising: 1 objects
+  Unique values: 1
+    billboard: 1
+  Examples: billboard
+
+drinking_water: 1 objects
+  Unique values: 1
+    no: 1
+  Examples: no
+
+toilets:disposal: 1 objects
+  Unique values: 1
+    flush: 1
+  Examples: flush
+
+dance:style: 1 objects
+  Unique values: 1
+    salsa;hustle;west_coast_swing: 1
+  Examples: salsa;hustle;west_coast_swing
+
+denomination: 1 objects
+  Unique values: 1
+    russian_orthodox: 1
+  Examples: russian_orthodox
+
+denotation: 1 objects
+  Unique values: 1
+    urban: 1
+  Examples: urban
+
+diet:meat: 1 objects
+  Unique values: 1
+    yes: 1
+  Examples: yes
+
+mobile: 1 objects
+  Unique values: 1
+    +7 908 2234207: 1
+  Examples: +7 908 2234207
+
+theatre:type: 1 objects
+  Unique values: 1
+    amphi: 1
+  Examples: amphi
+
+depth: 1 objects
+  Unique values: 1
+    0: 1
+  Examples: 0
+
+delivery: 1 objects
+  Unique values: 1
+    yes: 1
+  Examples: yes
+
+diet:vegetarian: 1 objects
+  Unique values: 1
+    yes: 1
+  Examples: yes
+
+locked: 1 objects
+  Unique values: 1
+    yes: 1
+  Examples: yes
+
+stroller: 1 objects
+  Unique values: 1
+    yes: 1
+  Examples: yes
+
+building:facade:color: 1 objects
+  Unique values: 1
+    #5eff00: 1
+  Examples: #5eff00
+
+roof:colour: 1 objects
+  Unique values: 1
+    blue: 1
+  Examples: blue
+
+ruins: 1 objects
+  Unique values: 1
+    yes: 1
+  Examples: yes
+
+frequency: 1 objects
+  Unique values: 1
+    0: 1
+  Examples: 0
+
+resort: 1 objects
+  Unique values: 1
+    sanatorium: 1
+  Examples: sanatorium
+
+rooms: 1 objects
+  Unique values: 1
+    120: 1
+  Examples: 120
+
+was:shop: 1 objects
+  Unique values: 1
+    kiosk: 1
+  Examples: kiosk
+
+was:highway: 1 objects
+  Unique values: 1
+    residential: 1
+  Examples: residential
+
+rating: 1 objects
+  Unique values: 1
+    830 kVA: 1
+  Examples: 830 kVA
+
+aerialway: 1 objects
+  Unique values: 1
+    platter: 1
+  Examples: platter
+
+fuel:diesel: 1 objects
+  Unique values: 1
+    yes: 1
+  Examples: yes
+
+inscription: 1 objects
+  Unique values: 1
+    Ленин: 1
+  Examples: Ленин
+
+addr:province: 1 objects
+  Unique values: 1
+    Красноярский край: 1
+  Examples: Красноярский край
+
+energy_class: 1 objects
+  Unique values: 1
+    B: 1
+  Examples: B
+
+roof:shape: 1 objects
+  Unique values: 1
+    flat: 1
+  Examples: flat
+
+intermittent: 1 objects
+  Unique values: 1
+    no: 1
+  Examples: no
+
+full_name: 1 objects
+  Unique values: 1
+    Жилой комплекс «Рябиновый»: 1
+  Examples: Жилой комплекс «Рябиновый»
+
+gost_7.67-2003: 1 objects
+  Unique values: 1
+    РОФ-КРН: 1
+  Examples: РОФ-КРН
+
+int_ref: 1 objects
+  Unique values: 1
+    RU-KYA: 1
+  Examples: RU-KYA
+
+is_in:country: 1 objects
+  Unique values: 1
+    Russia: 1
+  Examples: Russia
+
+is_in:country_code: 1 objects
+  Unique values: 1
+    RU: 1
+  Examples: RU
+
+ISO3166-2: 1 objects
+  Unique values: 1
+    RU-KYA: 1
+  Examples: RU-KYA
+
+name:lt: 1 objects
+  Unique values: 1
+    Krasnojarsko kraštas: 1
+  Examples: Krasnojarsko kraštas
+
+name:sk: 1 objects
+  Unique values: 1
+    Krasnojarský kraj: 1
+  Examples: Krasnojarský kraj
+
+name:tk: 1 objects
+  Unique values: 1
+    Krasnoýarsk Kraýy: 1
+  Examples: Krasnoýarsk Kraýy
+
+name:zh-Hans: 1 objects
+  Unique values: 1
+    克拉斯诺亚尔斯克边疆区: 1
+  Examples: 克拉斯诺亚尔斯克边疆区
+
+name:zh-Hant: 1 objects
+  Unique values: 1
+    克拉斯諾亞爾斯克邊疆區: 1
+  Examples: 克拉斯諾亞爾斯克邊疆區
+
+timezone: 1 objects
+  Unique values: 1
+    Asia/Krasnoyarsk: 1
+  Examples: Asia/Krasnoyarsk
+
+alt_name:de: 1 objects
+  Unique values: 1
+    Krasnojarsk-26: 1
+  Examples: Krasnojarsk-26
+
+alt_name:en: 1 objects
+  Unique values: 1
+    Krasnoyarsk-26: 1
+  Examples: Krasnoyarsk-26
+
+fitness_station: 1 objects
+  Unique values: 1
+    fitness_station: 1
+  Examples: fitness_station
+
+RELATION TYPES
+------------------------------------------------------------
+multipolygon: 87
+restriction: 16
+route: 4
+boundary: 2
+
+RELATION MEMBER TYPES
+------------------------------------------------------------
+way: 1,399
+node: 78
+relation: 41
