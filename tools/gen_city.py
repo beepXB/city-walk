@@ -27,7 +27,8 @@ def Pt(nd, margin=0.003):
         if n not in nodes: return None
         lat,lon=nodes[n]
         if not (LAT0-margin<=lat<=LAT1+margin and LON0-margin<=lon<=LON1+margin): return None
-        x,y=merc(lat,lon); out.append(round((x-OX)*10)); out.append(round((y-OY)*10))
+        x,y=merc(lat,lon)
+        out.append(round((x-OX)*10)); out.append(round(-(y-OY)*10))   # минус: glTF переворачивает Y(север) в -Z
     return out
 def closed(P): return P is not None and len(P)>=8 and P[0]==P[-2] and P[1]==P[-1]
 def area_m2(P):
@@ -95,7 +96,7 @@ if len(Wa) > 1:
     Wa = [Wa[0]]
 CITY={'n':names,'b':B_,'r':Rd,'a':Ar,'f':Fe,'t':Ra,'w':Wa}
 s=json.dumps(CITY,ensure_ascii=False,separators=(',',':'))
-open('/tmp/CITY.json','w',encoding='utf-8').write(s)
+open('/home/user/CITY.json','w',encoding='utf-8').write(s)
 print('CITY MB', round(len(s)/1e6,2))
 
 # ---------- спавны ----------
@@ -104,7 +105,7 @@ def world(nd):
     out=[]
     for n in nd:
         lat,lon=nodes[n]; x,y=merc(lat,lon)
-        out.append(((x-OX)*0.55559,(y-OY)*0.55559))
+        out.append(((x-OX)*0.55559,-(y-OY)*0.55559))
     return out
 bc=[]
 for wid,nds,t in ways:
@@ -130,5 +131,5 @@ for key in targets:
     if v is None: print('MISS',key); continue
     SP[key]={'x':round(v[1],1),'z':round(v[2],1),'yaw':round(v[3],4),'dens':v[0]}
     print(key,targets[key][0],'dens',v[0],'at',SP[key]['x'],SP[key]['z'])
-json.dump(SP,open('/tmp/spawns.json','w'),ensure_ascii=False)
+json.dump(SP,open('/home/user/spawns.json','w'),ensure_ascii=False)
 print('DONE')
