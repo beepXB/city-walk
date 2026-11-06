@@ -51,7 +51,7 @@ def check():
     """Собрать 215 и 216 из их же данных и сравнить с оригиналами байт-в-байт."""
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     ok = True
-    for ver in ('v1.1.215', 'v1.1.216', 'v1.1.217', 'v1.1.218', 'v1.1.219', 'v1.1.220'):
+    for ver in ('v1.1.215', 'v1.1.216', 'v1.1.217', 'v1.1.218', 'v1.1.219', 'v1.1.220', 'v1.1.221'):
         src = os.path.join(root, 'releases', 'city_%s.html' % ver)
         data = os.path.join(root, 'data', 'intermediate', ver)
         tmp = '/tmp/rebuild_%s.html' % ver
