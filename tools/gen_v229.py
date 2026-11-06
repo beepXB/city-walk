@@ -309,8 +309,27 @@ for wid, nds, tg in ways:
     elif is_sub: _n_wsub += 1
     else: _n_wfount += 1
 
-print('POI: воротца %d, фонтаны %d(+%d), памятники %d(+%d), подстанции %d(+%d), гидранты %d' %
-      (_n_gate, _n_fount, _n_wfount, _n_mem, _n_wmem, _n_sub, _n_wsub, _n_hyd))
+# детские площадки: kind=5. Центроид полигона + площадь, чтобы в движке
+# расставить фигуры по размеру (на 50 м² — только качели, на 400 — всё).
+_n_play = 0
+for wid, nds, tg in ways:
+    if tg.get('leisure') != 'playground': continue
+    P = poly_pts(nds)
+    if not P or not on_territory(P): continue
+    n = len(P)//2
+    sx = sum(P[i] for i in range(0, len(P), 2)) / n
+    sz = sum(P[i] for i in range(1, len(P), 2)) / n
+    # площадь в м²
+    a2 = 0.0
+    for k in range(n):
+        k2 = (k+1) % n
+        a2 += P[k*2] * P[k2*2+1] - P[k2*2] * P[k*2+1]
+    area = abs(a2) / 2 * 0.01 * (WS*WS)
+    POI.append([5, round(sx), round(sz), round(area)])
+    _n_play += 1
+
+print('POI: воротца %d, фонтаны %d(+%d), памятники %d(+%d), подстанции %d(+%d), гидранты %d, площадки %d' %
+      (_n_gate, _n_fount, _n_wfount, _n_mem, _n_wmem, _n_sub, _n_wsub, _n_hyd, _n_play))
 
 
 mem, tags = rels['19357767']
