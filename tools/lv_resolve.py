@@ -108,31 +108,19 @@ def main():
                            'osm_note': (t.get('note') or t.get('description') or '')})
     rows = final_rows
 
-    # v1.1.226: максимальная площадь по каждому адресу — для определения пристроек
-    addr_max_area = {}
-    for r in rows:
-        if not r.get('street') or not r.get('housenumber'): continue
-        k2 = (norm(r['street']), re.sub(r'[^0-9а-яa-z/]', '', r['housenumber'].lower()))
-        addr_max_area[k2] = max(addr_max_area.get(k2, 0), float(r.get('area_m2') or 0))
-
     counts = {'gkh2': 0, 'osm': 0, 'оценка': 0, 'manual': 0}
     for r in rows:
         r['gkh_levels'] = ''
         key = (norm(r['street']), r['housenumber'].lower().replace(' ', '')) if r['street'] and r['housenumber'] else None
         g = gkh.get(key) if key else None
         if g and g[0]['lv'] is not None:
-            # v1.1.226: gkh2 — реестр ЖИЛФОНДА, сопоставление по адресу (улица+дом).
-            # Если по адресу есть жилой дом и пристройка, ОБА получают его этажность.
-            # Курчатова 2: жилой 530 м² / 9 эт. + сарай 26.9 м² — сарай получал 9 эт.
-            # Правило: пристройка = площадь меньше 45% от самого крупного здания
-            # по тому же адресу. Такие gkh2 не берут.
-            bt226 = r.get('building', '')
-            area226 = float(r.get('area_m2') or 0)
-            max_area226 = addr_max_area.get(key, 0) if key else 0
-            is_outbuilding = max_area226 > 0 and area226 < max_area226 * 0.45
-            жилое = bt226 in ('apartments', 'house', 'dormitory', 'detached', 'terrace')
-            if (жилое or bt226 in ('yes', '')) and not is_outbuilding:
-                r['gkh_levels'] = g[0]['lv']; final = g[0]['lv']; src = 'gkh2'
+            # ИЕРАРХИЯ УТВЕРЖДЕНА В DEVLOG (2026-11-04): gkh2 → osm → оценка → manual.
+            # gkh2 идёт первым для ВСЕХ зданий по адресу. Введённые в v1.1.226
+            # ограничения (только жилые типы, отсечение пристроек) были ошибкой:
+            # они отбрасывали gkh2 там, где он единственный источник правды —
+            # например, проезд Мира 6 помечен в OSM как construction, но это
+            # реальный 9-этажный жилой дом. Откачено.
+            r['gkh_levels'] = g[0]['lv']; final = g[0]['lv']; src = 'gkh2'
         else:
             try: lv_osm = int(float(r['osm_levels']))
             except: lv_osm = 0
