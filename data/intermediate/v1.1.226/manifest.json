@@ -1,0 +1,18 @@
+{
+  "source": "CITY/FOREST: gen_v226.py (шум 80, gkh2 без пристроек). TERRAIN: 225+carve",
+  "version": "v1.1.226",
+  "blocks": {
+    "CITY": {
+      "bytes": 512536,
+      "sha256": "fbf60e8d5c3ea73151c2098aa572991d3524cd9fe271c040e7df7f37c297cd6c"
+    },
+    "TERRAIN": {
+      "bytes": 1976261,
+      "sha256": "792632e4b07d4071f1aa30ec56412cb84d080913f1d3a60b76d93791db4f84a5"
+    },
+    "FOREST": {
+      "bytes": 1480309,
+      "sha256": "8d6796bd4d49d30b7413d47aa4464e78bcfcbd2aa10c3d0b80863c2d8359d6bf"
+    }
+  }
+}
