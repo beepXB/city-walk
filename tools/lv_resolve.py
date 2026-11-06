@@ -16,7 +16,8 @@ import xml.etree.ElementTree as ET
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 OSM = os.path.join(ROOT, 'map', 'map.osm')
-GKH = os.path.join(ROOT, '1.0', 'gkh2.csv')
+_gkh_new = os.path.join(ROOT, 'data', 'gkh2.csv')
+GKH = _gkh_new if os.path.exists(_gkh_new) else os.path.join(ROOT, 'legacy', 'protos', 'gkh2.csv')
 OUT = os.path.join(ROOT, 'map', 'building_db.csv')
 OLD = OUT  # если файл уже есть, ручные поля сохраняются
 
