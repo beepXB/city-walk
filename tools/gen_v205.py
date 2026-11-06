@@ -143,6 +143,53 @@ for wid, nds, t in ways:
     if am == 'parking' and closed(P): Ar.append([0,P[:-2]]); continue
     if lu == 'garages' and closed(P): Ar.append([3,P[:-2]]); continue
 
+# ============ МУЛЬТИПОЛИГОНЫ ЗДАНИЙ (v1.1.216) ============
+# Раньше здания собирались только из way. relation type=multipolygon с building=*
+# терялись (школы №95/96/97/100/102/103/106/90 и ещё 4 здания).
+# Берём внешние кольца, сшиваем, выбираем самое большое. Дыры (inner) пока игнорируем.
+def _chain_rings(ids):
+    frags = [list(Wmap[r]) for r in ids if r in Wmap]
+    used = [False]*len(frags); rings = []
+    for i in range(len(frags)):
+        if used[i]: continue
+        used[i] = True; cur = list(frags[i]); ch = True
+        while ch and cur[0] != cur[-1]:
+            ch = False
+            for j in range(len(frags)):
+                if used[j]: continue
+                f = frags[j]
+                if   f[0] == cur[-1]:  cur += f[1:]
+                elif f[-1] == cur[-1]: cur += f[-2::-1]
+                elif f[-1] == cur[0]:  cur = f[:-1] + cur
+                elif f[0] == cur[0]:   cur = f[::-1][:-1] + cur
+                else: continue
+                used[j] = True; ch = True; break
+        rings.append(cur)
+    return rings
+
+n_mp = 0
+for rid, (mem, t) in rels.items():
+    bt = t.get('building')
+    if not bt: continue
+    outer = [ref for typ, ref, role in mem if typ == 'way' and role == 'outer']
+    best = None
+    for ring in _chain_rings(outer):
+        if len(ring) < 4 or ring[0] != ring[-1]: continue
+        P = Pt(ring)
+        if not closed(P): continue
+        if best is None or area_m2(P) > area_m2(best): best = P
+    if best is None: continue
+    if area_m2(best) < 25: continue
+    cat = BCAT.get(bt)
+    try: lv = int(float(t.get('building:levels', 0)))
+    except: lv = 0
+    if cat is None: cat = 0 if lv >= 5 else (2 if lv >= 1 else 10)
+    if lv <= 0: lv = {0:5,1:5,2:2,3:1,4:2,5:3,6:2,7:4,8:2,9:3,10:1}.get(cat, 2)
+    if cat in (0,1) and lv < 2: lv = 2
+    if cat == 3 and lv > 1: lv = 1
+    B_.append([cat, lv, nm(t.get('name') or t.get('addr:street')), best[:-2]]); n_mp += 1
+print('мультиполигоны-здания: +%d' % n_mp)
+
 print('CITY: B %d R %d A %d F %d T %d' % (len(B_), len(Rd), len(Ar), len(Fe), len(Ra)))
 
 CITY = {'n': names, 'b': B_, 'r': Rd, 'a': Ar, 'f': Fe, 't': Ra, 'w': LAKE_RINGS}
