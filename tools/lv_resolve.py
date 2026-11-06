@@ -103,7 +103,9 @@ def main():
         final_rows.append({'osm_type': kind, 'osm_id': oid, 'lat': round(la,6), 'lon': round(lo,6),
                            'area_m2': round(abs(a)/2,1), 'building': bt, 'cat': BCAT.get(bt),
                            'name': t.get('name',''), 'street': t.get('addr:street',''),
-                           'housenumber': t.get('addr:housenumber',''), 'osm_levels': t.get('building:levels','')})
+                           'housenumber': t.get('addr:housenumber',''), 'osm_levels': t.get('building:levels',''),
+                           # v1.1.220: комментарии из JOSM (теги note / description)
+                           'osm_note': (t.get('note') or t.get('description') or '')})
     rows = final_rows
 
     counts = {'gkh2': 0, 'osm': 0, 'оценка': 0, 'manual': 0}
@@ -123,7 +125,8 @@ def main():
                 final = DEFAULT_LV.get(cat, 2); src = 'оценка'
         man = manual.get(r['osm_id'], {})
         r['manual_levels'] = man.get('manual_levels', '')
-        r['comment'] = man.get('comment', '')
+        # v1.1.220: если ручного комментария нет — берём note/description из OSM (ставится в JOSM)
+        r['comment'] = man.get('comment', '') or r.get('osm_note', '')
         if r['manual_levels']:
             try:
                 final = int(r['manual_levels']); src = 'manual'
@@ -132,7 +135,7 @@ def main():
         counts[src] = counts.get(src, 0) + 1
 
     cols = ['osm_type','osm_id','lat','lon','area_m2','building','cat','name','street','housenumber',
-            'osm_levels','gkh_levels','final_levels','lv_src','manual_levels','comment']
+            'osm_levels','gkh_levels','final_levels','lv_src','manual_levels','osm_note','comment']
     with open(OUT, 'w', encoding='utf-8', newline='') as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction='ignore')
         w.writeheader(); w.writerows(rows)
