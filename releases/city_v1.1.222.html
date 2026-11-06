@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PS1 City Walker — v1.1.221</title>
+<title>PS1 City Walker — v1.1.222</title>
 <style>
   html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:#000; font-family: monospace; }
   #canvas-container { width:100%; height:100%; }
@@ -33,7 +33,7 @@
   #death h2 { font-size:30px; margin:0 0 12px; letter-spacing:3px; text-shadow:0 0 18px #f00, 2px 2px 0 #300; }
   #death p { margin:0; font-size:14px; opacity:.85; }
 
-  /* ---- ЕДИНОЕ МЕНЮ (v1.1.221) ---- */
+  /* ---- ЕДИНОЕ МЕНЮ (v1.1.222) ---- */
   #menu {
     position:absolute; inset:0; z-index:40; display:none; flex-direction:column;
     align-items:center; justify-content:center; background:rgba(4,10,14,.95);
@@ -77,7 +77,7 @@
 </head>
 <body>
   <div id="instructions">
-    <h3>PS1 City Explorer — v1.1.221</h3>
+    <h3>PS1 City Explorer — v1.1.222</h3>
     <p id="status">Загрузка модели…</p>
     <p>Клик по экрану — захват мыши</p>
     <p>WASD — ходьба | Shift — бег | Пробел — прыжок</p>
@@ -92,6 +92,7 @@
       <h1>ЖЕЛЕЗНОГОРСК</h1>
       <p class="sub">PS1 City Walker</p>
       <button class="btn" id="btn-start">НАЧАТЬ ИГРУ</button>
+      <button class="btn" id="btn-place">ВЫБРАТЬ ЛОКАЦИЮ</button>
       <button class="btn" id="btn-settings">НАСТРОЙКИ</button>
       <p class="hint">Esc — пауза в игре</p>
     </div>
@@ -118,8 +119,8 @@
         <input type="range" id="s-scale" min="1" max="6" step="1"><span class="val" id="v-scale"></span></div>
       <div class="row"><label>Дрожание вершин</label>
         <input type="checkbox" id="s-snap"></div>
-      <div class="row"><label>Affine-варпинг текстур</label>
-        <input type="checkbox" id="s-affine"></div>
+      <div class="row"><label>Affine-варпинг</label>
+        <input type="range" id="s-affine" min="0" max="1" step="0.05"><span class="val" id="v-affine"></span></div>
       <div class="row"><label>Дизеринг и 5-бит цвет</label>
         <input type="checkbox" id="s-dither"></div>
       <div class="sec">МИР</div>
@@ -1373,7 +1374,7 @@ function makeSkyTexture(){
    ШЕЙДЕР В СТИЛЕ PS1: покадровая «решётка» вершин, пер-вершинный свет, дымка, 5-бит цвет с дизерингом
    ===================================================================== */
 const VS = `
-// v1.1.221: affine warping (uAffine). UV умножается на w в вершинном шейдере
+// v1.1.222: affine warping (uAffine). UV умножается на w в вершинном шейдере
 // и делится обратно во фрагментном — перспективная коррекция растеризатора
 // взаимно уничтожается, текстура плывёт по экрану, как на PS1.
 uniform vec2 uSnap; uniform vec3 uSun; uniform float uAffine;
@@ -1384,8 +1385,10 @@ void main(){
   vec4 mv = modelViewMatrix * vec4(position, 1.0);
   vDepth = -mv.z;
   vec4 clip = projectionMatrix * mv;
-  vW  = clip.w;
-  vUv = uAffine > 0.5 ? uv * clip.w : uv;
+  // uAffine — СИЛА 0..1, не флаг: 0 = перспектива, 1 = полный affine.
+  float aw = mix(1.0, clip.w, uAffine);
+  vW  = aw;
+  vUv = uv * aw;
   if (uSnap.x > 0.0){
     vec2 ndc = clip.xy / clip.w;
     ndc = floor(ndc * uSnap + 0.5) / uSnap;
@@ -1394,12 +1397,12 @@ void main(){
   gl_Position = clip;
 }`;
 const FS = `
-// v1.1.221: uDither и uAffine вынесены в настройки.
+// v1.1.222: uDither и uAffine вынесены в настройки.
 uniform sampler2D map; uniform vec3 uFog; uniform vec2 uFogRange;
 uniform float uDither; uniform float uAffine;
 varying vec2 vUv; varying float vW; varying float vLight; varying float vDepth;
 void main(){
-  vec2 uv = uAffine > 0.5 ? vUv / vW : vUv;
+  vec2 uv = vUv / vW;      // vW уже содержит силу искажения
   vec4 tx = texture2D(map, uv);
   if (tx.a < 0.5) discard;
   vec3 c = tx.rgb * vLight;
@@ -1421,11 +1424,11 @@ const K = {};
 let locked = false, prevTime = performance.now(), bobT = 0, lastPlace = 0, splashT = 0;
 const $ = id => document.getElementById(id);
 
-// ===================== МЕНЮ И НАСТРОЙКИ (v1.1.221) =====================
+// ===================== МЕНЮ И НАСТРОЙКИ (v1.1.222) =====================
 // Одно меню на всё: старт, пауза, локации, настройки. B убран.
 const Settings = {
-  // affine — СИЛА 0..1, не флаг. Полная единица «разрывает» текстуры
-  // при движении, поэтому по умолчанию стоит мягкое значение.
+  // affine — СИЛА 0..1. Полная единица рвёт текстуры при движении камеры,
+  // поэтому по умолчанию мягкие 35%.
   DEFAULTS: { scale: 3, snap: true, affine: 0.35, dither: true, far: 360, fov: 72 },
   PRESETS: {
     ps1:   { scale: 3, snap: true,  affine: 0.35, dither: true,  far: 360,  fov: 72 },
@@ -1455,7 +1458,7 @@ const Settings = {
     onResize();
     if (shared){
       shared.uDither.value = c.dither ? 1 : 0;
-      shared.uAffine.value = c.affine;         // 0..1, сила искажения
+      shared.uAffine.value = c.affine;         // 0..1
       shared.uFogRange.value.set(CFG.fogNear, CFG.fogFar);
     }
     if (camera){
@@ -1485,14 +1488,18 @@ function panelShow(id){
 function showMenu(){
   $('menu').classList.add('on');
   $('place').style.display = 'none';
+  $('instructions').style.display = 'none';   // иначе текст панели налезает на меню
   panelShow(gameStarted ? 'pn-main' : 'pn-main');
   // на старте: главная с «Начать игру»; в игре: главная с «Продолжить»
   $('btn-start').textContent = gameStarted ? 'ПРОДОЛЖИТЬ' : 'НАЧАТЬ ИГРУ';
+  // на старте роль «выбрать локацию» играет «Начать игру»
+  $('btn-place').style.display = gameStarted ? 'block' : 'none';
   if (document.pointerLockElement) document.exitPointerLock();
 }
 function hideMenu(){
   $('menu').classList.remove('on');
   panelShow('pn-main');
+  if (!locked && !dead) $('instructions').style.display = 'block';
 }
 function openPlace(){
   // выбор локации открывается и на старте, и из паузы
@@ -1561,7 +1568,7 @@ function init(){
   renderer.setClearColor(fogCol);
   container.appendChild(renderer.domElement);
 
-  Settings.load();          // v1.1.221: настройки из localStorage
+  Settings.load();          // v1.1.222: настройки из localStorage
   shared = {
     uSnap:     { value: new THREE.Vector2(0, 0) },
     uSun:      { value: new THREE.Vector3(SUN[0], SUN[1], SUN[2]) },
@@ -1571,7 +1578,7 @@ function init(){
     uAffine:   { value: 1 }       // 1 = affine warping (PS1), 0 = перспективная коррекция
   };
   onResize();
-  Settings.apply();         // v1.1.221: применить сохранённые настройки
+  Settings.apply();         // v1.1.222: применить сохранённые настройки
   window.addEventListener('resize', onResize);
 
   // небо (сфера, следует за камерой)
@@ -1674,7 +1681,8 @@ function init(){
   document.addEventListener('pointerlockchange', () => {
     locked = document.pointerLockElement === dom;
     // меню теперь на B, Esc просто отпускает мышь
-    $('instructions').style.display = (locked || dead) ? 'none' : 'block';
+    const menuOpen = $('menu').classList.contains('on');
+    $('instructions').style.display = (locked || dead || menuOpen) ? 'none' : 'block';
   });
   document.addEventListener('mousemove', e => {
     if (!locked) return;
@@ -1687,7 +1695,7 @@ function init(){
     if (e.code === 'Space' || e.code.startsWith('Arrow')) e.preventDefault();
     if (e.code === 'KeyR' && world) respawn();
     if (e.code === 'F9'){ e.preventDefault(); hudToggle(); return; }
-    // v1.1.221: B убран. Esc открывает единое меню (пауза).
+    // v1.1.222: B убран. Esc открывает единое меню (пауза).
     if (e.code === 'Escape' && gameStarted && !dead){
       if ($('menu').classList.contains('on')) hideMenu(); else showMenu();
     }
@@ -1724,7 +1732,7 @@ function toast(txt){
 
 
 // ---- меню выбора локации ----
-// v1.1.221: адреса из кнопок убраны — только названия локаций
+// v1.1.222: адреса из кнопок убраны — только названия локаций
 const SPAWNS = {
   old:  { x: -78.2, z: -111.5, yaw: -0.2582 },
   len:  { x: -70.6, z: 2241.7, yaw: 0.7772 },
@@ -1759,7 +1767,7 @@ document.querySelectorAll('#menu .pick').forEach(el => {
   el.addEventListener('click', e => { e.stopPropagation(); startAt(el.dataset.spawn); });
 });
 
-// ---- кнопки единого меню (v1.1.221) ----
+// ---- кнопки единого меню (v1.1.222) ----
 (function initMenuHandlers(){
   const on = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener('click', e => { e.stopPropagation(); fn(); }); };
   // НАЧАТЬ ИГРУ: на старте → выбор локации, в игре → продолжить
@@ -1767,6 +1775,7 @@ document.querySelectorAll('#menu .pick').forEach(el => {
     if (gameStarted){ hideMenu(); const dom = renderer.domElement; if (!locked) dom.requestPointerLock(); }
     else openPlace();
   });
+  on('btn-place', () => openPlace());
   on('btn-settings', () => openSettings());
   on('btn-back-place', () => panelShow('pn-main'));
   on('btn-back-set', () => panelShow('pn-main'));
@@ -1782,10 +1791,11 @@ document.querySelectorAll('#menu .pick').forEach(el => {
       Settings.apply(); Settings.save();
     });
   };
-  bind('s-scale', 'scale', v => parseInt(v, 10));
-  bind('s-far',   'far',   v => parseInt(v, 10));
-  bind('s-fov',   'fov',   v => parseInt(v, 10));
-  [['s-snap','snap'],['s-affine','affine'],['s-dither','dither']].forEach(([id,key]) => {
+  bind('s-scale',  'scale',  v => parseInt(v, 10));
+  bind('s-far',    'far',    v => parseInt(v, 10));
+  bind('s-fov',    'fov',    v => parseInt(v, 10));
+  bind('s-affine', 'affine', v => parseFloat(v));
+  [['s-snap','snap'],['s-dither','dither']].forEach(([id,key]) => {
     const el = document.getElementById(id); if (!el) return;
     el.addEventListener('change', () => {
       Settings.cur[key] = el.checked; Settings.apply(); Settings.save();
@@ -2174,7 +2184,7 @@ function makeTreeAtlas(){
 
 // шейдер для спрайтов: без атрибута normal, освещение постоянное
 const VS_TREE = `
-// v1.1.221: деревья используют тот же FS, значит обязаны объявить vW и uAffine
+// v1.1.222: деревья используют тот же FS, значит обязаны объявить vW и uAffine
 uniform vec2 uSnap; uniform float uAffine;
 varying vec2 vUv; varying float vW; varying float vLight; varying float vDepth;
 void main(){
@@ -2182,8 +2192,9 @@ void main(){
   vec4 mv = modelViewMatrix * vec4(position, 1.0);
   vDepth = -mv.z;
   vec4 clip = projectionMatrix * mv;
-  vW  = clip.w;
-  vUv = uAffine > 0.5 ? uv * clip.w : uv;
+  float aw = mix(1.0, clip.w, uAffine);
+  vW  = aw;
+  vUv = uv * aw;
   gl_Position = clip;
 }`;
 
