@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PS1 City Walker — v1.1.253</title>
+<title>PS1 City Walker — v1.1.254</title>
 <style>
   html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:#000; font-family: monospace; }
   #canvas-container { width:100%; height:100%; }
@@ -110,7 +110,7 @@
 </head>
 <body>
   <div id="instructions">
-    <h3>PS1 City Explorer — v1.1.253</h3>
+    <h3>PS1 City Explorer — v1.1.254</h3>
     <p id="status">Загрузка модели…</p>
     <p>Клик по экрану — захват мыши</p>
     <p>WASD — ходьба | Shift — бег | Пробел — прыжок</p>
@@ -523,7 +523,7 @@ const FOG_RGB = [192, 214, 236];       // цвет дымки = цвет неб�
    ЧИСТАЯ ЛОГИКА МИРА (без THREE): разбор геометрии, столкновения, спавн
    ===================================================================== */
 // <<PURE_START
-const VERSION = 'v1.1.253';
+const VERSION = 'v1.1.254';
 const STYLE_IDS = ['st0','st1','st2','st3','st4','pn0','pn1','pn2','br0','br1','gar','hs','ind','sch','kid','med','shp','civ'];
 const CAT_STYLE = { 2: 'hs', 3: 'gar', 4: 'ind', 5: 'sch', 6: 'kid', 7: 'med', 8: 'shp', 9: 'civ' };
 
@@ -2137,20 +2137,30 @@ function makeCloudTexture(){
 // 0.045 м шириной и 0.55 м высотой. Высота заворачивается по модулю, поэтому
 // коробка бесконечна: дошёл до низа — появился сверху.
 function buildRain(){
-  // v1.1.252: обычная (не instanced) геометрия. gl_VertexID недоступен в GLSL 1.0,
-  // поэтому каждая капля несёт свои данные в атрибутах — 900 капель, 5400 вершин,
-  // это ничто. Всё падение считается в вершинном шейдере по uTime.
-  // Важно: полоса УЗКАЯ (0.02 м) на дистанции 10+ м занимает меньше пикселя
-  // и просто исчезает — проверено, кадр с дождём был неотличим от кадра без.
-  // Поэтому коробка теснее (18 м), полоса шире (0.09 м) и чуть длиннее.
-  const N = 900, BOX = 18, H = 16;
-  const W = 0.09, HH = 0.75;
+  // v1.1.254: переделано по трём замечаниям.
+  //
+  // 1) Капли «приклеены» к игроку. Причина: коробка стояла В ПОЗИЦИИ ИГРОКА
+  //    (RAIN.mesh.position.set(player.x,...)), капли были жёстко привязаны
+  //    к коробке. Побежал — дождь побежал.
+  //    Теперь коробка в нуле, а мировая позиция капли считается по МОДУЛЬНОЙ
+  //    СЕТКЕ вокруг камеры:
+  //        wx = mod(base.x - camX + B/2, B) - B/2 + camX
+  //    Камера сдвинулась — mod() сдвинулся, wx остался тем же.
+  //
+  // 2) Капли толстые: W было 0.09 (9 см). Стало 0.022.
+  //
+  // 3) Вдали не видно. Две причины: коробка 18 м (дождь кончался в 9 м) и
+  //    фиксированная ширина 22 мм на дистанции 25 м занимает меньше пикселя
+  //    и исчезает без сглаживания. Решение: ширину умножаем на расстояние —
+  //    угловой размер постоянный. Коробка выросла до 56 м.
+  const N = 2200, BOX = 56, H = 22;
+  const W = 0.022, HH = 0.60;
   const seed = 77771;
   let sd = seed;
   const rnd = () => (sd = (sd * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
 
-  const POS = new Float32Array(N * 6 * 3);    // куда поставить вершину (локально)
-  const BASE = new Float32Array(N * 6 * 3);   // базовая точка капли для каждой вершины
+  const POS = new Float32Array(N * 6 * 3);
+  const BASE = new Float32Array(N * 6 * 3);
   const corners = [[-W,0],[W,0],[W,HH],[-W,0],[W,HH],[-W,HH]];
 
   for (let i = 0; i < N; i++){
@@ -2172,10 +2182,12 @@ function buildRain(){
   geo.setAttribute('position', new THREE.BufferAttribute(POS, 3));
   geo.setAttribute('aBase',    new THREE.BufferAttribute(BASE, 3));
   geo.computeBoundingSphere();
+  geo.boundingSphere.radius = BOX * 2;
 
   const mat = new THREE.ShaderMaterial({
     uniforms: {
       uTime: { value: 0 },
+      uCam:  { value: new THREE.Vector3(0, 0, 0) },
       uWind: { value: new THREE.Vector2(0, 0) },
       uAmt:  { value: 0 },
       uBox:  { value: BOX },
@@ -2185,20 +2197,38 @@ function buildRain(){
     transparent: true, depthWrite: false, side: THREE.DoubleSide,
     vertexShader: `
       attribute vec3 aBase;
-      uniform float uTime, uBox, uH; uniform vec2 uWind;
+      uniform float uTime, uBox, uH;
+      uniform vec3 uCam;
+      uniform vec2 uWind;
       varying float vFade;
-      void main(){
-        // высота заворачивается по модулю: капля ушла вниз — появилась сверху
-        float y = mod(aBase.y - uTime * 14.0, uH);
-        float fall = (uH - y);
-        vec3 base = vec3(aBase.x + uWind.x * fall * 0.05,
-                         y,
-                         aBase.z + uWind.y * fall * 0.05);
-        vec3 pos = base + position;
 
-        // гасим у края коробки, иначе видно границу
-        vec2 rel = abs(base.xz) / (uBox * 0.5);
-        vFade = 1.0 - smoothstep(0.55, 1.0, max(rel.x, rel.y));
+      void main(){
+        float B = uBox;
+
+        // мировая позиция по модульной сетке: камера едет, капля стоит
+        float wx = mod(aBase.x - uCam.x + B * 0.5, B) - B * 0.5 + uCam.x;
+        float wz = mod(aBase.z - uCam.z + B * 0.5, B) - B * 0.5 + uCam.z;
+
+        // падение с заворотом, отсчёт от уровня камеры
+        float fall = mod(aBase.y - uTime * 16.0, uH);
+        float wy   = uCam.y - 3.0 + fall;
+
+        // снос по ветру тем сильнее, чем дольше падает
+        vec3 base = vec3(wx + uWind.x * (uH - fall) * 0.045,
+                         wy,
+                         wz + uWind.y * (uH - fall) * 0.045);
+
+        // Постоянный угловой размер, но С ПРЕДЕЛОМ: без него на 56 м
+        // капля выходит 0.37 м шириной и закрывает 93% кадра (проверено).
+        // 4.0 — это 8.8 см на самом дальнем крае, дальше не растёт.
+        float dist = distance(base, uCam);
+        float sx = clamp(dist * 0.26, 1.0, 4.0);
+
+        vec3 pos = base + vec3(position.x * sx, position.y, 0.0);
+
+        vec2 rel = abs(base.xz - uCam.xz) / (B * 0.5);
+        vFade = 1.0 - smoothstep(0.62, 1.0, max(rel.x, rel.y));
+        vFade *= smoothstep(0.4, 2.5, dist);
 
         gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
       }`,
@@ -2207,7 +2237,7 @@ function buildRain(){
       varying float vFade;
       void main(){
         if (uAmt < 0.01) discard;
-        gl_FragColor = vec4(uCol, 0.62 * uAmt * vFade);
+        gl_FragColor = vec4(uCol, 0.30 * uAmt * vFade);
       }`
   });
 
@@ -2587,7 +2617,6 @@ function init(){
     uniforms: {
       map:      { value: makeCloudTexture() },
       uOffset:  { value: new THREE.Vector2(0, 0) },
-      uRepeat:  { value: 3.0 },
       uCoverage:{ value: 0.45 },
       uLit:     { value: new THREE.Vector3(1.0, 0.98, 0.94) },
       uShade:   { value: new THREE.Vector3(0.55, 0.58, 0.66) },
@@ -2600,32 +2629,40 @@ function init(){
     // depthWrite оставлен false — иначе облака портят прозрачность между собой.
     side: THREE.BackSide, transparent: true, depthWrite: false, depthTest: true, fog: false,
     vertexShader: `
-      varying vec2 vUv; varying vec3 vDir;
+      varying vec3 vDir;
       void main(){
-        vUv = uv; vDir = normalize(position);
+        // v1.1.254: UV сферы не нужны — проекция считается во фрагменте
+        vDir = normalize(position);
         gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
       }`,
     fragmentShader: `
-      uniform sampler2D map; uniform vec2 uOffset; uniform float uRepeat;
+      uniform sampler2D map; uniform vec2 uOffset;
       uniform float uCoverage; uniform vec3 uLit; uniform vec3 uShade; uniform float uNight;
-      varying vec2 vUv; varying vec3 vDir;
+      varying vec3 vDir;
       void main(){
-        // ниже горизонта облаков нет
-        if (vDir.y < 0.005) discard;
-        vec2 uv = vUv * uRepeat + uOffset;
+        if (vDir.y < 0.015) discard;
+
+        // v1.1.254: ПЛОСКАЯ ПРОЕКЦИЯ вместо UV сферы.
+        // Было: UV из SphereGeometry — у полюса все точки сходятся в одну,
+        // поэтому облака «насажены на шар», а на меридиане виден шов wrapS.
+        // Стало: направление луча делим на его высоту — это взгляд на
+        // бесконечную плоскость сверху. Полюса нет, шва нет.
+        vec2 sky = vDir.xz / max(vDir.y, 0.055);
+        float rr = length(sky);
+        vec2 uv = sky * 0.13 + uOffset;
+
         float n  = texture2D(map, uv).r;
         float n2 = texture2D(map, uv * 1.7 + uOffset * 1.6 + 0.37).r;
         float dens = n * 0.62 + n2 * 0.38;
 
-        // порог задаёт облачность: 0 = чисто, 1 = всё закрыто
         float thr = 1.0 - uCoverage * 1.02;
         float a = smoothstep(thr, thr + 0.20, dens);
 
-        // у горизонта облака реже и бледнее — иначе видна стена
-        float hz = smoothstep(0.005, 0.16, vDir.y);
-        a *= hz * (0.35 + 0.65 * uCoverage);
+        // к горизонту плоскость растягивается в полосы — гасим
+        a *= (1.0 - smoothstep(2.2, 6.5, rr));
+        a *= smoothstep(0.015, 0.10, vDir.y);
+        a *= (0.35 + 0.65 * uCoverage);
 
-        // подсветка: сверху светлее, снизу темнее; ночью почти не видно
         float lit = clamp(0.35 + dens * 0.9 + vDir.y * 0.35, 0.0, 1.0);
         vec3 c = mix(uShade, uLit, lit) * (1.0 - uNight * 0.88);
         gl_FragColor = vec4(c, a);
@@ -4331,15 +4368,14 @@ function animate(){
   }
 
   if (RAIN){
-    // uTime крутит падение, uAmt — сколько капель видно
     const rm = RAIN.mat.uniforms;
     rm.uTime.value += dt;
     rm.uWind.value.set(-Math.sin(wr), -Math.cos(wr));
     rm.uAmt.value = WEATHER.precip;
-    // коробка едет за игроком, иначе на краю карты дождь кончается.
-    // ВАЖНО: по Y ставим на РЕЛЬЕФ, а не на 0. Ландшафт поднят на ~100 м
-    // (TERRAIN.base = 100), при y=0 дождь уходит под землю и его не видно.
-    RAIN.mesh.position.set(player.x, TER.get(player.x, player.z), player.z);
+    // v1.1.254: передаём КАМЕРУ, а не позицию игрока, и НЕ двигаем меш.
+    // Мировая позиция капель считается в шейдере по модульной сетке —
+    // поэтому капли стоят на месте, когда игрок бежит.
+    rm.uCam.value.copy(camera.position);
   }
 
   // v1.1.251: компас — мир поворачивается относительно игрока, поэтому
