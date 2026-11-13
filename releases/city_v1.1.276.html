@@ -2977,6 +2977,7 @@ uniform sampler2D uWave;
 uniform vec3 uFog, uRainFog, uCam, uSun;
 uniform vec2 uFogRange, uRainFogRange;
 uniform float uPrecip, uTime, uWindSpeed, uDayMix, uGamma, uBright, uLevels;
+uniform vec2 uWindDir;    // v1.1.276: ветер нужен и во фрагменте — для поворота каустик
 varying vec3 vW; varying vec2 vUv; varying float vDepth; varying float vDep;
 varying float vJ; varying float vBx; varying float vBz; varying float vH;
 
@@ -3317,7 +3318,7 @@ function buildWaterGrid(P, step, y, g, depArr){
 // вдоль берега. Вершины кладутся в ту же геометрию воды со сдвигом +2 см по Y.
 // Дальше всё делает фрагментный шейдер: у мелкой глубины срабатывает
 // опрокидывание (vH/vDep), и пена сама появляется на подходе к берегу.
-function buildShoreStrip(P, y, g, depArr){
+function buildShoreStrip(P, y, g, depArr, gidx){
   const n = P.length / 2;
   const W = 7.0, ROWS = 5, SEG = 2.0;
   const Y = y + 0.02;
@@ -3353,11 +3354,13 @@ function buildShoreStrip(P, y, g, depArr){
         const x1 = ax + ex * t1 + nx * d0, z1 = az + ez * t1 + nz * d0;
         const x2 = ax + ex * t1 + nx * d1, z2 = az + ez * t1 + nz * d1;
         const x3 = ax + ex * t0 + nx * d1, z3 = az + ez * t0 + nz * d1;
+        const base = g.p.length / 3;
         const put = (x, z) => {
           g.p.push(x, Y, z);
           g.n.push(0, 1, 0);
           g.uv.push(x / 9, z / 9);
           depArr.push(Math.max(0, Math.min(30, y - TER.get(x, z))));
+          gidx.push(g.p.length / 3 - 1);
           added++;
         };
         put(x0, z0); put(x1, z1); put(x2, z2);
@@ -4925,7 +4928,7 @@ function buildCity(gltf){
       // v1.1.267: крупный водоём — сетка, мелкий — прежняя триангуляция
       if (areaM > 2.0e6){
         buildWaterGrid(P, 4, y, g, dep);
-        const nShore = buildShoreStrip(P, y, g, dep);   // v1.1.276: полоса прибоя
+        const nShore = buildShoreStrip(P, y, g, dep, g.idx);   // v1.1.276: полоса прибоя
         if (nShore) console.log('полоса прибоя: вершин', nShore);
       }
       else if (areaM > 2.0e5) buildWaterGrid(P, 8, y, g, dep);
