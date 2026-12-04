@@ -1,0 +1,27 @@
+# --- служебное ---
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# --- данные сборки ---
+# Входные данные (DEM, WorldCover, OSM-выгрузки) восстанавливаются из источников
+# по DATA_SOURCES.md. В репозитории им не место — они весят больше кода.
+data/raw/
+data/intermediate/
+*.npy
+*.gpkg
+*.osm.pbf
+
+# --- артефакты скриптов ---
+exports/
+*.log
+/tmp/
+
+# --- редакторы ---
+.vscode/
+.idea/
+*.swp

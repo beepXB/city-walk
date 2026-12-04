@@ -7,7 +7,7 @@
 Открыть последний релиз в браузере:
 
 ```
-releases/city_v1.1.216.html
+releases/city_v1.1.292.html
 ```
 
 Ничего устанавливать не нужно. Всё внутри файла: геометрия города, рельеф, лес, звук, HUD.
@@ -18,7 +18,7 @@ releases/city_v1.1.216.html
 |---|---|---|
 | Город | ~2 200 зданий, 3 042 дороги, вода, landuse | OpenStreetMap, выгрузка Overpass 2026-11-03 |
 | Рельеф | сетка высот | Copernicus GLO-30 DEM |
-| Лес | маска деревьев, ~60 000 деревьев | ESA WorldCover 2021, тайл N54E093 |
+| Лес | маска деревьев, ~221 000 деревьев | ESA WorldCover 2021, тайл N54E093 |
 | Этажность | приоритет: ручное → gkh2 → OSM → оценка | `1.0/gkh2.csv`, OSM, `map/building_db.csv` |
 
 ## Структура репозитория
@@ -41,7 +41,7 @@ CHANGELOG.md       краткая история изменений
 Полная сборка требует входных данных из `data/raw/`. Кратко:
 
 ```
-python3 tools/extract_release.py releases/city_v1.1.216.html   # JSON из релиза
+python3 tools/extract_release.py releases/city_v1.1.292.html   # JSON из релиза
 ```
 
 Подробности — в `AGENTS.md`.
