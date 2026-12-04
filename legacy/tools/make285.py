@@ -1,6 +1,6 @@
 import re, subprocess
 
-s = open('/home/user/city_v1.1.284.html', encoding='utf-8').read()
+s = open('/home/user/city_v0.1.284.html', encoding='utf-8').read()
 
 def rep(old, new, tag, cnt=1):
     global s
@@ -11,7 +11,7 @@ def rep(old, new, tag, cnt=1):
 # =====================================================================
 # 1. ИНДЕКС ДЕРЕВЬЕВ (для шелеста по близости)
 # =====================================================================
-INDEX = r'''// v1.1.285: индекс деревьев для шелеста. Деревья декодируются в buildForest,
+INDEX = r'''// v0.1.285: индекс деревьев для шелеста. Деревья декодируются в buildForest,
 // там же складываем их XZ в плоский массив и в сетку 24 м, чтобы близость
 // считалась по нескольким ячейкам, а не перебором всех деревьев.
 let TREE_PTS = null, TREE_MAP = null;
@@ -66,7 +66,7 @@ rep("""  console.log('лес:', made, 'деревьев, чанков', FOREST.c
 # =====================================================================
 # 2. НОВЫЙ ЗВУК ШАГА: ОДИН УДАР, ДВЕ ВЕТВИ ФИЛЬТРА
 # =====================================================================
-THUD = r'''// v1.1.285: один шумовой всплеск, разведённый на две ветви фильтра и сведённый
+THUD = r'''// v0.1.285: один шумовой всплеск, разведённый на две ветви фильтра и сведённый
 // в общую огибающую. Раньше шаг по асфальту собирался из ТРЁХ отдельных burst()
 // с задержками 0/12/18 мс; каждый burst — самостоятельный клик с атакой 2 мс,
 // поэтому получалось «тук-тук-тук» ножом по дереву, а не шаг.
@@ -102,7 +102,7 @@ rep("function playStep(run){", THUD, 'thud')
 # тело playStep: две поверхности вместо трёх
 old_body = s[s.index("  if (!ROAD_GRID && world && world.city) ROAD_GRID = buildRoadGrid(world.city);\n  const surf = (ROAD_GRID"):s.index("function sfxSplash(vol_){")]
 NEW_BODY = r'''  if (!ROAD_GRID && world && world.city) ROAD_GRID = buildRoadGrid(world.city);
-  // v1.1.285: категория «мокрый берег» убрана по просьбе. Её звук признан
+  // v0.1.285: категория «мокрый берег» убрана по просьбе. Её звук признан
   // нормальным для обычной земли, поэтому он и стал землёй.
   const isRoad = ROAD_GRID && distRoad(ROAD_GRID, player.x, player.z) < 4;
 
@@ -126,7 +126,7 @@ s = s.replace(old_body, NEW_BODY)
 # =====================================================================
 # 3. ШЛЕПОК ВОДЫ (для озера)
 # =====================================================================
-LAP = r'''// v1.1.285: шлепок у кромки. Ровный шум через ФНЧ звучал как второй ветер —
+LAP = r'''// v0.1.285: шлепок у кромки. Ровный шум через ФНЧ звучал как второй ветер —
 // у настоящей воды слышны именно отдельные всплески, а не подложка.
 function sfxLap(v){
   if (!AC || v <= 0.002) return;
@@ -154,7 +154,7 @@ rep("""  const rainG = g(0), rainMod = g(1);
     x.connect(h); h.connect(gg); gg.connect(rainG);
   }
   rainG.connect(rainMod); rainMod.connect(AC.destination);""",
-"""  // v1.1.285: подложка и капли разведены по отдельным узлам. При слабых осадках
+"""  // v0.1.285: подложка и капли разведены по отдельным узлам. При слабых осадках
   // подложка тише, а капли громче — иначе мелкий дождь звучит как приглушённый ливень.
   const rainG = g(0), rainMod = g(1), rainBed = g(1), rainDrop = g(1);
   const LAY = [[11.3, 1, 900, 7000, 0.50], [17.9, 2, 1400, 5600, 0.36], [23.7, 3, 600, 9000, 0.30]];
@@ -175,7 +175,7 @@ rep("""  // ---- шелест ----
   { const x = src('white', 15.1, 17); x.connect(rustF); rustF.connect(rustG); }
   rustG.connect(AC.destination);""",
 """  // ---- шелест: два слоя, каждый со своей громкостью под порыв ----
-  const rustG = g(1), rustLayers = [];   // v1.1.285: громкость несут СЛОИ, мастер открыт
+  const rustG = g(1), rustLayers = [];   // v0.1.285: громкость несут СЛОИ, мастер открыт
   for (const [secs, seed, bp, q, w] of [[15.1, 17, 3000, 0.7, 1.0], [9.7, 23, 2100, 0.9, 0.55]]){
     const lg = g(0);
     const x = src('white', secs, seed), f = filt('bandpass', bp, q);
@@ -215,18 +215,18 @@ rep("""  AMB = {
 # =====================================================================
 # burst лежит МЕЖДУ audioUpdate и playStep, поэтому срез его задевает.
 # Вырезаем его из исходного 284 и возвращаем в конец нового audioUpdate.
-src284 = open('/home/user/city_v1.1.284.html', encoding='utf-8').read()
+src284 = open('/home/user/city_v0.1.284.html', encoding='utf-8').read()
 _bs = src284.index("function burst(o){")
 _be = src284.index("\n}\n", _bs) + 3
 _burst284 = src284[_bs:_be]
 assert "function burst" in _burst284
 
-old_upd = s[s.index("  // дождь: ниже 2% осадков — ровно ноль"):s.index("// v1.1.285: один шумовой всплеск")]
+old_upd = s[s.index("  // дождь: ниже 2% осадков — ровно ноль"):s.index("// v0.1.285: один шумовой всплеск")]
 NEW_UPD = r'''  // дождь: ниже 2% осадков — ровно ноль
   const rainT = pr < 0.02 ? 0 : 0.26 * Math.sqrt(pr) * vol('volRain') * M * dip;
   setGain(AMB.rain, 'rain', rainT, t);
   if (pr >= 0.02){
-    // v1.1.285: слабый дождь — больше отдельных капель и меньше глухой подложки
+    // v0.1.285: слабый дождь — больше отдельных капель и меньше глухой подложки
     const pw = Math.min(1, pr);
     setGain(AMB.rain.bed,  'bed',  0.50 + 0.50 * pw, t);
     setGain(AMB.rain.drop, 'drop', 1.80 - 1.20 * pw, t);
@@ -282,7 +282,7 @@ rep("    const fallV = 12.0 + 10.0 * WEATHER.precip;", "    const fallV = 16.0 +
 # 7. ГРОМКОСТИ ПО УМОЛЧАНИЮ
 # =====================================================================
 old_def = s[s.index("              volMaster: 100, volMusic: 100,"):s.index("              sunReal: true, sunTime: '12:00'")]
-NEW_DEF = """              // v1.1.285: стартовые громкости из подбора пользователя
+NEW_DEF = """              // v0.1.285: стартовые громкости из подбора пользователя
               // (условия: осадки 5%, ветер 4 м/с)
               volMaster: 100, volMusic: 100, volRain: 35, volWind: 25,
               volRustle: 15, volLake: 30, volStepWalk: 90, volStepRun: 90,
@@ -291,11 +291,11 @@ NEW_DEF = """              // v1.1.285: стартовые громкости и
 s = s.replace(old_def, NEW_DEF)
 
 # версия
-rep("const VERSION = 'v1.1.284';", "const VERSION = 'v1.1.285';", 'ver')
-rep("<title>PS1 City Walker — v1.1.284</title>", "<title>PS1 City Walker — v1.1.285</title>", 'title')
-rep("<h3>PS1 City Explorer — v1.1.284</h3>", "<h3>PS1 City Explorer — v1.1.285</h3>", 'h3')
+rep("const VERSION = 'v0.1.284';", "const VERSION = 'v0.1.285';", 'ver')
+rep("<title>PS1 City Walker — v0.1.284</title>", "<title>PS1 City Walker — v0.1.285</title>", 'title')
+rep("<h3>PS1 City Explorer — v0.1.284</h3>", "<h3>PS1 City Explorer — v0.1.285</h3>", 'h3')
 
-open('/home/user/city_v1.1.285.html', 'w', encoding='utf-8').write(s)
+open('/home/user/city_v0.1.285.html', 'w', encoding='utf-8').write(s)
 print('байт:', len(s.encode()))
 for w in ("treeNear", "thud(", "sfxLap", "rustLayers"):
     print(f'  {w}: {s.count(w)}')

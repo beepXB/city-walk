@@ -1,7 +1,7 @@
 import re, subprocess
 
-SRC = '/home/user/city_v1.1.286.html'
-DST = '/home/user/city_v1.1.287.html'
+SRC = '/home/user/city_v0.1.286.html'
+DST = '/home/user/city_v0.1.287.html'
 s = open(SRC, encoding='utf-8').read()
 
 def rep(old, new, tag, cnt=1):
@@ -18,7 +18,7 @@ def rx(pattern, new, tag, flags=re.S):
 # ===================== ЗВУК: ВОЛНЫ ОЗЕРА =====================
 a = s.index("function lakeWave(v){")
 b = s.index("function sfxDrop(vol_){", a)
-s = s[:a] + """// v1.1.287: волна озера. Буфер шума делается на всю длину волны: прежний 2-секундный
+s = s[:a] + """// v0.1.287: волна озера. Буфер шума делается на всю длину волны: прежний 2-секундный
 // буфер обрывался посреди накатa, и обрыв слышался как одинокий глухой удар.
 // Без удара: подъём фильтра вверх, затем откат вниз, огибающая плавная.
 function lakeWave(v){
@@ -80,7 +80,7 @@ rep("  if (isRoad){",
 # ===================== ДОРОГИ: ИЕРАРХИЯ, ТОЛЩИНА =====================
 rx(r"const ROAD_DEF = \{.*?\n\};",
    """const ROAD_DEF = {
-  // v1.1.287: иерархия сверху вниз: асфальт большой > асфальт дворовый > площадки/парковки > плитка > лесная тропинка
+  // v0.1.287: иерархия сверху вниз: асфальт большой > асфальт дворовый > площадки/парковки > плитка > лесная тропинка
   0: ['road', 12, 0.098], 1: ['road', 10, 0.096], 2: ['road', 8, 0.094], 3: ['alley', 6.5, 0.090], 4: ['alley', 4.5, 0.088],
   5: ['pave', 5, 0.084], 6: ['pave', 1.8, 0.080], 7: ['trail', 1.4, 0.076], 8: ['pave', 1.6, 0.082], 9: ['pave', 2.5, 0.084], 10: ['zebra', 3, 0.100]
 };""", 'road-def')
@@ -105,9 +105,9 @@ rep("  vec3 foamCol = vec3(0.90, 0.93, 0.95);\n  c = mix(c, foamCol, clamp(foam 
 rep("  a = max(a, foam * 0.9);", "  a = max(a, foam * 0.9 * ffade);", 'shore-alpha')
 
 # ===================== ВЕРСИЯ =====================
-rep("const VERSION = 'v1.1.286';", "const VERSION = 'v1.1.287';", 'ver')
-rep("<title>PS1 City Walker — v1.1.286</title>", "<title>PS1 City Walker — v1.1.287</title>", 'title')
-rep("<h3>PS1 City Explorer — v1.1.286</h3>", "<h3>PS1 City Explorer — v1.1.287</h3>", 'h3')
+rep("const VERSION = 'v0.1.286';", "const VERSION = 'v0.1.287';", 'ver')
+rep("<title>PS1 City Walker — v0.1.286</title>", "<title>PS1 City Walker — v0.1.287</title>", 'title')
+rep("<h3>PS1 City Explorer — v0.1.286</h3>", "<h3>PS1 City Explorer — v0.1.287</h3>", 'h3')
 
 open(DST, 'w', encoding='utf-8').write(s)
 print('байт:', len(s.encode()))

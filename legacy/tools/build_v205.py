@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""v1.1.205: сетка 20 м, коллизии на абсолютных высотах, цоколи домов,
+"""v0.1.205: сетка 20 м, коллизии на абсолютных высотах, цоколи домов,
 заборы по склону, деревья по склону."""
 import json, os, re
 
-SRC = '/home/user/build/city_v1.1.204.html'
-OUT = '/home/user/build/city_v1.1.205.html'
+SRC = '/home/user/build/city_v0.1.204.html'
+OUT = '/home/user/build/city_v0.1.205.html'
 html = open(SRC, encoding='utf-8').read()
 
 CITY    = open('/home/user/CITY.json', encoding='utf-8').read()
@@ -334,6 +334,6 @@ html = html[:old_st.start()] + (
   "const STATUE_BOX = { x: %.1f, z: %.1f, hx: 3.2, hz: 3.2, h: 4.8 };"
 ) % (STATUE['x'], STATUE['z'], STATUE['x'], STATUE['z']) + html[old_st.end():]
 
-html = html.replace('v1.1.204', 'v1.1.205')
+html = html.replace('v0.1.204', 'v0.1.205')
 open(OUT, 'w', encoding='utf-8').write(html)
 print('written', OUT, round(os.path.getsize(OUT)/1e6, 2), 'MB')

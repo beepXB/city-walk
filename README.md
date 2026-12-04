@@ -7,7 +7,7 @@
 Открыть последний релиз в браузере:
 
 ```
-releases/city_v1.1.293.html
+releases/city_v0.1.293.html
 ```
 
 Ничего устанавливать не нужно. Всё внутри файла: геометрия города, рельеф, лес, звук, HUD.
@@ -56,7 +56,7 @@ python3 tools/check.py --require-offline   # проверки: JS, данные,
 Восстановить JSON из готового релиза (ничего не ломает):
 
 ```
-python3 tools/extract_release.py releases/city_v1.1.293.html
+python3 tools/extract_release.py releases/city_v0.1.293.html
 ```
 
 Подробности — в `AGENTS.md`.

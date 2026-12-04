@@ -14,8 +14,8 @@ from patchlib import sub_all, sub_once
 
 VENDOR = Path(__file__).resolve().parent.parent / "vendor"
 
-OLD_VERSION = "v1.1.292"
-NEW_VERSION = "v1.1.293"
+OLD_VERSION = "v0.1.292"
+NEW_VERSION = "v0.1.293"
 VERSION_OCCURRENCES = 3  # title, h3, const VERSION
 
 THREE_TAG = '<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>'

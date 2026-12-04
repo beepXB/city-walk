@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""v1.1.202: убрать меш Areas, крыши из полигонов, спавн у дома 24, статуя у ДК, меню на B."""
+"""v0.1.202: убрать меш Areas, крыши из полигонов, спавн у дома 24, статуя у ДК, меню на B."""
 import json, os, base64, re
 
-SRC='/home/user/build/city_v1.1.201.html'   # база: уже с озером и меню
-OUT='/home/user/build/city_v1.1.202.html'
+SRC='/home/user/build/city_v0.1.201.html'   # база: уже с озером и меню
+OUT='/home/user/build/city_v0.1.202.html'
 html=open(SRC,encoding='utf-8').read()
 
 # ---------- 1. выбросить меш Areas ----------
@@ -104,8 +104,8 @@ html = html.replace('<p class="hint">Esc — сменить локацию</p>',
                     '<p class="hint">B — открыть это меню в игре</p>')
 
 # ---------- 7. версия ----------
-html = html.replace('<title>PS1 City Walker — v1.1.201</title>', '<title>PS1 City Walker — v1.1.202</title>')
-html = html.replace('<h3>PS1 City Explorer — v1.1.201</h3>', '<h3>PS1 City Explorer — v1.1.202</h3>')
+html = html.replace('<title>PS1 City Walker — v0.1.201</title>', '<title>PS1 City Walker — v0.1.202</title>')
+html = html.replace('<h3>PS1 City Explorer — v0.1.201</h3>', '<h3>PS1 City Explorer — v0.1.202</h3>')
 
 
 # ---------- 8. insideBuilding по полигонам CITY (roofGrid пуст без меша) ----------

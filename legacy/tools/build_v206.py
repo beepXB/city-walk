@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""v1.1.206: TER.get по треугольникам меша + лес с отступом + отладка."""
+"""v0.1.206: TER.get по треугольникам меша + лес с отступом + отладка."""
 import json, os, re
 
-SRC = '/home/user/build/city_v1.1.205.html'
-OUT = '/home/user/build/city_v1.1.206.html'
+SRC = '/home/user/build/city_v0.1.205.html'
+OUT = '/home/user/build/city_v0.1.206.html'
 html = open(SRC, encoding='utf-8').read()
 
 CITY    = open('/home/user/CITY.json', encoding='utf-8').read()
@@ -282,6 +282,6 @@ if old_st:
       "const STATUE_BOX = { x: %.1f, z: %.1f, hx: 3.2, hz: 3.2, h: 4.8 };"
     ) % (STATUE['x'], STATUE['z'], STATUE['x'], STATUE['z']) + html[old_st.end():]
 
-html = html.replace('v1.1.205', 'v1.1.206')
+html = html.replace('v0.1.205', 'v0.1.206')
 open(OUT, 'w', encoding='utf-8').write(html)
 print('written', OUT, round(os.path.getsize(OUT)/1e6, 2), 'MB')

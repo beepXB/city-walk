@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""v1.1.205: сетка 20 м, маски через растр, кластеризация леса."""
+"""v0.1.205: сетка 20 м, маски через растр, кластеризация леса."""
 import xml.etree.ElementTree as ET, json, math, os
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
 
-# ============ ПУТИ (v1.1.217) ============
+# ============ ПУТИ (v0.1.217) ============
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 def _find(name, *cands):
     for c in cands:
@@ -21,7 +21,7 @@ OUT_DIR  = os.environ.get('CITY_OUT', '/home/user/work')
 def outp(n): return os.path.join(OUT_DIR, n)
 print('OSM:', OSM_PATH)
 
-# ============ ЭТАЖНОСТЬ ИЗ building_db.csv (v1.1.217) ============
+# ============ ЭТАЖНОСТЬ ИЗ building_db.csv (v0.1.217) ============
 import csv as _csv
 LEVELS = {}
 with open(DB_PATH, encoding='utf-8') as _f:
@@ -161,7 +161,7 @@ def nm(s):
 
 B_ = []; Rd = []; Ar = []; Fe = []; Ra = []
 
-# ============ ГРАНИЦЫ ИГРОВОЙ ТЕРРИТОРИИ (v1.1.219) ============
+# ============ ГРАНИЦЫ ИГРОВОЙ ТЕРРИТОРИИ (v0.1.219) ============
 # Рельеф: x -4600..2800 м, z -2900..3500 м. Здания целиком за его пределами
 # рендерились на высоте края — выглядели висящими. Отключаем их.
 TBX0, TBX1, TBZ0, TBZ1 = -4600.0, 2800.0, -2900.0, 3500.0
@@ -238,7 +238,7 @@ for wid, nds, t in ways:
     if am == 'parking' and closed(P): Ar.append([0,P[:-2]]); continue
     if lu == 'garages' and closed(P): Ar.append([3,P[:-2]]); continue
 
-# ============ МУЛЬТИПОЛИГОНЫ ЗДАНИЙ (v1.1.217) ============
+# ============ МУЛЬТИПОЛИГОНЫ ЗДАНИЙ (v0.1.217) ============
 # Здания-relation с тегом building=* раньше терялись: школы №95/96/97/100/102/103/106/90 и ещё 4.
 # Берём внешние кольца, сшиваем, оставляем самое большое. Дыры (inner) игнорируем.
 Wmap = {wid: nds for wid, nds, t in ways}
@@ -543,7 +543,7 @@ def species_noise(N, seed):
     return big[:NZ, :NX]
 
 nA = species_noise(24, 11)
-nB = species_noise(80, 22)   # v1.1.226: было 40 — пятна пород были слишком крупными
+nB = species_noise(80, 22)   # v0.1.226: было 40 — пятна пород были слишком крупными
 
 PROB = np.zeros((NZ, NX), dtype=np.float32)
 PROB[CLS == 10] = 1.00

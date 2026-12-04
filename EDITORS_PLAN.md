@@ -11,7 +11,7 @@
 ```
 data/raw (DEM, WorldCover, map.osm)
       ↓  tools/gen_vXXX.py
-data/intermediate/v1.1.XXX/{CITY,TERRAIN,FOREST}.json
+data/intermediate/v0.1.XXX/{CITY,TERRAIN,FOREST}.json
       ↓  tools/rebuild_from_intermediate.py
 releases/city_vX.html
 ```

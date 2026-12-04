@@ -1,6 +1,6 @@
 import re, subprocess
 
-s = open('/home/user/city_v1.1.282.html', encoding='utf-8').read()
+s = open('/home/user/city_v0.1.282.html', encoding='utf-8').read()
 
 def rep(old, new, tag, cnt=1):
     global s
@@ -14,7 +14,7 @@ def rep(old, new, tag, cnt=1):
 rep("""    const fallV = 4.5 + 4.0 * WEATHER.precip;
     rm.uPhase.value += fallV * dt;
     rm.uLen.value = 0.1 + 0.02 * fallV;""",
-"""    // v1.1.283: 4.5+4 было слишком медленно (12 м/с — минимум, 22 — в ливень).
+"""    // v0.1.283: 4.5+4 было слишком медленно (12 м/с — минимум, 22 — в ливень).
     // Длина штриха пропорциональна скорости: при 12 м/с 0.34 м, при 22 — 0.62 м.
     const fallV = 12.0 + 10.0 * WEATHER.precip;
     rm.uPhase.value += fallV * dt;
@@ -28,7 +28,7 @@ old_end = s.index("function buildStars(){")
 NEW_SPL = r'''const RIPPLE_N = 260, DROPLET_N = 220;
 let SPL = null, AMB = null, FOOT_BUS = null, LAKE_PROX = 0, lakeT = 0, lastDrop = 0, noiseB = null;
 
-// v1.1.283: брызги переписаны. Было — точечные спрайты с кольцом, читались как
+// v0.1.283: брызги переписаны. Было — точечные спрайты с кольцом, читались как
 // мыльные пузыри. Стало два отдельных явления:
 //   вода  — плоское кольцо РЯБИ, лежащее в плоскости поверхности (как в GTA3);
 //   земля — 3-5 мелких ПИКСЕЛЬНЫХ капель, летящих вверх и падающих под гравитацией.
@@ -210,7 +210,7 @@ rep('<div id="canvas-container"></div>',
 
 rep('<div id="menu">',
 '''<style>
-  /* v1.1.283: экранное зерно при дожде. Маленький canvas растягивается
+  /* v0.1.283: экранное зерно при дожде. Маленький canvas растягивается
      с image-rendering:pixelated и накладывается через overlay. */
   #grain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
          z-index:5;image-rendering:pixelated;mix-blend-mode:overlay;opacity:0;
@@ -219,7 +219,7 @@ rep('<div id="menu">',
   <div id="menu">''', 'grain-css')
 
 GRAIN_JS = r'''
-// ---- v1.1.283: экранное зерно при дожде ----
+// ---- v0.1.283: экранное зерно при дожде ----
 let GRAIN = null;
 function grainInit(){
   const cv = document.getElementById('grain');
@@ -272,7 +272,7 @@ function audioApplyVolumes(){
     MENU_TRACK.master.gain.value = MENU_TRACK.vol * vol('volMusic') * vol('volMaster');
 }
 
-// v1.1.283: петля без щелчка на склейке. Было: линейный кроссфейд 0.25 с, из-за
+// v0.1.283: петля без щелчка на склейке. Было: линейный кроссфейд 0.25 с, из-за
 // него провал громкости посередине — слышно как ритмичную «рвань».
 // Стало: равномощный (cos/sin) кроссфейд 0.5 с на длинной петле.
 function loopBuf(kind, secs, seed){
@@ -387,7 +387,7 @@ s = s[:a] + NEW_AUDIO + s[b:]
 # steps / splash / drop / jump / bite / growl с громкостями
 a = s.index("function playStep(run){")
 b = s.index("\nfunction sfxJump(){", a)
-NEW_STEP = r'''// v1.1.283: шаги переписаны. Было два фиксированных всплеска — каждый шаг
+NEW_STEP = r'''// v0.1.283: шаги переписаны. Было два фиксированных всплеска — каждый шаг
 // звучал одинаково, отсюда «комично». Стало: пятка (низкий удар), подошва
 // (короткий шорох), плюс разброс высоты ±10% и громкости ±15% на каждый шаг.
 function playStep(run){
@@ -474,7 +474,7 @@ rep("  updateSplashes(dt);\n  audioUpdate(dt);", "  updateSplashes(dt);\n  audio
 VOL_KEYS = """volMaster,volMusic,volRain,volWind,volRustle,volLake,volStepWalk,volStepRun,volSplash,volDrop,volJump,volBite,volGrowl"""
 VOL_DEF = ", ".join(f"{k}: 100" for k in VOL_KEYS.split(","))
 
-EARLY = """// v1.1.283: громкости по звукам. ОБЪЯВЛЕНО ДО Settings: apply() вызывается
+EARLY = """// v0.1.283: громкости по звукам. ОБЪЯВЛЕНО ДО Settings: apply() вызывается
 // раньше аудио-блока и обращается к этим значениям (иначе TDZ).
 // 100 = как было до этой версии, диапазон 0..200.
 const AUDIO_V = {};
@@ -491,7 +491,7 @@ rep("  DEFAULTS: { scale: 3, snap: true, dither: 50, levels: 31, far: 360, fov: 
 
 # применение громкостей в apply()
 rep("    const el = $('v-scale'); if (el) el.textContent = c.scale + 'x';",
-"""    // v1.1.283: громкости по звукам
+"""    // v0.1.283: громкости по звукам
     for (const k of SOUND_VOL_KEYS) AUDIO_V[k] = (typeof c[k] === 'number' ? c[k] : 100) / 100;
     // apply() вызывается раньше, чем объявлен MENU_TRACK, поэтому громкость
     // музыки трогаем только когда аудио уже поднято
@@ -502,7 +502,7 @@ rep("    const el = $('v-scale'); if (el) el.textContent = c.scale + 'x';",
 
 # список ключей + построение UI
 SOUND_UI = r'''
-// v1.1.283: задел под отдельные громкости. 100% — как было до этой версии.
+// v0.1.283: задел под отдельные громкости. 100% — как было до этой версии.
 const SOUND_VOL_KEYS = ['volMaster','volMusic','volRain','volWind','volRustle','volLake',
                         'volStepWalk','volStepRun','volSplash','volDrop','volJump','volBite','volGrowl'];
 const SOUND_VOL_UI = [
@@ -613,11 +613,11 @@ rep("    set('s-gamma', c.gamma); set('s-bright', c.bright);",
     "    set('s-gamma', c.gamma); set('s-bright', c.bright);\n    set('s-grain', typeof c.grain === 'number' ? c.grain : 100);\n    syncSoundUI();", 'sync-grain')
 
 # версия
-rep("const VERSION = 'v1.1.282';", "const VERSION = 'v1.1.283';", 'ver')
-rep("<title>PS1 City Walker — v1.1.282</title>", "<title>PS1 City Walker — v1.1.283</title>", 'title')
-rep("<h3>PS1 City Explorer — v1.1.282</h3>", "<h3>PS1 City Explorer — v1.1.283</h3>", 'h3')
+rep("const VERSION = 'v0.1.282';", "const VERSION = 'v0.1.283';", 'ver')
+rep("<title>PS1 City Walker — v0.1.282</title>", "<title>PS1 City Walker — v0.1.283</title>", 'title')
+rep("<h3>PS1 City Explorer — v0.1.282</h3>", "<h3>PS1 City Explorer — v0.1.283</h3>", 'h3')
 
-open('/home/user/city_v1.1.283.html', 'w', encoding='utf-8').write(s)
+open('/home/user/city_v0.1.283.html', 'w', encoding='utf-8').write(s)
 print('байт:', len(s.encode()))
 print('grain:', s.count("updateGrain"), '| ripple:', s.count("aCorner"), '| vol:', s.count("SOUND_VOL_UI"))
 for k, blk in enumerate(re.findall(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", s, flags=re.S)):

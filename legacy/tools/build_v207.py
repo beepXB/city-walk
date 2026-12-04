@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""v1.1.207: деревья (парение+породы), дороги по рельефу, быстрый F9."""
+"""v0.1.207: деревья (парение+породы), дороги по рельефу, быстрый F9."""
 import json, os, re
 
-SRC = '/home/user/build/city_v1.1.206.html'
-OUT = '/home/user/build/city_v1.1.207.html'
+SRC = '/home/user/build/city_v0.1.206.html'
+OUT = '/home/user/build/city_v0.1.207.html'
 html = open(SRC, encoding='utf-8').read()
 
 CITY    = open('/home/user/CITY.json', encoding='utf-8').read()
@@ -213,6 +213,6 @@ html = html[:m.start()] + """SPAWNS = {
          'lx':SP['len']['x'],'lz':SP['len']['z'],'lyaw':SP['len']['yaw'],
          'kx':SP['lake']['x'],'kz':SP['lake']['z'],'kyaw':SP['lake']['yaw']} + html[m.end():]
 
-html = html.replace('v1.1.206', 'v1.1.207')
+html = html.replace('v0.1.206', 'v0.1.207')
 open(OUT, 'w', encoding='utf-8').write(html)
 print('written', OUT, round(os.path.getsize(OUT)/1e6, 2), 'MB')

@@ -10,7 +10,7 @@
 
 Читает data/intermediate/<ver>/TERRAIN.json, пишет туда же + манифест.
 
-    python3 tools/carve_areas.py v1.1.224 v1.1.225
+    python3 tools/carve_areas.py v0.1.224 v0.1.225
 """
 import json, math, os, sys
 import numpy as np

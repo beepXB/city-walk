@@ -5,8 +5,8 @@
 и пересобрать без DEM и WorldCover — они нужны только чтобы менять рельеф и лес.
 
 Использование:
-    python3 tools/extract_release.py releases/city_v1.1.216.html
-    python3 tools/extract_release.py releases/city_v1.1.215.html --out data/intermediate/v1.1.215
+    python3 tools/extract_release.py releases/city_v0.1.216.html
+    python3 tools/extract_release.py releases/city_v0.1.215.html --out data/intermediate/v0.1.215
 
 Результат: <out>/CITY.json, TERRAIN.json, FOREST.json + manifest.json с хешами.
 
@@ -22,7 +22,7 @@ def extract(html_path, out_dir):
     version = 'unknown'
     m = re.search(r'v1\.1\.(\d+)', html)
     if m:
-        version = 'v1.1.' + m.group(1)
+        version = 'v0.1.' + m.group(1)
 
     os.makedirs(out_dir, exist_ok=True)
     manifest = {'source': os.path.basename(html_path), 'version': version, 'blocks': {}}
@@ -56,7 +56,7 @@ def main():
 
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     m = re.search(r'v1\.1\.(\d+)', os.path.basename(a.html))
-    out = a.out or os.path.join(root, 'data', 'intermediate', 'v1.1.' + (m.group(1) if m else 'x'))
+    out = a.out or os.path.join(root, 'data', 'intermediate', 'v0.1.' + (m.group(1) if m else 'x'))
     print('извлекаю', a.html, '->', out)
     extract(a.html, out)
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Сборка базы зданий с этажностью и комментарием (v1.1.216 data).
+"""Сборка базы зданий с этажностью и комментарием (v0.1.216 data).
 
 Приоритет этажности:
   1. gkh2.csv по адресу (улица + дом)                       -> lv_src = gkh2
@@ -104,7 +104,7 @@ def main():
                            'area_m2': round(abs(a)/2,1), 'building': bt, 'cat': BCAT.get(bt),
                            'name': t.get('name',''), 'street': t.get('addr:street',''),
                            'housenumber': t.get('addr:housenumber',''), 'osm_levels': t.get('building:levels',''),
-                           # v1.1.220: комментарии из JOSM (теги note / description)
+                           # v0.1.220: комментарии из JOSM (теги note / description)
                            'osm_note': (t.get('note') or t.get('description') or '')})
     rows = final_rows
 
@@ -115,7 +115,7 @@ def main():
         g = gkh.get(key) if key else None
         if g and g[0]['lv'] is not None:
             # ИЕРАРХИЯ УТВЕРЖДЕНА В DEVLOG (2026-11-04): gkh2 → osm → оценка → manual.
-            # gkh2 идёт первым для ВСЕХ зданий по адресу. Введённые в v1.1.226
+            # gkh2 идёт первым для ВСЕХ зданий по адресу. Введённые в v0.1.226
             # ограничения (только жилые типы, отсечение пристроек) были ошибкой:
             # они отбрасывали gkh2 там, где он единственный источник правды —
             # например, проезд Мира 6 помечен в OSM как construction, но это
@@ -131,7 +131,7 @@ def main():
                 final = DEFAULT_LV.get(cat, 2); src = 'оценка'
         man = manual.get(r['osm_id'], {})
         r['manual_levels'] = man.get('manual_levels', '')
-        # v1.1.220: если ручного комментария нет — берём note/description из OSM (ставится в JOSM)
+        # v0.1.220: если ручного комментария нет — берём note/description из OSM (ставится в JOSM)
         r['comment'] = man.get('comment', '') or r.get('osm_note', '')
         if r['manual_levels']:
             try:

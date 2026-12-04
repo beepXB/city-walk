@@ -1,6 +1,6 @@
 import re, subprocess
 
-s = open('/home/user/city_v1.1.279.html', encoding='utf-8').read()
+s = open('/home/user/city_v0.1.279.html', encoding='utf-8').read()
 
 def rep(old, new, tag, cnt=1):
     global s
@@ -9,7 +9,7 @@ def rep(old, new, tag, cnt=1):
     s = s.replace(old, new)
 
 NEW_CAUST = r'''  // ---------- КАУСТИКИ ----------
-  // v1.1.280: направление от ветра, как в 277 (касательная у берега давала сингулярности)
+  // v0.1.280: направление от ветра, как в 277 (касательная у берега давала сингулярности)
   vec2 wper = vec2(-wdir.y, wdir.x);
 
   float i0f = floor(uPhase);
@@ -107,7 +107,7 @@ assert len(re.findall(pat2, s)) == 1
 s = re.sub(pat2, "", s)
 
 assert s.count("function shoreTangent") == 1
-a = s.index("// v1.1.279: касательная вдоль берега.")
+a = s.index("// v0.1.279: касательная вдоль берега.")
 endtok = "return [tx / L, tz / L];\n}\n"
 b = s.index(endtok, a) + len(endtok)
 s = s[:a] + s[b:]
@@ -127,14 +127,14 @@ j2 = s.index("`;", i2) + 2
 s = s[:i2] + NEW_SWASH + s[j2:]
 
 # 4. версия
-rep("const VERSION = 'v1.1.279';", "const VERSION = 'v1.1.280';", 'ver')
-rep("<title>PS1 City Walker — v1.1.279</title>", "<title>PS1 City Walker — v1.1.280</title>", 'title')
-rep("<h3>PS1 City Explorer — v1.1.279</h3>", "<h3>PS1 City Explorer — v1.1.280</h3>", 'h3')
+rep("const VERSION = 'v0.1.279';", "const VERSION = 'v0.1.280';", 'ver')
+rep("<title>PS1 City Walker — v0.1.279</title>", "<title>PS1 City Walker — v0.1.280</title>", 'title')
+rep("<h3>PS1 City Explorer — v0.1.279</h3>", "<h3>PS1 City Explorer — v0.1.280</h3>", 'h3')
 
 for w in ("aShT", "shoreTangent", "vShT", "g.sht"):
     assert s.count(w) == 0, (w, s.count(w))
 
-open('/home/user/city_v1.1.280.html', 'w', encoding='utf-8').write(s)
+open('/home/user/city_v0.1.280.html', 'w', encoding='utf-8').write(s)
 print('байт:', len(s.encode()))
 for k, blk in enumerate(re.findall(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", s, flags=re.S)):
     fn = f'/tmp/e{k}.js'

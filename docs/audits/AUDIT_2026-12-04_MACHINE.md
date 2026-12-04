@@ -9,14 +9,14 @@ audit:
     audit_date: 2026-12-04
     audited_by: "kimi-k3 (SYNTX.AI) — automated code+docs audit"
     prior_audit: legacy/docs/city-walk_audit.md (2026-11-04, by previous AI agent)
-    latest_release: v1.1.292 (releases/city_v1.1.292.html, 7,182,262 bytes, 2026-11-21)
-    data_version: "CITY/TERRAIN/FOREST unchanged since at least v1.1.288 (md5-identical across 288-292)"
+    latest_release: v0.1.292 (releases/city_v0.1.292.html, 7,182,262 bytes, 2026-11-21)
+    data_version: "CITY/TERRAIN/FOREST unchanged since at least v0.1.288 (md5-identical across 288-292)"
 
   state_summary: |
     Playable PS1-style 3D walker (Three.js r128, single self-contained HTML,
     works offline via double-click, GLTF base64-embedded). Three spawn points,
     bear hazard, weather/day-night cycle, WebAudio ambience, settings menu, HUD.
-    Active development stalled 2026-11-21 at v1.1.292.
+    Active development stalled 2026-11-21 at v0.1.292.
 
   metrics:
     city: {buildings: 2200, roads: 3042, areas: 291, fences: 222, towers: 14, water_bodies: 31, river_segments: 15, poi: 468, names: 1586}
@@ -62,7 +62,7 @@ audit:
       area: architecture
       title: "Whole game is one hand-edited 7 MB artifact; edits are string-surgery patches"
       detail: "Every version is produced by makeXXX.py that reads /home/user/city_vX.html, applies exact-string replacements and writes the next 7 MB file. There is no source-of-truth module tree; the HTML is the source. Merge conflicts between parallel edits are silent; one bad replace corrupts 7 MB."
-      evidence: "tools/make292.py: SRC=/home/user/city_v1.1.291.html -> DST=/home/user/city_v1.1.292.html via rep() asserts; 33 makeXXX/genXXX one-off scripts in tools/."
+      evidence: "tools/make292.py: SRC=/home/user/city_v0.1.291.html -> DST=/home/user/city_v0.1.292.html via rep() asserts; 33 makeXXX/genXXX one-off scripts in tools/."
       industry_fix: "Split into src/ ES modules (city.js, terrain.js, water.js, weather.js, audio.js, bears.js, hud.js) + a single build step that inlines data and minifies into the release artifact. Keep the release format (one HTML) but generate it, never hand it."
 
     - id: G4
@@ -92,7 +92,7 @@ audit:
       severity: critical
       title: "Git history is a single snapshot commit — no incremental history"
       detail: "git log shows ONE commit (9c49d02, 2026-11-21) adding everything. 2 weeks of DEVLOG (versions 262-292) have no commit-level history; rollback = pick an old 7 MB html. Prior audit (2026-11-04) already flagged missing .git history; it was 'fixed' by one giant upload, which discards the benefit again."
-      industry_fix: "Commit per version going forward (one release + docs per commit). Optionally rewrite nothing — just start clean from here: tag v1.1.292 as baseline 'archive/era-1', continue on main with small commits."
+      industry_fix: "Commit per version going forward (one release + docs per commit). Optionally rewrite nothing — just start clean from here: tag v0.1.292 as baseline 'archive/era-1', continue on main with small commits."
 
     - id: P2
       severity: high
@@ -103,7 +103,7 @@ audit:
     - id: P3
       severity: high
       title: "Documentation rot: README/ARCHITECTURE/AGENTS lag the product by months"
-      detail: "README quickstart still points to releases/city_v1.1.216.html (current=292). ARCHITECTURE.md says terrain grid is 20 m (actual 10 m — EDITORS_PLAN itself flags the discrepancy). AGENTS.md references tag v1.1.216-ref and 'make' targets that don't exist. CHANGELOG stops at v1.1.269 while RELEASES.md reaches 292."
+      detail: "README quickstart still points to releases/city_v0.1.216.html (current=292). ARCHITECTURE.md says terrain grid is 20 m (actual 10 m — EDITORS_PLAN itself flags the discrepancy). AGENTS.md references tag v0.1.216-ref and 'make' targets that don't exist. CHANGELOG stops at v0.1.269 while RELEASES.md reaches 292."
       industry_fix: "Single source of truth: generate README version pointer + ARCHITECTURE counters from RELEASES.md at build time, or add a CI-ish check script that fails when they diverge."
 
     - id: P4
@@ -127,7 +127,7 @@ audit:
   plan_fix:   # ordered, ~3 phases
     phase_0_hygiene_days_1_2:
       - "Baseline commit discipline: tag current HEAD as era/baseline-2026-11; from now 1 commit = 1 version bump + docs."
-      - "Refresh README/ARCHITECTURE/AGENTS pointers to v1.1.292; reconcile 10m vs 20m grid note; regenerate or trim CHANGELOG tail (270-292)."
+      - "Refresh README/ARCHITECTURE/AGENTS pointers to v0.1.292; reconcile 10m vs 20m grid note; regenerate or trim CHANGELOG tail (270-292)."
       - "Add .gitignore, LICENSE, requirements.txt; move version-stamped scripts to legacy/tools/."
     phase_1_pipeline_week_1_2:
       - "Consolidate makeXXX.py into tools/build.py (+patch dir patches/NNNN_description.py), parameterize paths, delete /home/user hardcodes."
@@ -149,14 +149,14 @@ audit:
     - "Read AGENTS.md §'do not touch' before ANY edit. The list is contractual."
     - "SPAWNS/STATUE are JS literals, NOT extracted by extract_release.py — rebuilding from intermediate JSON loses them; they must be re-injected or the template must be the latest html."
     - "TERRAIN grid is 10 m (ARCHITECTURE.md says 20 — trust the data, fix the doc)."
-    - "data/intermediate only covers v1.1.215..236; 262-292 have no intermediate JSONs, so 'rebuild from data' is impossible for current versions — the HTML is the only source. Extract first if you need data."
+    - "data/intermediate only covers v0.1.215..236; 262-292 have no intermediate JSONs, so 'rebuild from data' is impossible for current versions — the HTML is the only source. Extract first if you need data."
     - "Prior audit (2026-11-04) found two diverging zip archives; current repo looks consolidated, but map/game_data contains TWO different geojson sets (full vs address-based) — provenance of the 'current' one is undocumented."
 
-  remediation:  # applied after the audit, 2026-12-04 evening, released in v1.1.293
+  remediation:  # applied after the audit, 2026-12-04 evening, released in v0.1.293
     note: "Problems of the game itself (G1-G5) are untouched. Only pipeline/build/offline items moved."
     fixed:
       - id: G6
-        released_in: v1.1.293
+        released_in: v0.1.293
         what: "three.js r128 (603,445 B) + GLTFLoader 0.128 (96,550 B) inlined from vendor/ by patches/293-vendor-three.py; CDN <script src> tags removed."
         verification: "tools/check.py --require-offline: 0 external loads, 5 inline blocks, all syntax-clean; file 7,123,814 -> 7,882,104 B."
         residual: "install window shrunk but artifact grew ~700 KB; three r128 remains a hard dependency frozen at r128."
@@ -172,11 +172,11 @@ audit:
         what: "tools/check.py: node --check per inline block; CITY/TERRAIN/FOREST JSON validation incl. len(h)==n*m; required-function presence; network-load vs URL-mention separation."
         residual: "Manual invocation, no CI, no Playwright in the loop. Visual quality still unverifiable automatically."
       - id: P3
-        what: "README/ARCHITECTURE/AGENTS updated to v1.1.293: build commands, patches/, explicit ban on makeNNN.py in repo root."
+        what: "README/ARCHITECTURE/AGENTS updated to v0.1.293: build commands, patches/, explicit ban on makeNNN.py in repo root."
         residual: "Counters not generated from RELEASES.md; CHANGELOG.md ordering still broken historically (new entries appended at tail per its own header note)."
       - id: P1
         what: "One commit per version from here on (pipeline, docs, release)."
-        residual: "History before v1.1.293 remains a single snapshot commit."
+        residual: "History before v0.1.293 remains a single snapshot commit."
     not_started:
       - "G1 core gameplay loop"
       - "G2 InstancedMesh / LOD / chunked geometry"

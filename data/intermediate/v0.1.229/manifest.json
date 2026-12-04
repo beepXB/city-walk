@@ -1,0 +1,18 @@
+{
+  "source": "v0.1.229: вода выкопана (carve_water), POI 454",
+  "version": "v0.1.229",
+  "blocks": {
+    "CITY": {
+      "bytes": 574570,
+      "sha256": "428347bcb9720d24de0ca96dd053379221f54a0a2a2b1d805981316b1b110c3a"
+    },
+    "TERRAIN": {
+      "bytes": 1976468,
+      "sha256": "81c99a8ad422de919c80e17601e760ba9f8a3a1c3ee44eaaa6f4bbe0aa72415c"
+    },
+    "FOREST": {
+      "bytes": 1480309,
+      "sha256": "8d6796bd4d49d30b7413d47aa4464e78bcfcbd2aa10c3d0b80863c2d8359d6bf"
+    }
+  }
+}

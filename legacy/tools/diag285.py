@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     br = p.chromium.launch(args=['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required'])
     pg = br.new_page(viewport={'width':320,'height':200})
-    pg.goto('file:///home/user/city_v1.1.285.html', wait_until='load', timeout=240000)
+    pg.goto('file:///home/user/city_v0.1.285.html', wait_until='load', timeout=240000)
     time.sleep(50)
     pg.evaluate("() => { try { audioInit(); } catch(e){} }")
     pg.evaluate("() => document.getElementById('btn-start')?.click()"); time.sleep(2)

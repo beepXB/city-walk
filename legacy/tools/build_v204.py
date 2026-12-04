@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Сборка v1.1.204: фиксированное начало, рельеф, лес спрайтами, озеро Городское."""
+"""Сборка v0.1.204: фиксированное начало, рельеф, лес спрайтами, озеро Городское."""
 import json, os, re
 
-SRC = '/home/user/build/city_v1.1.203.html'
-OUT = '/home/user/build/city_v1.1.204.html'
+SRC = '/home/user/build/city_v0.1.203.html'
+OUT = '/home/user/build/city_v0.1.204.html'
 html = open(SRC, encoding='utf-8').read()
 
 CITY    = open('/home/user/CITY.json', encoding='utf-8').read()
@@ -430,7 +430,7 @@ html = html.replace("""    <div class="pick" data-spawn="len">
     </div>""", 1)
 
 # версия
-html = html.replace('v1.1.203', 'v1.1.204')
+html = html.replace('v0.1.203', 'v0.1.204')
 
 os.makedirs('/home/user/build', exist_ok=True)
 open(OUT, 'w', encoding='utf-8').write(html)

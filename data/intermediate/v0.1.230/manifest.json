@@ -1,0 +1,18 @@
+{
+  "source": "v0.1.230: воротца в плоскости забора (резка сегментов), гидранты-люки, памятники, площадки",
+  "version": "v0.1.230",
+  "blocks": {
+    "CITY": {
+      "bytes": 574857,
+      "sha256": "fd907fd400412c0e4e7b26d73284d0677f03db6dcbab2c8e03d74149a6c756bb"
+    },
+    "TERRAIN": {
+      "bytes": 1976468,
+      "sha256": "81c99a8ad422de919c80e17601e760ba9f8a3a1c3ee44eaaa6f4bbe0aa72415c"
+    },
+    "FOREST": {
+      "bytes": 1483369,
+      "sha256": "cf0d48e26edc1129d9cfa88a541fa10fcbc816af72d9d3099ce2aa9d6530a5e0"
+    }
+  }
+}

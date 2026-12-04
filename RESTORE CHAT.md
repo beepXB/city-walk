@@ -26,7 +26,7 @@ Now I'm settling on the plan itself: create the numbered task list first, then t
 
 I'm going back over the project rules: serial edits on one file only, with every anchor checked once before writing anything. After writing, I'll verify the version change, run the syntax check, and confirm the page still opens. I also need to keep off the restricted functions like buildWorld, physics and the style blocks unless the user explicitly agrees.
 
-I'm checking the AGENTS.md note on version numbering and the date format for the changelog entries. The version bump goes from v1.1.216 to v1.1.262, and the new entries should carry today's date, 2026-11-10.
+I'm checking the AGENTS.md note on version numbering and the date format for the changelog entries. The version bump goes from v0.1.216 to v0.1.262, and the new entries should carry today's date, 2026-11-10.
 
 Now I'm checking the version and title strings in the file header, since the project rules say the title and h3 have to match the filename and the VERSION constant.
 
@@ -582,7 +582,7 @@ Checking the `alt` scope: it's declared inside the cloudy block, so the shared b
 
 I'm laying out the last edits for the sky shader: the uRainK uniform will reach the scene materials automatically through the shared object, but the explicit sky material entry still needs its own line. After that I'm wrapping up the sun threshold and the cloud horizon clamp, then planning a single regex-checked edit script with a version bump.
 
-I'm checking whether replacing every "v1.1.261" in the file is safe, since that would also touch the inline changelog comments, not just the title. I'm thinking about using a narrower match on the title strings and then confirming the counts with a grep afterward so the h3 and title stay in sync.
+I'm checking whether replacing every "v0.1.261" in the file is safe, since that would also touch the inline changelog comments, not just the title. I'm thinking about using a narrower match on the title strings and then confirming the counts with a grep afterward so the h3 and title stay in sync.
 
 I'm checking whether replacing the version string everywhere could also change historical changelog comments, so I'll only target the exact VERSION constant, the title and h3 strings, and make the title and h3 replacements with a regex that matches their current text.
 
@@ -1202,7 +1202,7 @@ I'm working out the night-time rain fog next: with the rain mix at night, the ho
 
 Next I'm pinning down the sun-disc gate: I'll match the whole `if (uSunDir.y > 0.0){` block with a regex that stops at the closing brace at the same indentation, so the replacement covers the entire block and nothing inside it.
 
-I'm now writing the sun-disc gate replacement, matching the whole `if (uSunDir.y > 0.0){` block with a regex, and updating the comment above it so it no longer describes the old v1.1.251 threshold. After that I'll handle the cloud sky mapping line.
+I'm now writing the sun-disc gate replacement, matching the whole `if (uSunDir.y > 0.0){` block with a regex, and updating the comment above it so it no longer describes the old v0.1.251 threshold. After that I'll handle the cloud sky mapping line.
 
 Next I'm rewriting the cloud sky mapping so the view direction is divided by a softened vertical component, which keeps the projection stable near the horizon. After that I'll handle the cloud horizon fade by replacing the gating line and its stale comment block.
 
@@ -1767,11 +1767,11 @@ I'm reasoning through the rain fog at night: the mix at the test point would dro
 
 I'm settling on a dim night-time color for the rain fog, around (0.07, 0.08, 0.095), roughly 40–50% of the night haze value, so rain at night reads darker than dry night air. The daytime rain fog keeps its current formula, and the distance haze stays as it is since it's already dark at night.
 
-Checking the rest of the night-rain sky shader to confirm the dark rain color will pull the sky down under rain after dark. Then I'll bump the version to v1.1.262 in the title and heading, and grep for any changelog list in the HTML that might mention the older version.
+Checking the rest of the night-rain sky shader to confirm the dark rain color will pull the sky down under rain after dark. Then I'll bump the version to v0.1.262 in the title and heading, and grep for any changelog list in the HTML that might mention the older version.
 
 Checking the sun-gate anchor is present once before editing.
 
-Next I'm writing a Python script that copies the file to the v1.1.262 name and applies each edit through a helper that checks the anchor text occurs exactly once before replacing it.
+Next I'm writing a Python script that copies the file to the v0.1.262 name and applies each edit through a helper that checks the anchor text occurs exactly once before replacing it.
 
 I'm making the edit safer by avoiding exact whitespace matching: I'll target the `shared.uPrecip.value = WEATHER.precip;` line directly, since that anchor should appear only once in the file.
 
@@ -1787,9 +1787,9 @@ I'm going to check the full comment block between the horizon fade marker and th
 
 I'm checking that the regex's lookahead stops right before the `a *= mix(...)` line, so the comment block is replaced without touching the code, and that nothing else in the shader depends on `rr`.
 
-Next I'm checking the comment block between the cloud fade marker and the `a *= mix(...)` line, and planning to swap it for a short note. I also want to update the sun-disc comment to point at v1.1.262, since the old wording about the sun setting through the ground no longer matches the code.
+Next I'm checking the comment block between the cloud fade marker and the `a *= mix(...)` line, and planning to swap it for a short note. I also want to update the sun-disc comment to point at v0.1.262, since the old wording about the sun setting through the ground no longer matches the code.
 
-Next I'm changing the sun disc comment to tie it to v1.1.262, since the disc now stays visible until its outer edge fully drops below the horizon. I'm also swapping the precipitation upload to use the square root of the precip value, leaving the existing v1.1.255 comment in place.
+Next I'm changing the sun disc comment to tie it to v0.1.262, since the disc now stays visible until its outer edge fully drops below the horizon. I'm also swapping the precipitation upload to use the square root of the precip value, leaving the existing v0.1.255 comment in place.
 
 Next I'm turning the rain fog into a lerp toward a dim night color, so it only goes bright in daylight, and I'm switching the precipitation upload to a square root with a short version note.
 
@@ -1991,9 +1991,9 @@ I'm weighing whether a gentler fade would soften the overcast edge at around 4°
 
 Checking the elevation cutoff at about 3.15°, the projection clamp at 0.055 keeps the texture undistorted above it, so I'll keep that threshold. Going smaller would push the projection into noisy streaks near the horizon, so I'm setting the cloud alpha to fade with `smoothstep(0.055, 0.09, vDir.y)` and noting the clamp in a comment.
 
-I'm removing the `float rr = length(sky);` line, and I'm checking the other uses of `uPrecip` and that `WEATHER.precip` stays within 0 to 1 before I trust the square-root mapping. After that I'll confirm `shared.uDayMix` exists for the night fog color, then bump the version string from v1.1.261 to v1.1.262 in the constant, the title, and the heading.
+I'm removing the `float rr = length(sky);` line, and I'm checking the other uses of `uPrecip` and that `WEATHER.precip` stays within 0 to 1 before I trust the square-root mapping. After that I'll confirm `shared.uDayMix` exists for the night fog color, then bump the version string from v0.1.261 to v0.1.262 in the constant, the title, and the heading.
 
-Next I'm counting how many times "v1.1.261" appears, expecting three, and checking for the bare "1.1.261" form elsewhere. I'm also reviewing AGENTS.md's rules on versioning, keeping the single VERSION constant, and making one change per commit.
+Next I'm counting how many times "v0.1.261" appears, expecting three, and checking for the bare "0.1.261" form elsewhere. I'm also reviewing AGENTS.md's rules on versioning, keeping the single VERSION constant, and making one change per commit.
 
 Next I'm rereading the rest of AGENTS.md, checking which functions are off-limits so the sky shader edits stay clear of them.
 
@@ -2031,7 +2031,7 @@ I'm checking the parent directories for a git repo, since the project folder its
 
 I'm going through the changelog format and the recent entries in both CHANGELOG and RELEASES, looking at the newest version blocks so I can match their structure.
 
-Now I'm going through the CHANGELOG from after the format note and grepping for the latest v1.1.261 entries, then I'll check the DEVLOG's recent records and the "don't touch" list to see whether anything needs logging.
+Now I'm going through the CHANGELOG from after the format note and grepping for the latest v0.1.261 entries, then I'll check the DEVLOG's recent records and the "don't touch" list to see whether anything needs logging.
 
 Now I'm getting the git top-level and the newest CHANGELOG entries so I can match the entry format and check where the repo root sits.
 
@@ -2043,9 +2043,9 @@ cd "/home/user/uploads/aa3274c5/repo/Volumes/MacSSD/Games/New Folder/1.0/гит�
 2s
 
 Размышления
-I've found that the sandbox isn't a git repo, so committing won't work and I'll mention that in my report. The CHANGELOG entries seem to use a version heading with a date and model name, followed by a bold summary and sections like "Диагностика." The headings at the top show v1.1.216 from 2026-11-06, so I'm checking whether the newest entries sit at the top of the file.
+I've found that the sandbox isn't a git repo, so committing won't work and I'll mention that in my report. The CHANGELOG entries seem to use a version heading with a date and model name, followed by a bold summary and sections like "Диагностика." The headings at the top show v0.1.216 from 2026-11-06, so I'm checking whether the newest entries sit at the top of the file.
 
-I'm checking the CHANGELOG order before inserting the 262 entry: the head shows v1.1.216 first while the 261 entry sits further down, so I need the full list of version headings and their offsets to see whether new entries go at the top or the bottom. I'll do the same check for RELEASES.md, whose ordering I haven't confirmed yet.
+I'm checking the CHANGELOG order before inserting the 262 entry: the head shows v0.1.216 first while the 261 entry sits further down, so I need the full list of version headings and their offsets to see whether new entries go at the top or the bottom. I'll do the same check for RELEASES.md, whose ordering I haven't confirmed yet.
 
 I'm now going through the specific blocks to replace: the sun gate needs a new comment and a looser horizon condition, the glow smoothstep range shifts slightly below zero, and the cloud section drops the old horizon fade and its `rr` references in favor of new code.
 
@@ -2067,27 +2067,27 @@ Still working out the exact text to replace before I apply the rain fog edit, so
 
 Still writing the night rain fog colour, scaling it by the day mix so it darkens after sunset...
 
-Next I'm bumping the version from v1.1.261 to v1.1.262 across the file, but first I want to check whether the other occurrences are current version references or historical notes that should stay as they are.
+Next I'm bumping the version from v0.1.261 to v0.1.262 across the file, but first I want to check whether the other occurrences are current version references or historical notes that should stay as they are.
 
-I'm settling on exact anchors for the version bump: the VERSION constant, the page title, and the h3 heading, rather than every match of v1.1.261. I'll check the other occurrences of the old version string before changing anything, so historical references stay untouched.
+I'm settling on exact anchors for the version bump: the VERSION constant, the page title, and the h3 heading, rather than every match of v0.1.261. I'll check the other occurrences of the old version string before changing anything, so historical references stay untouched.
 
-I'm going to check the file's version strings before changing anything: I want to see the context of the other two matches of v1.1.261 besides the VERSION constant, title, and heading, and confirm that names like the night-fog variable won't clash with existing code.
+I'm going to check the file's version strings before changing anything: I want to see the context of the other two matches of v0.1.261 besides the VERSION constant, title, and heading, and confirm that names like the night-fog variable won't clash with existing code.
 
 I'm planning the verification after the edits: first I'll pull out the inline script blocks from the HTML and run a syntax check on each one, since the main script may be a module and could behave differently under `node --check`.
 
 Now I'm planning the verification after the edits: I'll pull the inline script blocks out of the HTML and syntax-check each one, then diff the 261 and 262 files to confirm only the intended lines changed, and finish with a Playwright load and measurement comparison.
 
-I'm checking how the CHANGELOG orders its entries, since the top headings are for older versions while the v1.1.261 entry sits much further down, so I need to see where a new 262 entry belongs.
+I'm checking how the CHANGELOG orders its entries, since the top headings are for older versions while the v0.1.261 entry sits much further down, so I need to see where a new 262 entry belongs.
 
-I'm checking where the CHANGELOG headings sit, since the top entry is v1.1.216 while the v1.1.261 entry appears much further down, so new entries may be appended at the end. I'll list every version heading with its position to confirm, and do the same check for RELEASES.md, which may or may not already have a 261 entry.
+I'm checking where the CHANGELOG headings sit, since the top entry is v0.1.216 while the v0.1.261 entry appears much further down, so new entries may be appended at the end. I'll list every version heading with its position to confirm, and do the same check for RELEASES.md, which may or may not already have a 261 entry.
 
-I'm checking whether RELEASES.md already has a v1.1.261 entry, and I'm looking at how the decisions from this change should be logged in DEVLOG.md, since the user explicitly asked for the documentation to be updated.
+I'm checking whether RELEASES.md already has a v0.1.261 entry, and I'm looking at how the decisions from this change should be logged in DEVLOG.md, since the user explicitly asked for the documentation to be updated.
 
-I'm planning the documentation next: a CHANGELOG entry for v1.1.262, a RELEASES entry, and four decision rows in the DEVLOG table, keeping each one short and matched to the format of the v1.1.261 entry.
+I'm planning the documentation next: a CHANGELOG entry for v0.1.262, a RELEASES entry, and four decision rows in the DEVLOG table, keeping each one short and matched to the format of the v0.1.261 entry.
 
 I'm checking the CHANGELOG entry format for the new version, with the date and model name matching the earlier entries, and I'm deciding whether to include a time as some older entries do.
 
-Next I'm checking the CHANGELOG and RELEASES heading order, plus where "v1.1.261" appears in context and whether names like the day-mix or rain-factor variables already exist in the file.
+Next I'm checking the CHANGELOG and RELEASES heading order, plus where "v0.1.261" appears in context and whether names like the day-mix or rain-factor variables already exist in the file.
 
 I'm about to run one read-only Python pass that counts the exact anchor strings I plan to edit: the sun-disc gate, the horizon fade, the precipitation uniform, the rain fog set, and the length check on the sky vector. Each should match exactly once, so the edits can be applied safely in the next step.
 
@@ -2097,7 +2097,7 @@ cd "/home/user/uploads/aa3274c5/repo/Volumes/MacSSD/Games/New Folder/1.0/гит�
 2s
 
 Размышления
-I've confirmed all the anchors are unique, but the v1.1.261 string shows up five times, and two of those are historical comments I shouldn't touch. So I'll only replace it in the title, the h3, and the VERSION constant.
+I've confirmed all the anchors are unique, but the v0.1.261 string shows up five times, and two of those are historical comments I shouldn't touch. So I'll only replace it in the title, the h3, and the VERSION constant.
 
 I'm checking where the new CHANGELOG and RELEASES entries should go: the existing entries run in ascending order, so the new one likely belongs after the 261 entry near the end of the file. I'll confirm the actual final sections before inserting anything.
 
@@ -2601,15 +2601,15 @@ I'm checking whether the 100% coverage case has another factor, such as a global
 
 I'm now wondering whether a leaden-sky term keyed to full coverage, applied to the whole sky below some elevation rather than through the cloud alpha, could be what's producing the 100% residual in the lower band. The design intent of a grey horizon under full overcast would fit that, and I'd want to check the sky shader for a `uCoverage` term that doesn't go through `a`.
 
-The leaden-sky term at full coverage is the likely source: the v1.1.257 note says the horizon stays leaden under full overcast, which would be applied by elevation rather than through the cloud alpha. If so, its contribution should appear as a smooth, uniform change instead of streaks, and I want to check whether the rows 111–119 residual shows a sharp edge near 3.15°.
+The leaden-sky term at full coverage is the likely source: the v0.1.257 note says the horizon stays leaden under full overcast, which would be applied by elevation rather than through the cloud alpha. If so, its contribution should appear as a smooth, uniform change instead of streaks, and I want to check whether the rows 111–119 residual shows a sharp edge near 3.15°.
 
 I'm now going to check the sky shader for `uCoverage` uses, to see whether a leaden-horizon term keyed to full coverage accounts for the smooth 2–3 unit band in rows 111–119.
 
-Now I'm checking the DEVLOG tail, where the last entries are v1.1.260 and v1.1.261, and I'm planning to append a new per-version entry at the end in the same format.
+Now I'm checking the DEVLOG tail, where the last entries are v0.1.260 and v0.1.261, and I'm planning to append a new per-version entry at the end in the same format.
 
-I'm drafting the v1.1.262 documentation next: a new DEVLOG entry at the end in the same per-version format, plus the matching CHANGELOG and RELEASES updates, with the measurements and a "not verified" section.
+I'm drafting the v0.1.262 documentation next: a new DEVLOG entry at the end in the same per-version format, plus the matching CHANGELOG and RELEASES updates, with the measurements and a "not verified" section.
 
-I'm planning the write-up for v1.1.262 across three docs: a CHANGELOG entry, a RELEASES entry with a before/after table, and a DEVLOG entry at the end with decisions and a "not verified" section.
+I'm planning the write-up for v0.1.262 across three docs: a CHANGELOG entry, a RELEASES entry with a before/after table, and a DEVLOG entry at the end with decisions and a "not verified" section.
 
 Next I'll search the sky shader for every use of `uCoverage` and check whether any of them scales the sky outside the cloud alpha.
 
@@ -2631,7 +2631,7 @@ Now I'm drafting the changelog entries for the dimmed sky below the deck and the
 
 Now I'm wrapping up the changelog with a list of what I didn't verify: I haven't looked at the rendered image, the terrain edge and map boundary below the horizon are unchecked, and no commit was made because there's no `.git` directory.
 
-Now I'm checking the 95% opacity figure: it's a back-of-envelope calculation from the clamped radius, not a measured value, so I'll label it that way. The 261 numbers for the 100% cloud case I did measure, so those stay as measurements. Next I'm moving on to the release notes: a short v1.1.262 section in RELEASES.md with a table of the key numbers, matching the 261 format.
+Now I'm checking the 95% opacity figure: it's a back-of-envelope calculation from the clamped radius, not a measured value, so I'll label it that way. The 261 numbers for the 100% cloud case I did measure, so those stay as measurements. Next I'm moving on to the release notes: a short v0.1.262 section in RELEASES.md with a table of the key numbers, matching the 261 format.
 
 Now I'm writing up the release docs: the decision bullets with their reasons, the numbers from the check, and what I didn't verify, keeping the entries short and only claiming what I actually measured.
 
@@ -2653,7 +2653,7 @@ Now I'm putting the measured numbers into a table: the sun pixels at 21:33, the 
 
 Now I'm listing what I haven't verified: I didn't look at the rendered image myself, the sky under the overcast deck still carries the old global dimming, the sun disc is also drawn below the horizon and only the terrain trims it in the full scene, and no commit was made because there's no `.git` directory.
 
-Now I'm drafting the RELEASES entry for v1.1.262: a short summary with a table of the four fixes, noting that the measurements and the unverified items live in the CHANGELOG.
+Now I'm drafting the RELEASES entry for v0.1.262: a short summary with a table of the four fixes, noting that the measurements and the unverified items live in the CHANGELOG.
 
 Now I'm drafting the DEVLOG entry: the sun disc gate moves to the outer edge, and the cloud fix moves the fade from the radius to the angle.
 
@@ -2663,7 +2663,7 @@ Now I'm noting the three checks I ran: the JS syntax test passed, the diff touch
 
 Now I'm settling the task statuses: the 261 baseline measurement is done, the version and docs are being finished, and the commit is blocked because there's no `.git` directory.
 
-Now I'm drafting the docs for v1.1.262, with the four fixes and the measured numbers. I'm noting that the commit is still blocked because there's no `.git` directory.
+Now I'm drafting the docs for v0.1.262, with the four fixes and the measured numbers. I'm noting that the commit is still blocked because there's no `.git` directory.
 
 Now I'm writing the three docs, each with an append that checks for the existing heading first.
 
@@ -2700,7 +2700,7 @@ Batching the remaining task updates and the file presentation now.
 Файлы
 2 файла
 539ms
-city_v1.1.262.html
+city_v0.1.262.html
 6,8 MB
 compare_262.png
 238 KB
@@ -2708,9 +2708,9 @@ compare_262.png
 
 В sandbox нет git-репозитория (fatal: not a git repository), поэтому коммит создать нельзя. Скажу об этом прямо.
 node есть, JS можно проверить через node --check.
-Перед правкой проверяю все якоря (должен быть ровно один раз) и контексты строки v1.1.261, чтобы не переименовать историческую запись.Все якоря встречаются ровно один раз. Строка v1.1.261 есть в пяти местах, из них две — исторические комментарии (// v1.1.261: ЧИСТКА НОРМАЛЕЙ), их не трогаю. Записи в CHANGELOG и RELEASES идут по возрастанию, новая версия пойдёт в конец своего раздела.
+Перед правкой проверяю все якоря (должен быть ровно один раз) и контексты строки v0.1.261, чтобы не переименовать историческую запись.Все якоря встречаются ровно один раз. Строка v0.1.261 есть в пяти местах, из них две — исторические комментарии (// v0.1.261: ЧИСТКА НОРМАЛЕЙ), их не трогаю. Записи в CHANGELOG и RELEASES идут по возрастанию, новая версия пойдёт в конец своего раздела.
 
-Вношу все правки одним проходом: все замены проверяются до записи, 261 остаётся нетронутым, результат пишется в city_v1.1.262.html.262 записан, и нужные якоря работают: v1.1.262 встречается 6 раз (3 якоря и 3 новых комментария), а v1.1.261 осталось только в 2 исторических комментариях. Теперь проверяю синтаксис JS и точный diff, чтобы убедиться, что изменено только задуманное.Diff подтверждает, что изменено ровно то, что нужно: 35 строк, три inline-скрипта проходят node --check. Теперь замеряю 261 и 262 одним скриптом. Облака мерю на открытом луче к закату с замороженным ветром, туман и ночь — в тех же точках, что и раньше.Предыдущий вызов ушёл без команды, ничего не запущено. Записываю скрипт замера отдельным файлом и запускаю его в следующем шаге.Скрипт записан. Запускаю замер 261 и 262 вместе, одинаковыми точками и настройками.Замеры дали ясную картину по всем четырём пунктам. Один вопрос остался: в 262 диск на 21:43 (alt −1.27) даёт 0 пикселей — надо понять, это шейдер гасит или рельеф закрывает. Проверю на одном небе, спрятав сцену.Диск в небе без рельефа рисуется и ниже горизонта, потому что там нет земли. В полной сцене он режется горизонтом (строки ≤119 при горизонте 120), и на 21:43 не виден, так что поведение правильное. Есть проблема в ночной дымке: uRainFog ночью 0.128, а должно быть около 0.09, значит uDayMix ночью не 0.05. Смотрю, как он считается.Причина в day = smooth01(-14, 5, alt): при «00:00» солнце в игровом времени стоит около −10°, поэтому uDayMix равен 0.17, а не 0.05. Значит, в измерении 00:00 была не полная ночь. Сначала найду самое тёмное время в игре и сравню туман дождя с сухим кадром там.Туман ночью светлее, чем нужно. В игре uDayMix ночью держится на 0.17–0.22, потому что минимум высоты солнца здесь около −10°, а не −14°. Для тумана беру тот же коэффициент dayF = clamp((alt+6)/20), которым сцена уже выставляет uNight. Тогда ночью цвет тумана точно равен тёмной константе, а днём не меняется. Вношу правку одним проходом с проверкой якорей.Правка прошла, node --check по всем трём блокам OK. Перезапускаю полный замер для 261 и 262, чтобы цифры и картинка сравнения относились к одной версии файла.Теперь ночью туман дождя темнее сухого (14.1 против 15.5 в центре при 100%, было +15.8), дневной туман и небо сошлись с ожидаемыми значениями. Остаётся проверить, откуда в полосе 0–3.15° при 100% облачности ещё 2.81: я предполагаю, что это верхние строки около 3.3°, но это не проверено. Параллельно смотрю, как устроены записи в документах, чтобы не испортить их формат.Формат ясен: CHANGELOG и RELEASES пополняются в конце файла, 261 — последняя запись в обоих. Теперь проверяю строки облаков и последние заголовки DEVLOG, чтобы понять, куда писать решения.Замер показал, что моё утверждение «ниже 3.15° облаков нет» неверно. При 100% облачности строки 111–119 (от 0.2° до 3°) всё ещё дают разницу 2–3.4, а при 50% там ровно 0. Значит, это не альфа облаков, а другой член шейдера, который зависит от uCoverage. Проверяю, где он используется.Нашёл причину: остаток 2–3 при 100% даёт общее затемнение неба c *= mix(1.0, 0.62, smoothstep(0.55, 1.0, uCoverage)). Оно действует на всё небо и не связано с альфой облаков, поэтому ниже 3.15° облаков нет, а затемнение осталось как было. Это надо честно записать в документы, а не выдавать за «облака ноль». Пишу записи в CHANGELOG, RELEASES и DEVLOG по формату 261.Документы дописаны. Строку «Diff 261 → 262: 35 строк» я записал до последней правки ночного тумана, поэтому пересчитываю diff и проверяю итоговый файл.Файл 262 на месте, версия и заголовки совпадают, diff по-прежнему 35 строк. Обновляю статусы задач и отдаю файлы.Версия 262 собрана, четыре правки внесены и замерены, документы дописаны. Коммита не будет: в каталоге нет .git. Глазами картинку не смотрел, судил по цифрам, поэтому сравнение приложил: compare_262.png (слева 261, справа 262).
+Вношу все правки одним проходом: все замены проверяются до записи, 261 остаётся нетронутым, результат пишется в city_v0.1.262.html.262 записан, и нужные якоря работают: v0.1.262 встречается 6 раз (3 якоря и 3 новых комментария), а v0.1.261 осталось только в 2 исторических комментариях. Теперь проверяю синтаксис JS и точный diff, чтобы убедиться, что изменено только задуманное.Diff подтверждает, что изменено ровно то, что нужно: 35 строк, три inline-скрипта проходят node --check. Теперь замеряю 261 и 262 одним скриптом. Облака мерю на открытом луче к закату с замороженным ветром, туман и ночь — в тех же точках, что и раньше.Предыдущий вызов ушёл без команды, ничего не запущено. Записываю скрипт замера отдельным файлом и запускаю его в следующем шаге.Скрипт записан. Запускаю замер 261 и 262 вместе, одинаковыми точками и настройками.Замеры дали ясную картину по всем четырём пунктам. Один вопрос остался: в 262 диск на 21:43 (alt −1.27) даёт 0 пикселей — надо понять, это шейдер гасит или рельеф закрывает. Проверю на одном небе, спрятав сцену.Диск в небе без рельефа рисуется и ниже горизонта, потому что там нет земли. В полной сцене он режется горизонтом (строки ≤119 при горизонте 120), и на 21:43 не виден, так что поведение правильное. Есть проблема в ночной дымке: uRainFog ночью 0.128, а должно быть около 0.09, значит uDayMix ночью не 0.05. Смотрю, как он считается.Причина в day = smooth01(-14, 5, alt): при «00:00» солнце в игровом времени стоит около −10°, поэтому uDayMix равен 0.17, а не 0.05. Значит, в измерении 00:00 была не полная ночь. Сначала найду самое тёмное время в игре и сравню туман дождя с сухим кадром там.Туман ночью светлее, чем нужно. В игре uDayMix ночью держится на 0.17–0.22, потому что минимум высоты солнца здесь около −10°, а не −14°. Для тумана беру тот же коэффициент dayF = clamp((alt+6)/20), которым сцена уже выставляет uNight. Тогда ночью цвет тумана точно равен тёмной константе, а днём не меняется. Вношу правку одним проходом с проверкой якорей.Правка прошла, node --check по всем трём блокам OK. Перезапускаю полный замер для 261 и 262, чтобы цифры и картинка сравнения относились к одной версии файла.Теперь ночью туман дождя темнее сухого (14.1 против 15.5 в центре при 100%, было +15.8), дневной туман и небо сошлись с ожидаемыми значениями. Остаётся проверить, откуда в полосе 0–3.15° при 100% облачности ещё 2.81: я предполагаю, что это верхние строки около 3.3°, но это не проверено. Параллельно смотрю, как устроены записи в документах, чтобы не испортить их формат.Формат ясен: CHANGELOG и RELEASES пополняются в конце файла, 261 — последняя запись в обоих. Теперь проверяю строки облаков и последние заголовки DEVLOG, чтобы понять, куда писать решения.Замер показал, что моё утверждение «ниже 3.15° облаков нет» неверно. При 100% облачности строки 111–119 (от 0.2° до 3°) всё ещё дают разницу 2–3.4, а при 50% там ровно 0. Значит, это не альфа облаков, а другой член шейдера, который зависит от uCoverage. Проверяю, где он используется.Нашёл причину: остаток 2–3 при 100% даёт общее затемнение неба c *= mix(1.0, 0.62, smoothstep(0.55, 1.0, uCoverage)). Оно действует на всё небо и не связано с альфой облаков, поэтому ниже 3.15° облаков нет, а затемнение осталось как было. Это надо честно записать в документы, а не выдавать за «облака ноль». Пишу записи в CHANGELOG, RELEASES и DEVLOG по формату 261.Документы дописаны. Строку «Diff 261 → 262: 35 строк» я записал до последней правки ночного тумана, поэтому пересчитываю diff и проверяю итоговый файл.Файл 262 на месте, версия и заголовки совпадают, diff по-прежнему 35 строк. Обновляю статусы задач и отдаю файлы.Версия 262 собрана, четыре правки внесены и замерены, документы дописаны. Коммита не будет: в каталоге нет .git. Глазами картинку не смотрел, судил по цифрам, поэтому сравнение приложил: compare_262.png (слева 261, справа 262).
 
 Солнце. Диск гаснет, когда его край ушёл за горизонт. На 21:33 (солнце на −0.33°) видно 4 пикселя диска, в 261 было 0. На 21:38 — 2 пикселя, на 21:43 — 0. Диск режется горизонтом, а не пропадает раньше.
 Облака у горизонта. Причина была в гашении через rr, которое упиралось в клэмп и оставляло облака почти непрозрачными. Теперь облака гаснут по углу и ниже 3.15° их нет. Полоса 3.15–6° при 100% облачности: 12.9 → 6.9. Края облачности теперь около 4–5°, мягкие.
@@ -2720,7 +2720,7 @@ node есть, JS можно проверить через node --check.
 
 Над облачной палубой при 100% остаётся общее затемнение неба (mix(1.0, 0.62, …)). Это не облака, я его не трогал, но оно даёт 2–3 единицы в полосе 0–3.15°.
 В небе без рельефа диск рисуется и ниже горизонта. В полной сцене его режет рельеф. У края карты я не проверял.
-Файлы: city_v1.1.262.html. Документы: в CHANGELOG, RELEASES и DEVLOG добавлены записи для 262 с цифрами и списком непроверенного. Для коммита на своей машине: releases/city_v1.1.262.html, CHANGELOG.md, RELEASES.md, DEVLOG.md.
+Файлы: city_v0.1.262.html. Документы: в CHANGELOG, RELEASES и DEVLOG добавлены записи для 262 с цифрами и списком непроверенного. Для коммита на своей машине: releases/city_v0.1.262.html, CHANGELOG.md, RELEASES.md, DEVLOG.md.
 
 10.11.2026 19:52
 
@@ -3597,7 +3597,7 @@ I'm working through the heavy-rain numbers for the current model at p=1: with fa
 
 Checking the Koschmieder numbers at 100 m, where 4% contrast is basically invisible, which fits the physically-based baseline.
 
-Next I'm settling on how to cite the code: the file is releases/city_v1.1.262.html, and I'm pinning down the line numbers for the stars, cloud, rain, fog, moon and cloud-offset pieces.
+Next I'm settling on how to cite the code: the file is releases/city_v0.1.262.html, and I'm pinning down the line numbers for the stars, cloud, rain, fog, moon and cloud-offset pieces.
 
 Now I'm pinning down the exact line references for the moon disc, the terminator, the stars, and the clouds, and checking each one against the file.
 
@@ -3653,7 +3653,7 @@ Now I'm checking the rain-visibility picture: physically it's one exponential fo
 
 Now I'm writing up the final answer for the user, with the star layering and the rain-fog reasoning worked out.
 
-Now I'm deciding on the citation format for the answer: I'll use `city_v1.1.262.html:line` references throughout, so the user can find each line directly.
+Now I'm deciding on the citation format for the answer: I'll use `city_v0.1.262.html:line` references throughout, so the user can find each line directly.
 
 Now I'm noting that I haven't changed any files, and that the table figures come from the code's formulas rather than a live browser run.
 
@@ -3687,7 +3687,7 @@ I'm about to call the task-update tool for task 8 and then write the final reply
 
 
 Размышления
-Теперь пишу финальный ответ: по-русски, кратко, но с охватом всех семи пунктов, без эмодзи. Ссылки на файлы буду давать в виде `city_v1.1.262.html:NNNN`. В начале сразу скажу, что файлы не трогал и оставил версию 262 как есть.
+Теперь пишу финальный ответ: по-русски, кратко, но с охватом всех семи пунктов, без эмодзи. Ссылки на файлы буду давать в виде `city_v0.1.262.html:NNNN`. В начале сразу скажу, что файлы не трогал и оставил версию 262 как есть.
 
 Теперь расставляю по порядку все семь пунктов и проверяю, что ссылки на строки соответствуют файлу версии 262.
 
@@ -3701,11 +3701,11 @@ I'm about to call the task-update tool for task 8 and then write the final reply
 
 Пока проверяю последние ссылки на строки в разделе про луну, сверяя `(:403)` и `(:453)` с тем, как дата передаётся в `moonVector`.
 
-Сейчас проверяю, что номера строк совпадают с `releases/city_v1.1.262.html`, и пишу раздел про звёзды, горизонт и остальные пункты, которые ещё не покрыты.
+Сейчас проверяю, что номера строк совпадают с `releases/city_v0.1.262.html`, и пишу раздел про звёзды, горизонт и остальные пункты, которые ещё не покрыты.
 
-Теперь собираю всё в финальный ответ по-русски, без эмодзи, с ссылками вида `city_v1.1.262.html:NNNN`, и сразу отмечаю, что файлы не трогал и оставил версию 262.
+Теперь собираю всё в финальный ответ по-русски, без эмодзи, с ссылками вида `city_v0.1.262.html:NNNN`, и сразу отмечаю, что файлы не трогал и оставил версию 262.
 
-Вопросов много, поэтому сначала составлю план: сначала разберу код, потом отвечу. Ничего в файлах менять не буду.Found the star cause in the code: clouds draw at renderOrder -9 and stars at -8, and stars are additive, so they're added on top of the clouds. Next I'll check the sky tint, which I had blamed in the docs, and compute the moon phase the game shows for June 21 with its own formulas.Два источника отработали. Теперь проверю формулу видимости в дожде и то, как в GTA IV сделана пасмурная погода, потому что без этого не стоит называть цифры и приписывать игре эффект.Файлы не трогал, 262 остаётся как есть. Номера строк относятся к releases/city_v1.1.262.html.
+Вопросов много, поэтому сначала составлю план: сначала разберу код, потом отвечу. Ничего в файлах менять не буду.Found the star cause in the code: clouds draw at renderOrder -9 and stars at -8, and stars are additive, so they're added on top of the clouds. Next I'll check the sky tint, which I had blamed in the docs, and compute the moon phase the game shows for June 21 with its own formulas.Два источника отработали. Теперь проверю формулу видимости в дожде и то, как в GTA IV сделана пасмурная погода, потому что без этого не стоит называть цифры и приписывать игре эффект.Файлы не трогал, 262 остаётся как есть. Номера строк относятся к releases/city_v0.1.262.html.
 
 1. Звёзды сквозь облака. Не должны. Облака рисуются с renderOrder = -9 (:3217), звёзды с -8 (:2579), и звёзды аддитивные (:2542). Они ложатся поверх облачного пикселя, а облака глубину не пишут (:3141). Над полосой отсечки облака при 100% уже непрозрачны, но звёзды всё равно прибавляются сверху. Фикс: рисовать звёзды до облаков (renderOrder около -9.5). Плотные облака их тогда закроют, а тонкие края будут пропускать, как в жизни.
 
@@ -3750,11 +3750,11 @@ I'm about to call the task-update tool for task 8 and then write the final reply
 10.11.2026 20:49
 
 Размышления
-I'm going to implement the whole set of changes in one pass: stars, horizon, visibility, moon, rain, saturation, and clouds, all in releases/city_v1.1.262.html. Plan mode is on, so the plan has to be created first and then tracked as I execute.
+I'm going to implement the whole set of changes in one pass: stars, horizon, visibility, moon, rain, saturation, and clouds, all in releases/city_v0.1.262.html. Plan mode is on, so the plan has to be created first and then tracked as I execute.
 
-Now the user wants the whole set of changes done in one go, so I'll move from answering to editing. I'm weighing whether to edit releases/city_v1.1.262.html in place or copy it to a new version file so the 262 release stays intact.
+Now the user wants the whole set of changes done in one go, so I'll move from answering to editing. I'm weighing whether to edit releases/city_v0.1.262.html in place or copy it to a new version file so the 262 release stays intact.
 
-I'm weighing whether to create a new `city_v1.1.263.html` alongside the 262 release, since the project tags each change by version and that would keep the previous file intact. Before deciding, I want to see whether there's an index file pointing to the latest release, and I'm also thinking about how to verify such a large set of changes without a browser, perhaps by syntax-checking the extracted script with node.
+I'm weighing whether to create a new `city_v0.1.263.html` alongside the 262 release, since the project tags each change by version and that would keep the previous file intact. Before deciding, I want to see whether there's an index file pointing to the latest release, and I'm also thinking about how to verify such a large set of changes without a browser, perhaps by syntax-checking the extracted script with node.
 
 Now I'm checking the tool names available here, since they differ from the ones in the system prompt, and I'll map the planned steps onto those functions. The user has asked for the full set of changes in a single pass, so I'm moving from answering to editing.
 
@@ -3794,7 +3794,7 @@ Next I'll read the sky and cloud code in smaller chunks, since the earlier outpu
 
 Reading the sky and cloud code in smaller chunks next, since the earlier outputs got cut off partway through, then checking the horizon and rain-fog logic against what I've already worked out.
 
-Checking the repo layout first: I want to see whether there's a root index.html that mirrors the current build, and whether this is a git repo, before deciding how to handle the new version. I'm leaning toward a new releases/city_v1.1.263.html so the 262 snapshot stays intact.
+Checking the repo layout first: I want to see whether there's a root index.html that mirrors the current build, and whether this is a git repo, before deciding how to handle the new version. I'm leaning toward a new releases/city_v0.1.263.html so the 262 snapshot stays intact.
 
 Next I'm checking the star layer's render order against the cloud sphere, since the stars sit on a larger sphere than the clouds and may end up drawn over them regardless of renderOrder.
 
@@ -4116,7 +4116,7 @@ I'm going to check whether a headless browser can run here, first by seeing if t
 
 Now I'm checking whether a headless browser can run here, so I can test the game in a real WebGL context. If Chromium is available, I can load the page, set rain to maximum, take a screenshot, and check the scene. I'll save this visual check for after the code edits are in.
 
-I'm wrapping up the plan with a presentation step for the new file, a version bump from 1.1.262 to 1.1.263 wherever it appears, and a check for a changelog to update.
+I'm wrapping up the plan with a presentation step for the new file, a version bump from 0.1.262 to 0.1.263 wherever it appears, and a check for a changelog to update.
 
 Next I'm going through the remaining work: the visibility-based haze that should follow rain strength rather than the draw distance setting, the moon phase and terminator tied to the real date, rain drops split into near and far layers with splashes and wet-surface darkening, desaturation under overcast skies, and two cloud layers at different heights and speeds. After that I'll check syntax, run the pure-function tests, and try a headless render if a browser is available.
 
@@ -4159,7 +4159,7 @@ cd "/home/user/uploads/aa3274c5/repo/Volumes/MacSSD/Games/New Folder/1.0/гит�
 Размышления
 I need to check AGENTS.md first, since it looks like it sets the release process (version bump, CHANGELOG, RELEASES.md, DEVLOG.md). I'll also read ARCHITECTURE.md and the end of RELEASES.md and CHANGELOG.md to get the format before I change anything.
 
-I'm noting that the release file, releases/city_v1.1.262.html, runs to 4982 lines, and the version number shows up in the title and in the header around lines 113 and 665. I also see that DEVLOG.md, CHANGELOG.md, and RELEASES.md all reference 262. I think the HTML embeds an in-game changelog entry, so each release may need one too, and AGENTS.md probably spells that out. I'll read AGENTS.md now.
+I'm noting that the release file, releases/city_v0.1.262.html, runs to 4982 lines, and the version number shows up in the title and in the header around lines 113 and 665. I also see that DEVLOG.md, CHANGELOG.md, and RELEASES.md all reference 262. I think the HTML embeds an in-game changelog entry, so each release may need one too, and AGENTS.md probably spells that out. I'll read AGENTS.md now.
 
 
 Shell
@@ -4193,7 +4193,7 @@ The first read's output seems to have been cut off around 4,200 characters, with
 
 I'm checking the AGENTS.md rules next, especially the one about never running two edits on the same file in parallel, since that's the constraint that matters for this step. I also want to confirm the list of files that can't be touched without explicit sign-off, which seems to start with buildWorld, collide, physics, and decodeC.
 
-I'm noting the rules I still have to respect: no two edits to the same file in parallel, and the listed modules like physics, collide, and paint stay untouched without sign-off. The version goes from 1.1.262 to 1.1.263 in one step, and I need to check that the title and h3 in the new file match its name.
+I'm noting the rules I still have to respect: no two edits to the same file in parallel, and the listed modules like physics, collide, and paint stay untouched without sign-off. The version goes from 0.1.262 to 0.1.263 in one step, and I need to check that the title and h3 in the new file match its name.
 
 I'm going to check the tools directory and the DEVLOG's "don't touch" section, since the AGENTS.md rule about rebuilding HTML from build scripts might not apply to a direct edit. I also want to read the last few DEVLOG and CHANGELOG entries and the latest RELEASES.md entries so the new entries match their format.
 
@@ -4217,11 +4217,11 @@ I'm going to apply all the replacements in one Python pass, locating each change
 
 I'm weighing how to batch all the shader edits into one pass, since a single script with exact-match checks is less risky than several round trips on the same file.
 
-I'm making a new 1.1.263 copy of the file so 1.1.262 stays intact, then bumping the title, heading, and VERSION constant in that copy.
+I'm making a new 0.1.263 copy of the file so 0.1.262 stays intact, then bumping the title, heading, and VERSION constant in that copy.
 
 I'm checking the version constant and the changelog format next, since the bump has to land in the title, the heading, and wherever the version is defined in code.
 
-I'm weighing whether to add a RELEASES.md entry for 1.1.263, since the project may expect each version recorded there, but the request didn't mention it. I'll check the file's last entries to see the format before deciding.
+I'm weighing whether to add a RELEASES.md entry for 0.1.263, since the project may expect each version recorded there, but the request didn't mention it. I'll check the file's last entries to see the format before deciding.
 
 Still checking the file's VERSION constant and the release-notes format before I make the edits.
 
@@ -4397,7 +4397,7 @@ I'm going back through the protected constants to confirm I'm leaving FOG_RGB, S
 
 I'm weighing whether to add DEVLOG, CHANGELOG, and RELEASES entries for this version, since every version so far has one, even though the request didn't explicitly ask for them.
 
-I'm reading the release-version format in RELEASES.md and DEVLOG so the new v1.1.262 entries match the existing ones. I'll check the entry layout before writing anything, then go through the version and file header lines.
+I'm reading the release-version format in RELEASES.md and DEVLOG so the new v0.1.262 entries match the existing ones. I'll check the entry layout before writing anything, then go through the version and file header lines.
 
 Next I'm re-running the VERSION grep on its own, since its output got cut off, and then reading the header lines and the lines around 110–115 and 660–667. After that I'll look up the ground height function and the WEATHER object with applyWeatherFromSettings around lines 515–577.
 
@@ -4751,7 +4751,7 @@ cd /tmp/cw && sed -i 's/viewport={"width":1280,"height":720}/viewport={"width":9
 1m 16s
 
 Размышления
-The page loads cleanly in headless Chromium: the renderer and world are there, the version reads v1.1.262, the menu is on, and there are no console errors. The screenshot saved at 34 KB, and since I can't view images directly, I'll check it with pixel statistics in Python PIL, such as mean colours, to verify it.
+The page loads cleanly in headless Chromium: the renderer and world are there, the version reads v0.1.262, the menu is on, and there are no console errors. The screenshot saved at 34 KB, and since I can't view images directly, I'll check it with pixel statistics in Python PIL, such as mean colours, to verify it.
 
 Next I need the game running to test rain and other weather, so I'll look up the start function and the start button id. Once it's started, I'll set cloud and precipitation to full and fix the time of day at noon, then take a screenshot to check the result.
 
@@ -4761,9 +4761,9 @@ Now I'm working out how to replace the cloud fragment shader in one pass, rather
 
 Now I'm finding the exact cloud material block so I can swap it out in one pass, and I'll check where the rain setup begins right after it.
 
-Replacing the cloud material block next, from its opening line through the closing brace, and I'm keeping the comment lines above it since they still describe the cloud layer accurately enough. Then I'll make a version bump in the title tag to v1.1.262.
+Replacing the cloud material block next, from its opening line through the closing brace, and I'm keeping the comment lines above it since they still describe the cloud layer accurately enough. Then I'll make a version bump in the title tag to v0.1.262.
 
-Updating the version strings to v1.1.263 in the title, the header, and the VERSION constant.
+Updating the version strings to v0.1.263 in the title, the header, and the VERSION constant.
 
 Now I'm reviewing the moon position and phase helpers, looking at how the altitude and azimuth come out of the ecliptic longitude.
 
@@ -4779,11 +4779,11 @@ Now I'm changing the moon's sky position to be computed from the in-game sun's l
 
 Now I'm working out the moon's sky position and the terrain lighting. The sky moon shader block needs replacing, and I'll keep the terrain light tied to the real illumination.
 
-Now I'm locating the moon block in the sky shader, the stretch from its v1.1.255 comment up to the v1.1.257 rain-fog comment, so I can splice in the replacement with a script.
+Now I'm locating the moon block in the sky shader, the stretch from its v0.1.255 comment up to the v0.1.257 rain-fog comment, so I can splice in the replacement with a script.
 
 Now I'm writing the replacement for the sky moon block, anchoring the splice on the comment markers around it so the old disc-and-terminator code gets swapped out cleanly.
 
-Now I'm checking the sky moon shader block, the segment between the v1.1.255 moon comment and the v1.1.257 rain-fog comment, so I can splice in the replacement with a script.
+Now I'm checking the sky moon shader block, the segment between the v0.1.255 moon comment and the v0.1.257 rain-fog comment, so I can splice in the replacement with a script.
 
 Still working on the moon sky-block replacement: I'm anchoring the splice on the ASCII code lines around the if-block, so the old disc-and-terminator code gets swapped out without touching the comment above it.
 
@@ -4935,7 +4935,7 @@ Still writing the moon's shader, now the terrain's wet-ground darkening, scaling
 
 I'm noting that the moon's disc is in place, and I'm leaving out halos around lights for now since I haven't checked whether the game has light sources at all. Puddles aren't done either. I'll record the changes in the release notes once the work is finished.
 
-Next I'm checking how the earlier version entries are formatted in the release docs (DEVLOG, RELEASES, CHANGELOG) so I can add a matching v1.1.263 entry, keeping it short. I'm not sure yet that logging this in the docs is in scope, but the project keeps a record per version, so it's worth doing.
+Next I'm checking how the earlier version entries are formatted in the release docs (DEVLOG, RELEASES, CHANGELOG) so I can add a matching v0.1.263 entry, keeping it short. I'm not sure yet that logging this in the docs is in scope, but the project keeps a record per version, so it's worth doing.
 
 Now I'm checking the verification plan: first a syntax check on each inline script with node, then loading the page in the browser and watching for shader compile errors before toggling the weather to heavy rain.
 
@@ -5047,7 +5047,7 @@ Now I'm finishing the sky-shader desaturation edit and the animate-loop block th
 
 Still writing the animate-loop edits for the sky and cloud materials, adding the sigma, desaturation and haze values after the sun's dayF line and the cloud offset update.
 
-Next I'm updating the cloud material's uniforms, adding offset, camera position, height and haze values. I'm also bumping the version string in the page title and heading to v1.1.263.
+Next I'm updating the cloud material's uniforms, adding offset, camera position, height and haze values. I'm also bumping the version string in the page title and heading to v0.1.263.
 
 Still writing the splash helper and its timer, adding the buildSplash and splashStep functions into the same replacement block as buildRain.
 
@@ -5127,9 +5127,9 @@ I'm checking the moon code's callers now: `moonVector` is used in the init and i
 
 Next I'm checking that the rain fog uniform and the old wax-phase uniform are fully removed, then confirming `smooth01` is defined before I write the patch script.
 
-Now I'm checking the copy plan: I'll have the script read the 1.1.262 file and write the 1.1.263 file, so the original stays untouched, and then compare the two for a diff summary.
+Now I'm checking the copy plan: I'll have the script read the 0.1.262 file and write the 0.1.263 file, so the original stays untouched, and then compare the two for a diff summary.
 
-Next I'm setting up the verification: running each script block through a syntax check, then loading the 1.1.263 build in headless Chromium to catch console errors and count frames.
+Next I'm setting up the verification: running each script block through a syntax check, then loading the 0.1.263 build in headless Chromium to catch console errors and count frames.
 
 I'm setting the rain and cloud sliders to 100% in manual weather mode, then calling the apply function directly so the weather takes effect without waiting for the next frame. For the time of day, I'll switch off the real-clock sun and set it to 12:00, then apply that mode so I can check how the scene looks at noon and later at night.
 
@@ -5147,7 +5147,7 @@ Next I'm working out the moon test: I'll switch the render to scale 1 with a lar
 
 Next I'm weighing a simpler check for the moon's terminator: at quarter phase, I'd compare brightness on the sun-facing side of the disk against the opposite side, which avoids projecting the sun's screen direction in JavaScript. The disk is only a few pixels across at the default scale, so I'd need a larger viewport and render scale 1 for this to be reliable.
 
-Writing the Python patch script that reads v1.1.262 and writes v1.1.263, with the Chromium check to follow.
+Writing the Python patch script that reads v0.1.262 and writes v0.1.263, with the Chromium check to follow.
 
 Checking the buildRain block boundaries next, to make sure the replacement covers the whole function before I write the patch.
 
@@ -5155,11 +5155,11 @@ Checking the end of the buildRain block to confirm where the function closes bef
 
 Now I'm locating the end of the buildRain function by searching for its closing return statement rather than relying on line numbers, and asserting the start marker is unique so the replacement can't hit the wrong spot.
 
-I'm pinning down where to cut the moon-function block: I'll anchor on the `// v1.1.255:` comment that sits just above `moonIllum`, using its line start as the boundary, after confirming no other `// v1.1.255:` comment falls in between.
+I'm pinning down where to cut the moon-function block: I'll anchor on the `// v0.1.255:` comment that sits just above `moonIllum`, using its line start as the boundary, after confirming no other `// v0.1.255:` comment falls in between.
 
 Next I'm finding the start of the sky moon block by anchoring on its `if (uMoonDir.y > -0.03)` check, then cutting from there so the replacement covers the whole section.
 
-I'm locating the moon sky block by anchoring on the `if (uMoonDir.y > -0.03)` check, and I'll cut from the `// v1.1.255:` comment lines just above it.
+I'm locating the moon sky block by anchoring on the `if (uMoonDir.y > -0.03)` check, and I'll cut from the `// v0.1.255:` comment lines just above it.
 
 Still locating the sky moon block's end marker, so the replacement stops at the next version comment.
 
@@ -5179,7 +5179,7 @@ Next I'm making the last few small edits to the patch: adding a splash buffer al
 
 Now I'm regex-matching the sky uniform lines: dropping the `uMoonWax` entry and adding a `uDesat` uniform beside the shared `uPrecip` one, each as a single-match replacement.
 
-Now I'm writing the regex patterns for the terrain rain block, anchoring on the v1.1.255 comment line so the replacement starts in the right place.
+Now I'm writing the regex patterns for the terrain rain block, anchoring on the v0.1.255 comment line so the replacement starts in the right place.
 
 Still writing the regex for the terrain rain fog, replacing the old fog mix with an exponential distance-based one.
 
@@ -5231,17 +5231,17 @@ Still writing the moon phase code: I'm computing the start and end markers for t
 
 Still working through the moon phase code: I'm checking how the replacement should end just before the solar definition, so the splice lands cleanly.
 
-Nothing has been edited yet: the 263 file doesn't exist and all the edits are still pending. The baseline probe checks out, with the renderer and world working, version v1.1.262, the menu on, no console errors, and a 34KB screenshot. What's left is creating releases/city_v1.1.263.html, making a single Python edit pass with asserts, running a node syntax check, and compiling in the browser with screenshots at max rain and the moon phases. AGENTS.md says one pass per file, so I'll keep to that.
+Nothing has been edited yet: the 263 file doesn't exist and all the edits are still pending. The baseline probe checks out, with the renderer and world working, version v0.1.262, the menu on, no console errors, and a 34KB screenshot. What's left is creating releases/city_v0.1.263.html, making a single Python edit pass with asserts, running a node syntax check, and compiling in the browser with screenshots at max rain and the moon phases. AGENTS.md says one pass per file, so I'll keep to that.
 
 Remaining details to sort out: the version bump from 262 to 263 across three spots, keeping the fog, sun, and sky-texture settings untouched. I'm also weighing whether to ask about the moon-phase default, since the real date puts it near new moon tonight.
 
 AGENTS.md sets the rules for this repo: one version step (262 to 263), the <title> and <h3> must match the file name, and it bans two edits to the same file in parallel. I'll read the DEVLOG section it says not to touch, plus the release notes format.DEVLOG §7 lists protected names I must not change: FOG_RGB, SUN, CFG.fogNear, CFG.fogFar, makeSkyTexture, plus the paint*, audio*, and buildWorld/collide/physics group. My planned changes stay clear of these. Next I'll pull the version markers, the weather object, and the ground-height helper.The version lives in three places: the <title> on line 6, the <h3> on line 113, and const VERSION on line 665. Next I'll find where precipitation, rain and moon uniforms are set, and read the remaining parts of the animation loop and day/night code.The ground sampler exists (TERRAIN heightfield, around lines 715–745), so splashes can sit on real ground. The sky shader already has a rain-haze term at lines 3112–3114. I'll read that block, the sampler, and the start of the animation loop before writing any code.Two findings change the plan. The sky shader already has a rain-haze term, so I won't duplicate it. The terrain's far-fog colour is already recomputed per frame in animate (lines 4936–4939), so I'll leave that alone. Next I'll read the rain geometry and how vDepth is defined, since the new haze depends on it.Playwright's Chromium is installed (chromium-1248), so I can compile the shaders in a real WebGL context instead of guessing. Before editing I'll run a baseline on the unchanged 262 file: check for console errors, and take a screenshot.Пока ничего не изменено: файл 263 ещё не создан, правки в код не внесены.
 
-Разведка почти закончена. Проверено: версия задаётся в трёх местах (<title>, <h3>, const VERSION), TER.get(x,z) даёт высоту рельефа для брызг, а дождевой туман уже пересчитывается в animate. Защищённые из DEVLOG §7 (FOG_RGB, SUN, CFG.fogNear/fogFar, makeSkyTexture) трогать не буду. Базовая проверка на текущем 262 прошла: игра загружается, ошибок в консоли нет, версия v1.1.262. Скриншот снят.
+Разведка почти закончена. Проверено: версия задаётся в трёх местах (<title>, <h3>, const VERSION), TER.get(x,z) даёт высоту рельефа для брызг, а дождевой туман уже пересчитывается в animate. Защищённые из DEVLOG §7 (FOG_RGB, SUN, CFG.fogNear/fogFar, makeSkyTexture) трогать не буду. Базовая проверка на текущем 262 прошла: игра загружается, ошибок в консоли нет, версия v0.1.262. Скриншот снят.
 
 Дальше:
 
-Скопировать 262 в releases/city_v1.1.263.html и поменять версию в трёх местах. 262 остаётся нетронутой.
+Скопировать 262 в releases/city_v0.1.263.html и поменять версию в трёх местах. 262 остаётся нетронутой.
 Все правки одним Python-скриптом с проверкой, что каждый фрагмент встречается ровно один раз. Так соблюдается правило из AGENTS.md про один проход на файл.
 Проверить: node --check на извлечённом скрипте, компиляцию шейдеров и скриншоты в Chromium при сильном дожде и разных фазах луны.
 Одно замечание заранее: по реальной дате сейчас почти новолуние (освещённость около 1%), поэтому ночью луны не будет видно. Чтобы проверить её вид, добавлю константу с датой для предпросмотра фаз, по умолчанию будет сегодняшняя дата. Скажите, если нужно иначе.
@@ -5343,7 +5343,7 @@ I'm weighing whether to apply the edits as a single Python script with exact-mat
 
 I'm deciding how to handle the code comments: the repo's convention is to tag changes with version markers, but I'd rather keep the new comments minimal and only add one where the reasoning isn't obvious from the code.
 
-Now I'm weighing whether to add a RELEASES.md entry for v1.1.263, since the repo's release process expects one alongside the code changes.
+Now I'm weighing whether to add a RELEASES.md entry for v0.1.263, since the repo's release process expects one alongside the code changes.
 
 I'm checking AGENTS.md's release rules to see whether version 263 also needs a RELEASES.md entry, since the earlier versions have one in Russian and dated the same day.
 
@@ -5451,7 +5451,7 @@ cd "/home/user/uploads/aa3274c5/repo/Volumes/MacSSD/Games/New Folder/1.0/гит�
 2/12 задач
 17%
 Дочитать код: облака, шейдер неба и луны, постобработка, «Дальность», хвост AGENTS.md
-Создать releases/city_v1.1.263.html из 262, версия в трёх местах
+Создать releases/city_v0.1.263.html из 262, версия в трёх местах
 Звёзды: рисовать под облаками (одна строка)
 Горизонт: облачная палуба до горизонта, цвет дымки = цвет рельефа
 Видимость: экспоненциальная дымка дождя, не зависит от «Дальности»
@@ -5524,7 +5524,7 @@ I'm picking up the user's go-ahead to ship version 263, both in chat and to GitH
 
 Still checking the remaining shaders and the AGENTS.md tail before I make any changes. I need to implement the eight items the user listed, in order, and then deliver the version 263 file to chat and GitHub.
 
-I'm sorting out how to deliver version 263: the chat presentation is the file via present_files, and the GitHub side needs a check, since the sandbox folder isn't a git repo. I'll treat "в гитхаб" as the local repo folder and save the build as releases/city_v1.1.263.html, following the AGENTS.md release process.
+I'm sorting out how to deliver version 263: the chat presentation is the file via present_files, and the GitHub side needs a check, since the sandbox folder isn't a git repo. I'll treat "в гитхаб" as the local repo folder and save the build as releases/city_v0.1.263.html, following the AGENTS.md release process.
 
 I'm settling on how to handle the GitHub side: the sandbox copy isn't a git repo and has no remote, so I can't push. The plan is to save the build into the repo's releases/ folder and update the release notes, then say plainly that nothing went to GitHub itself.
 
@@ -5540,7 +5540,7 @@ Now I'm checking the release notes in AGENTS.md, reading the section on how the 
 
 I'm going to re-read AGENTS.md in smaller pieces, since the earlier output got cut off before I could see the end of it. The file is short enough that the file reader should handle the whole thing in one pass.
 
-Next I'm reading the DEVLOG entries for v1.1.260 through v1.1.262, starting with the 262 entry and its observation notes, then the CHANGELOG for the same version.
+Next I'm reading the DEVLOG entries for v0.1.260 through v0.1.262, starting with the 262 entry and its observation notes, then the CHANGELOG for the same version.
 
 I'm going back through the last few DEVLOG and CHANGELOG entries to see the release format, then I'll write the stars change as a single line.
 
@@ -6170,7 +6170,7 @@ I'm checking the repo folder for a git setup and a remote, since there's no `.gi
 
 I'm going to read the rest of the current build's anchors before writing the 263 patch, so the exact-match replacements land on the right lines.
 
-Next I'm pulling the exact v1.1.262 lines to bump the version to 263 in the title, the menu heading, and the VERSION constant, and checking for any other spots that show the old number.
+Next I'm pulling the exact v0.1.262 lines to bump the version to 263 in the title, the menu heading, and the VERSION constant, and checking for any other spots that show the old number.
 
 I'm continuing to plan the version-tagged comments for the new code, keeping them short and only where the reasoning isn't obvious.
 
@@ -6592,17 +6592,17 @@ Next I'm going to find where the game starts, so I'll look for where `gameStarte
 
 Now I'm checking the timestamp convention for the changelog entry, and I'll pull the current time from the system clock before writing RELEASES.md.
 
-Now I'm checking the release notes file, working out where the new v1.1.262 entry goes and how the existing entries are ordered.
+Now I'm checking the release notes file, working out where the new v0.1.262 entry goes and how the existing entries are ordered.
 
-Now I'm checking the release notes to find the v1.1.262 entry and see where it sits in the file, since I need to know whether it's at the top or bottom before adding the new one.
+Now I'm checking the release notes to find the v0.1.262 entry and see where it sits in the file, since I need to know whether it's at the top or bottom before adding the new one.
 
-Now I'm checking the release notes to see where the v1.1.262 entry sits, since the tail of the file shows v1.1.261 coming after it and I need to confirm the ordering before I add the new entry.
+Now I'm checking the release notes to see where the v0.1.262 entry sits, since the tail of the file shows v0.1.261 coming after it and I need to confirm the ordering before I add the new entry.
 
-Now I'm checking the release notes to see where the v1.1.262 entry actually sits, since the tail of the file ends with v1.1.261 and the ordering still isn't clear to me.
+Now I'm checking the release notes to see where the v0.1.262 entry actually sits, since the tail of the file ends with v0.1.261 and the ordering still isn't clear to me.
 
-Now I'm checking whether v1.1.262 is actually at the end of RELEASES.md, since the tail I printed showed v1.1.261 and an earlier search turned up the v1.1.262 header somewhere in the middle of the file.
+Now I'm checking whether v0.1.262 is actually at the end of RELEASES.md, since the tail I printed showed v0.1.261 and an earlier search turned up the v0.1.262 header somewhere in the middle of the file.
 
-Checking the release notes headers now to confirm where v1.1.262 sits relative to v1.1.261, since the order in the file looked inconsistent.
+Checking the release notes headers now to confirm where v0.1.262 sits relative to v0.1.261, since the order in the file looked inconsistent.
 
 Now I'm checking the terrain materials to see whether they pick up the shared uniforms automatically, or whether the new saturation value has to be added to each one by hand.
 
@@ -6628,7 +6628,7 @@ cd "/home/user/uploads/aa3274c5/repo/Volumes/MacSSD/Games/New Folder/1.0/гит�
 Размышления
 I'm checking which materials pick up the new uniforms. Terrain and trees both share the `shared` uniforms through `Object.assign`, so adding `uSat` there covers them, and the sky and cloud materials each list their uniforms explicitly, so those need `uFog` and `uSat` added by hand.
 
-I'm adding `uScale` to the cloud material's uniforms too, then I'll log the new v1.1.263 entry at the end of RELEASES.md, CHANGELOG.md, and DEVLOG.md. Before writing the patch, I'm rechecking the exact lines I plan to change in the stars and cloud shaders.
+I'm adding `uScale` to the cloud material's uniforms too, then I'll log the new v0.1.263 entry at the end of RELEASES.md, CHANGELOG.md, and DEVLOG.md. Before writing the patch, I'm rechecking the exact lines I plan to change in the stars and cloud shaders.
 
 Next I'm pinning down the exact uniform declaration and the cloud material's uniform block, and asserting each anchor string appears only once before I make the edits.
 
@@ -6766,9 +6766,9 @@ Still working out the moon's position, so I'm planning to set the camera's yaw a
 
 Next I'm checking the moon's position by aiming the camera at it: I'll derive yaw and pitch from the moon's direction vector and set the player's view so the moon is in frame for the screenshot. After that I want to see whether stars stay hidden behind clouds at night, which is a visual check.
 
-Now I'm planning the docs: a v1.1.263 section for RELEASES.md and another for CHANGELOG.md, both added at the end.
+Now I'm planning the docs: a v0.1.263 section for RELEASES.md and another for CHANGELOG.md, both added at the end.
 
-I'm writing up the release notes now: the v1.1.263 entries for DEVLOG.md, RELEASES.md and CHANGELOG.md, in Russian and kept concise. Each should cover what was done, what was not, and what is still open, plus the signature lines. I'm also adding a small before-and-after table for 262 to 263 in the RELEASES section, since the counters need updating too. There's no git here, so I'll note that the commit prefix can't be applied.
+I'm writing up the release notes now: the v0.1.263 entries for DEVLOG.md, RELEASES.md and CHANGELOG.md, in Russian and kept concise. Each should cover what was done, what was not, and what is still open, plus the signature lines. I'm also adding a small before-and-after table for 262 to 263 in the RELEASES section, since the counters need updating too. There's no git here, so I'll note that the commit prefix can't be applied.
 
 Next I'm checking where the compare screenshot from 262 is kept, so I can put compare_263.png in the same place, with the 262 and 263 views side by side.
 
@@ -7415,9 +7415,9 @@ Now I'm checking the patched file: the Python script rewrote the uMoonWax line a
 
 Now I'm checking whether the GitHub push is even possible, since the release notes say the directory has no `.git` folder, which would mean the commit was never made.
 
-I'm checking the AGENTS.md requirement that each edit be tagged with date, time, and model, since my v1.1.263 tags only carry the version number. I also still need to check whether there's a git remote at all, because the directory has no `.git` folder and the GitHub push depends on that.
+I'm checking the AGENTS.md requirement that each edit be tagged with date, time, and model, since my v0.1.263 tags only carry the version number. I also still need to check whether there's a git remote at all, because the directory has no `.git` folder and the GitHub push depends on that.
 
-Now I'm working out what the user actually needs: a short answer on why the run stopped, plus the remaining pieces. I'm also noting that my code comments use "v1.1.263" tags without the date, time and model that AGENTS.md asks for, which is a minor deviation to fix.
+Now I'm working out what the user actually needs: a short answer on why the run stopped, plus the remaining pieces. I'm also noting that my code comments use "v0.1.263" tags without the date, time and model that AGENTS.md asks for, which is a minor deviation to fix.
 
 Now I'm figuring out why the user says I crashed again: the screenshot test was launched in the same batch that wrote its script, so it failed before running and the turn ended with no results.
 
@@ -7447,15 +7447,15 @@ Checking whether the plan's remaining verification steps still make sense before
 
 Next I'm checking the pixel stats on the new screenshots and the shader error logs, since I can't judge the images visually. Then I'll look at the formats of RELEASES.md, CHANGELOG.md and DEVLOG.md so the release entries match.
 
-I'm checking where the RELEASES.md entries go: the header grep points to v1.1.262 as the last section, but the tail output seemed to show v1.1.261 at the end, so I need to look at the file's ending before I add anything.
+I'm checking where the RELEASES.md entries go: the header grep points to v0.1.262 as the last section, but the tail output seemed to show v0.1.261 at the end, so I need to look at the file's ending before I add anything.
 
-Checking the end of RELEASES.md to see whether v1.1.261 is actually the last section, since the grep and the tail output disagree.
+Checking the end of RELEASES.md to see whether v0.1.261 is actually the last section, since the grep and the tail output disagree.
 
-I'm reading the RELEASES.md output, which shows the v1.1.261 section and the start of the next one. The tool output got cut off partway through, so I still need to see where v1.1.262 actually ends before I can place the new entry.
+I'm reading the RELEASES.md output, which shows the v0.1.261 section and the start of the next one. The tool output got cut off partway through, so I still need to see where v0.1.262 actually ends before I can place the new entry.
 
-Checking the RELEASES.md format next, since the new v1.1.263 entry has to follow the same convention as the earlier sections. I'll also look at what the GitHub step would need, starting with whether a `.git` folder or remote exists anywhere above this directory.
+Checking the RELEASES.md format next, since the new v0.1.263 entry has to follow the same convention as the earlier sections. I'll also look at what the GitHub step would need, starting with whether a `.git` folder or remote exists anywhere above this directory.
 
-I'm checking whether the repo has a `.git` folder or remote at all, since the GitHub push needs one. If it doesn't, I'll tell the user I can't upload from here and need repo access. Then I'll deliver city_v1.1.263.html with present_files, in a separate step from the file creation.
+I'm checking whether the repo has a `.git` folder or remote at all, since the GitHub push needs one. If it doesn't, I'll tell the user I can't upload from here and need repo access. Then I'll deliver city_v0.1.263.html with present_files, in a separate step from the file creation.
 
 Weighing whether to answer the user's short question first or keep executing the full plan, and leaning toward doing both: a brief explanation, then finishing the work in this turn.
 
@@ -7691,11 +7691,11 @@ I'm checking whether the moon's phase should follow the real calendar date, sinc
 
 I'm keeping the moon's phase tied to the real calendar date, which matches the earlier design, and I'll note that choice briefly. Around November 10 that puts the moon near new, so at night it would show as a dark disk with earthshine, and it probably sits below the horizon anyway.
 
-Now I'm getting into the release bookkeeping: I'll check whether the repo has a `.git` folder, then add a v1.1.263 section to RELEASES.md and CHANGELOG.md, starting by reading the top of RELEASES.md for the counters.
+Now I'm getting into the release bookkeeping: I'll check whether the repo has a `.git` folder, then add a v0.1.263 section to RELEASES.md and CHANGELOG.md, starting by reading the top of RELEASES.md for the counters.
 
 I'm going to check the top of the CHANGELOG and RELEASES files along with the end of the DEVLOG in a single read, since the screenshot output got jumbled earlier. Then I'll write the 263 entries. I also won't be able to commit, since there's no git repo here, so I'll just note that.
 
-Next I'm checking the release bookkeeping: whether there's a `.git` folder, and what the top of RELEASES.md and CHANGELOG.md looks like so I can add the v1.1.263 entries.
+Next I'm checking the release bookkeeping: whether there's a `.git` folder, and what the top of RELEASES.md and CHANGELOG.md looks like so I can add the v0.1.263 entries.
 
 I'm weighing whether to run the browser test on the 263 build first, with day, rain and moon scenarios, and maybe a 262 baseline for numbers if it's cheap. Then I'll go back to the cloud projection in the patch script, which means reading the file before I edit it.
 
@@ -7703,7 +7703,7 @@ Checking the terrain object name and its `get` method next, plus the cloud proje
 
 Next I'm grepping the 262 source for how `TER` is defined and whether its `get` method exists, plus how the camera orientation is set so the moon screenshot scenario can aim correctly. After that I'll patch the cloud projection clamp, regenerate 263, and run a syntax check.
 
-Next I'm checking the release bookkeeping: whether the repo has a `.git` folder, and reading the top of RELEASES.md and CHANGELOG.md plus the end of the DEVLOG to match their format. Then I'll write the v1.1.263 entries and note that I can't commit here.
+Next I'm checking the release bookkeeping: whether the repo has a `.git` folder, and reading the top of RELEASES.md and CHANGELOG.md plus the end of the DEVLOG to match their format. Then I'll write the v0.1.263 entries and note that I can't commit here.
 
 Checking whether the shared saturation uniform is set per frame or only when weather changes, since that decides whether the terrain desaturation actually follows the cloud cover.
 
@@ -8295,8 +8295,8 @@ I'm wrapping up by presenting the 263 file, and it's the one thing still to do h
 Файлы
 1 файл
 10s
-city_v1.1.263.html
-Сейчас отдам файл 263. Он собран и синтаксис проверен, но в браузере я его не запускал: последняя проверка не выполнилась из-за пропавшей папки /tmp/cw.Файл 263 готов: city_v1.1.263.html. Единственное изменение — замена проекции неба без зажима у горизонта, чтобы убрать радиальные полосы. Синтаксис скриптов проверен, в браузере не запускал.
+city_v0.1.263.html
+Сейчас отдам файл 263. Он собран и синтаксис проверен, но в браузере я его не запускал: последняя проверка не выполнилась из-за пропавшей папки /tmp/cw.Файл 263 готов: city_v0.1.263.html. Единственное изменение — замена проекции неба без зажима у горизонта, чтобы убрать радиальные полосы. Синтаксис скриптов проверен, в браузере не запускал.
 
 Размер мира. Точно сказать не могу: у меня нет размеров карты из кода. Если нужно сравнение, пришлите значение размера в метрах или количество кварталов, тогда сравню с GTA San Andreas (около 4 км² на весь штат Лос-Сантос, а город в нём ~ 2,5 × 2,5 км) или Oblivion (Сиродил примерно 16 км²).
 
@@ -8312,7 +8312,7 @@ city_v1.1.263.html
 
 0/5 задач
 0%
-Проверить наличие city_v1.1.263.html и его целостность
+Проверить наличие city_v0.1.263.html и его целостность
 Найти git-репозиторий, статус и remote
 Закоммитить 263 и запушить на GitHub, проверить результат
 Удалить мои временные файлы в /tmp/cw (не трогая файлы проекта)
@@ -8331,7 +8331,7 @@ ls -la /home/user/uploads/aa3274c5/ 2>&1 | head -n 20; echo "---"; find /home/us
 
 Что нужно от вас, чтобы я продолжил:
 
-Загрузите city_v1.1.263.html в чат заново, или
+Загрузите city_v0.1.263.html в чат заново, или
 Пришлите путь к папке releases, если файл лежит на вашей машине.
 После этого я проверю файл, сделаю коммит и push в GitHub и подтвержу результат через git log и remote. Для push нужны доступ к репозиторию и токен, их в песочнице сейчас нет. Если их нет, пришлите токен или подключите репозиторий, иначе push не выполню.
 
@@ -8372,7 +8372,7 @@ export GH_TOKEN='github_pat_11CNEX6EA00yLqIPoWVzLE_LyH7sb95s3hTkrUZvDv6HWDTfz2rD
 3s
 
 Размышления
-Я собираюсь отчитаться по сессии и проверяю DEVLOG: последняя задокументированная версия — 1.1.261, в репозитории есть релизы 260 и 261, а 262 и 263 не закоммичены. Теперь думаю, стоит ли посмотреть раздел 261 про следующий шаг, или этого достаточно, учитывая, что пользователь спросил, на чём остановились.
+Я собираюсь отчитаться по сессии и проверяю DEVLOG: последняя задокументированная версия — 0.1.261, в репозитории есть релизы 260 и 261, а 262 и 263 не закоммичены. Теперь думаю, стоит ли посмотреть раздел 261 про следующий шаг, или этого достаточно, учитывая, что пользователь спросил, на чём остановились.
 
 Решил ещё раз заглянуть в конец раздела 261, чтобы понять, что там записано как следующий шаг, — пользователь спрашивал именно об этом. Про вторую часть запроса, про закрытые объекты, не буду углубляться: восстанавливать их устройство не стану, а общий размер мира уточню по README, если он там есть.
 
@@ -8390,7 +8390,7 @@ I'm considering offering generic OSM buildings or a fictional city as an alterna
 
 Где остановились (по DEVLOG и коммитам за 9 ноября):
 
-v1.1.261: найдена настоящая причина «обратной светотени». Нормали треугольников были перевёрнуты: до правки 68,5% расходились с геометрией, после правки 0%. Остался вопрос про знаки освещения на стенах, по замеру 4 из 4 стен теперь монотонны.
+v0.1.261: найдена настоящая причина «обратной светотени». Нормали треугольников были перевёрнуты: до правки 68,5% расходились с геометрией, после правки 0%. Остался вопрос про знаки освещения на стенах, по замеру 4 из 4 стен теперь монотонны.
 Коммиты за 9 ноября вечером: 257–261 (дождь, купол, облака, солнце по реальному времени).
 Дальше нужно проверить сборку 262/263 и освещение на стенах. Ветка для этого, по DEVLOG, не отмечена.
 Размер мира: в ARCHITECTURE.md и zones_README.md размер в километрах не указан, поэтому сравнить с GTA или Oblivion не могу без цифр. Если напишете, какой район охвачен (например, квадрат координат или количество домов в data/houses.json), посчитаю.

@@ -1,0 +1,18 @@
+{
+  "source": "CITY: tools/gen_v220.py (из корня репо, manual_levels применены). TERRAIN/FOREST: как в 219",
+  "version": "v0.1.220",
+  "blocks": {
+    "CITY": {
+      "bytes": 512536,
+      "sha256": "01a18331b6c657114389002b25abe95feada4c42a70652a54f00b76c3ae852d2"
+    },
+    "TERRAIN": {
+      "bytes": 1976286,
+      "sha256": "9bfa1d97a7a184e9a057e0a334ff8ff7f9d96d33dcef631d95c0a229aa4324e2"
+    },
+    "FOREST": {
+      "bytes": 1480549,
+      "sha256": "d0b8d9bce4b8f201444efea40667c8a13a9a0f62961925a73d134333c625bc11"
+    }
+  }
+}

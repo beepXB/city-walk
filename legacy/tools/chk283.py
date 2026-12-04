@@ -6,7 +6,7 @@ with sync_playwright() as p:
     errs=[]
     pg.on('pageerror', lambda e: errs.append('PAGEERR '+str(e)[:700]))
     pg.on('console', lambda m: errs.append('ERR '+m.text[:1400]) if m.type=='error' else None)
-    pg.goto('file:///home/user/city_v1.1.283.html', wait_until='load', timeout=240000)
+    pg.goto('file:///home/user/city_v0.1.283.html', wait_until='load', timeout=240000)
     time.sleep(45)
     print('ошибок при загрузке:', len(errs))
     for e in errs[:3]: print('  ', e[:900])
