@@ -47,6 +47,7 @@ pip install -r requirements.txt
 python3 tools/build.py --list     # что будет применено
 python3 tools/build.py --verify   # база воспроизводится байт-в-байт
 python3 tools/build.py            # собрать релиз по config.yaml
+python3 tools/check.py --require-offline   # проверки: JS, данные, отсутствие сети
 ```
 
 Правка — файл в `patches/` (см. `patches/README.md`), версия и база — в `config.yaml`.

@@ -56,7 +56,13 @@ def apply(html: str) -> str:
 python3 tools/build.py --list     # что будет применено, в каком порядке
 python3 tools/build.py --verify   # база + пустые патчи = байт-в-байт (ожидается ✓)
 python3 tools/build.py            # собрать releases/city_v<версия>.html
+python3 tools/check.py --require-offline   # JS-синтаксис, данные, автономность
 ```
+
+`check.py` проверяет только то, что видно без глаз: `node --check` по каждому
+инлайн-блоку, валидность CITY/TERRAIN/FOREST (с контролем `len(h) == n*m`),
+наличие `buildWorld`/`collide`/`decodeCity`/`CAT_STYLE` и загрузки из сети.
+Визуал он не оценивает — это делает владелец проекта.
 
 Версия и база — в `config.yaml`. Патч должен быть **вписан в список `patches:`**
 там же, иначе он не применится.
