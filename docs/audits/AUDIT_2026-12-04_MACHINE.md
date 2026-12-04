@@ -183,4 +183,4 @@ audit:
       - "G4 audio asset strategy"
       - "G5 spatial hash for buildingNear, dispose discipline"
       - "P4 git LFS for releases/"
-    successor_plan: "docs/IDEAS_QUEUE.md (patch queue from owner's voice note) + docs/PLAN_NEXT.md (audit plan)"
+    successor_plan: "docs/TODO.md (single list: owner's notes + audit findings)"
