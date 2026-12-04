@@ -8,6 +8,9 @@ numpy
 scipy
 Pillow
 
+# Сборка: чтение config.yaml (tools/build.py)
+pyyaml
+
 # Проверки релизов в браузере (tools/chk*.py)
 playwright
 
