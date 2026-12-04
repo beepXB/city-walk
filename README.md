@@ -38,10 +38,24 @@ CHANGELOG.md       краткая история изменений
 
 ## Как собрать
 
-Полная сборка требует входных данных из `data/raw/`. Кратко:
+Новая версия собирается из предыдущего релиза плюс патчи. Полная сборка с нуля
+(из DEM, WorldCover, OSM) нужна только при замене исходных данных.
 
 ```
-python3 tools/extract_release.py releases/city_v1.1.292.html   # JSON из релиза
+pip install -r requirements.txt
+
+python3 tools/build.py --list     # что будет применено
+python3 tools/build.py --verify   # база воспроизводится байт-в-байт
+python3 tools/build.py            # собрать релиз по config.yaml
+```
+
+Правка — файл в `patches/` (см. `patches/README.md`), версия и база — в `config.yaml`.
+Скриптов `make293.py` в корне больше не появляется.
+
+Восстановить JSON из готового релиза (ничего не ломает):
+
+```
+python3 tools/extract_release.py releases/city_v1.1.292.html
 ```
 
 Подробности — в `AGENTS.md`.
