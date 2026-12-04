@@ -151,3 +151,36 @@ audit:
     - "TERRAIN grid is 10 m (ARCHITECTURE.md says 20 — trust the data, fix the doc)."
     - "data/intermediate only covers v1.1.215..236; 262-292 have no intermediate JSONs, so 'rebuild from data' is impossible for current versions — the HTML is the only source. Extract first if you need data."
     - "Prior audit (2026-11-04) found two diverging zip archives; current repo looks consolidated, but map/game_data contains TWO different geojson sets (full vs address-based) — provenance of the 'current' one is undocumented."
+
+  remediation:  # applied after the audit, 2026-12-04 evening, released in v1.1.293
+    note: "Problems of the game itself (G1-G5) are untouched. Only pipeline/build/offline items moved."
+    fixed:
+      - id: G6
+        released_in: v1.1.293
+        what: "three.js r128 (603,445 B) + GLTFLoader 0.128 (96,550 B) inlined from vendor/ by patches/293-vendor-three.py; CDN <script src> tags removed."
+        verification: "tools/check.py --require-offline: 0 external loads, 5 inline blocks, all syntax-clean; file 7,123,814 -> 7,882,104 B."
+        residual: "install window shrunk but artifact grew ~700 KB; three r128 remains a hard dependency frozen at r128."
+      - id: P2
+        what: "tools/build.py + config.yaml + patches/NNN-topic.py supersede version-stamped makeXXX.py. Root resolved from __file__, no /home/user hardcodes in new path."
+        verification: "make293.py never created; build.py --list / --verify / build all run from repo root; base reproduces byte-identically with empty patch set."
+        residual: "33 legacy scripts still in tools/ + legacy/; they are not deleted, only bypassed."
+    partial:
+      - id: G3
+        what: "Silent string-surgery replaced by asserting helpers: patchlib.sub_once raises on missing or ambiguous anchor; patch returning unchanged text aborts the build; base guarded against overwrite; --verify enforces byte-exact reproduction."
+        residual: "No module split (src/main.js). HTML is still the source of truth. No per-line git diff for game code."
+      - id: P5
+        what: "tools/check.py: node --check per inline block; CITY/TERRAIN/FOREST JSON validation incl. len(h)==n*m; required-function presence; network-load vs URL-mention separation."
+        residual: "Manual invocation, no CI, no Playwright in the loop. Visual quality still unverifiable automatically."
+      - id: P3
+        what: "README/ARCHITECTURE/AGENTS updated to v1.1.293: build commands, patches/, explicit ban on makeNNN.py in repo root."
+        residual: "Counters not generated from RELEASES.md; CHANGELOG.md ordering still broken historically (new entries appended at tail per its own header note)."
+      - id: P1
+        what: "One commit per version from here on (pipeline, docs, release)."
+        residual: "History before v1.1.293 remains a single snapshot commit."
+    not_started:
+      - "G1 core gameplay loop"
+      - "G2 InstancedMesh / LOD / chunked geometry"
+      - "G4 audio asset strategy"
+      - "G5 spatial hash for buildingNear, dispose discipline"
+      - "P4 git LFS for releases/"
+    successor_plan: "docs/IDEAS_QUEUE.md (patch queue from owner's voice note) + docs/PLAN_NEXT.md (audit plan)"
