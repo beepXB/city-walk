@@ -1,0 +1,42 @@
+MIT License
+
+Copyright (c) 2026 city-walk contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+SCOPE OF THIS LICENSE
+
+This MIT license covers the source code of this project: the Python build
+scripts in `tools/`, the JavaScript/HTML game code, and the documentation.
+
+It does NOT cover the third-party data embedded in or used to generate the
+game world. That data keeps its own licenses and requires attribution:
+
+  - OpenStreetMap data        — ODbL 1.0
+  - Copernicus GLO-30 DEM     — free, attribution required (Copernicus)
+  - ESA WorldCover 2021       — CC BY 4.0
+
+DSM/МКД data in `1.0/gkh2.csv` is not redistributed under MIT and must be
+re-checked before any public release.
+
+See `DATA_SOURCES.md` and `ATTRIBUTION.md` for the full attribution list.
+ODbL attribution for OpenStreetMap is embedded in every release HTML and
+must not be removed.
