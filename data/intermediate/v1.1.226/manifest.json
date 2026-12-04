@@ -1,6 +1,6 @@
 {
   "source": "CITY/FOREST: gen_v226.py (шум 80, gkh2 без пристроек). TERRAIN: 225+carve",
-  "version": "v1.1.226",
+  "version": "v0.1.226",
   "blocks": {
     "CITY": {
       "bytes": 512536,

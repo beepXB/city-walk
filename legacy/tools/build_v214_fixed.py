@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v1.1.214 (fixed): v212 terrain is the baseline everywhere.
+"""v0.1.214 (fixed): v212 terrain is the baseline everywhere.
 Changes only (a) ground under the city (urban blend from building-free DEM
 neighbours) and (b) road profile blend. Lake carve and water level stay from v212.
 """
@@ -11,8 +11,8 @@ from scipy.spatial import cKDTree
 
 ROOT = '/home/user'
 WS = 0.55559; R_EARTH = 6378137.0; OX = 10411933.0; OY = 7608072.5
-SRC = ROOT + '/build/city_v1.1.212.html'
-OUT = ROOT + '/build/city_v1.1.214.html'
+SRC = ROOT + '/build/city_v0.1.212.html'
+OUT = ROOT + '/build/city_v0.1.214.html'
 WIDTHS = {0: 12.0, 1: 10.0, 2: 8.0, 3: 6.5, 4: 4.5}
 SAMPLE = 3.0; FLAT_EXTRA = 1.5; BLEND_EXTRA = 12.0; MAX_CUT_FILL = 14.0
 BLD_CLEAR = 8.0            # metres around footprints excluded from ground averaging
@@ -124,7 +124,7 @@ final = (U.ravel() + wgt*delta).reshape(NZ, NX)
 # ---- write: keep v212 water level (lake carve already in baseline) ----
 terr['h'] = np.rint((final-base)*scale).astype(np.int32).ravel().tolist()
 new_html = html[:m.start()] + 'const TERRAIN = ' + json.dumps(terr, separators=(',',':')) + ';' + html[m.end():]
-new_html = new_html.replace('v1.1.212', 'v1.1.214')
+new_html = new_html.replace('v0.1.212', 'v0.1.214')
 open(OUT, 'w', encoding='utf-8').write(new_html)
 
 # ---- report ----

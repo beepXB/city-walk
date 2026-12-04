@@ -8,7 +8,7 @@ with sync_playwright() as p:
     errs=[]
     pg.on('pageerror', lambda e: errs.append('PAGEERR '+str(e)[:500]))
     pg.on('console', lambda m: errs.append('ERR '+m.text[:400]) if m.type=='error' else None)
-    pg.goto('file:///home/user/city_v1.1.288.html', wait_until='load', timeout=240000)
+    pg.goto('file:///home/user/city_v0.1.288.html', wait_until='load', timeout=240000)
     time.sleep(50)
     print('ошибок загрузки:', len(errs), [e[:160] for e in errs[:2]])
     pg.evaluate("() => document.getElementById('btn-start')?.click()"); time.sleep(2)

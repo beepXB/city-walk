@@ -1,7 +1,7 @@
 import re, subprocess
 
-SRC = '/home/user/city_v1.1.287.html'
-DST = '/home/user/city_v1.1.289.html'
+SRC = '/home/user/city_v0.1.287.html'
+DST = '/home/user/city_v0.1.289.html'
 s = open(SRC, encoding='utf-8').read()
 
 def rep(old, new, tag, cnt=1):
@@ -53,7 +53,7 @@ function animate(""", "blob")
 rep("  renderer.render(scene, camera);\n}\n\ninit();\nboot();",
     "  blobUpdate();\n  renderer.render(scene, camera);\n}\n\ninit();\nboot();", "blob-call")
 
-rep("const ROAD_DEF = {", "const ROAD_DEF = {\n  // v1.1.289: все дорожные поверхности на одном уровне, порядок задаёт renderOrder\n  // (тропинка < плитка < площадка < узкая < широкая), а не разные высоты\n  // ROAD_BASE_Y — высота над рельефом", 1)
+rep("const ROAD_DEF = {", "const ROAD_DEF = {\n  // v0.1.289: все дорожные поверхности на одном уровне, порядок задаёт renderOrder\n  // (тропинка < плитка < площадка < узкая < широкая), а не разные высоты\n  // ROAD_BASE_Y — высота над рельефом", 1)
 rep("  0: ['road', 12, 0.098], 1: ['road', 10, 0.096], 2: ['road', 8, 0.094], 3: ['alley', 6.5, 0.090], 4: ['alley', 4.5, 0.088],\n  5: ['pave', 5, 0.084], 6: ['pave', 1.8, 0.080], 7: ['trail', 1.4, 0.076], 8: ['pave', 1.6, 0.082], 9: ['pave', 2.5, 0.084], 10: ['zebra', 3, 0.100]",
     "  0: ['road', 12, 0.060], 1: ['road', 10, 0.060], 2: ['road', 8, 0.060], 3: ['alley', 6.5, 0.060], 4: ['alley', 4.5, 0.060],\n  5: ['pave', 5, 0.060], 6: ['pave', 1.8, 0.060], 7: ['trail', 1.4, 0.060], 8: ['pave', 1.6, 0.060], 9: ['pave', 2.5, 0.060], 10: ['zebra', 3, 0.060]", "road-def")
 
@@ -75,9 +75,9 @@ rep("function meshFrom(g, mat, cull, indexed){",
 }
 function meshFrom(g, mat, cull, indexed){""", "roadmesh-fn")
 
-rep("const VERSION = 'v1.1.287';", "const VERSION = 'v1.1.289';", "ver")
-rep("<title>PS1 City Walker — v1.1.287</title>", "<title>PS1 City Walker — v1.1.289</title>", "title")
-rep("<h3>PS1 City Explorer — v1.1.287</h3>", "<h3>PS1 City Explorer — v1.1.289</h3>", "h3")
+rep("const VERSION = 'v0.1.287';", "const VERSION = 'v0.1.289';", "ver")
+rep("<title>PS1 City Walker — v0.1.287</title>", "<title>PS1 City Walker — v0.1.289</title>", "title")
+rep("<h3>PS1 City Explorer — v0.1.287</h3>", "<h3>PS1 City Explorer — v0.1.289</h3>", "h3")
 
 open(DST, 'w', encoding='utf-8').write(s)
 print('байт:', len(s.encode()))

@@ -1,6 +1,6 @@
 {
   "source": "CITY: tools/gen_v220.py (из корня репо, manual_levels применены). TERRAIN/FOREST: как в 219",
-  "version": "v1.1.220",
+  "version": "v0.1.220",
   "blocks": {
     "CITY": {
       "bytes": 512536,

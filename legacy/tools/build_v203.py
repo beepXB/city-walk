@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""v1.1.203: исправлен знак Z (город больше не отзеркален).
-База — city_v1.1.202.html, пересобирается CITY, спавны, статуя, солнце."""
+"""v0.1.203: исправлен знак Z (город больше не отзеркален).
+База — city_v0.1.202.html, пересобирается CITY, спавны, статуя, солнце."""
 import json, os, re
 
-SRC='/home/user/build/city_v1.1.202.html'
-OUT='/home/user/build/city_v1.1.203.html'
+SRC='/home/user/build/city_v0.1.202.html'
+OUT='/home/user/build/city_v0.1.203.html'
 CITY_PATH='/home/user/CITY.json'
 SP_PATH='/home/user/spawns.json'
 
@@ -55,7 +55,7 @@ else:
     html = html.replace(old_sun, new_sun, 1)
 
 # ---------- 5. версия ----------
-html = html.replace('v1.1.202', 'v1.1.203')
+html = html.replace('v0.1.202', 'v0.1.203')
 
 os.makedirs('/home/user/build', exist_ok=True)
 open(OUT,'w',encoding='utf-8').write(html)

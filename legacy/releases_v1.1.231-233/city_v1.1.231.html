@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PS1 City Walker — v1.1.230</title>
+<title>PS1 City Walker — v0.1.230</title>
 <style>
   html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:#000; font-family: monospace; }
   #canvas-container { width:100%; height:100%; }
@@ -33,7 +33,7 @@
   #death h2 { font-size:30px; margin:0 0 12px; letter-spacing:3px; text-shadow:0 0 18px #f00, 2px 2px 0 #300; }
   #death p { margin:0; font-size:14px; opacity:.85; }
 
-  /* ---- ЕДИНОЕ МЕНЮ (v1.1.230) ---- */
+  /* ---- ЕДИНОЕ МЕНЮ (v0.1.230) ---- */
   #menu {
     position:absolute; inset:0; z-index:40; display:none; flex-direction:column;
     align-items:center; justify-content:center; background:rgba(4,10,14,.95);
@@ -82,7 +82,7 @@
 </head>
 <body>
   <div id="instructions">
-    <h3>PS1 City Explorer — v1.1.230</h3>
+    <h3>PS1 City Explorer — v0.1.230</h3>
     <p id="status">Загрузка модели…</p>
     <p>Клик по экрану — захват мыши</p>
     <p>WASD — ходьба | Shift — бег | Пробел — прыжок</p>
@@ -199,7 +199,7 @@ const CAT_STYLE = { 2: 'hs', 3: 'gar', 4: 'ind', 5: 'sch', 6: 'kid', 7: 'med', 8
 // ===================== РЕЛЬЕФ =====================
 // TERRAIN: {x0,z0,dx,dz,n,base,scale,h:[]}  h = квантованные (м-100)*10
 let WATER_Y = 0;
-// v1.1.230: у каждого водоёма свой уровень воды.
+// v0.1.230: у каждого водоёма свой уровень воды.
 const Water = {
   levels: [],
   load(){ this.levels = (window.WATER_LEVELS && window.WATER_LEVELS.length) ? window.WATER_LEVELS.slice() : []; },
@@ -347,7 +347,7 @@ function decodeCity(C, k){
     w: (C.w || []).map(P => dec(P)),
     wk: C.wk || [],                                   // тип водоёма: 0 озеро, 1 болото
     rv: (C.rv || []).map(e => ({ k: e.k, P: dec(e.P) })),  // реки: k 0 река, 1 ручей
-    // v1.1.230: POI — [kind, x, z, nameIdx]; 0 gate 1 фонтан 2 памятник 3 подстанция 4 гидрант
+    // v0.1.230: POI — [kind, x, z, nameIdx]; 0 gate 1 фонтан 2 памятник 3 подстанция 4 гидрант
     poi: (C.poi || []).map(e => ({ k: e[0], x: e[1] * f, z: e[2] * f, n: e[3] }))
   };
 }
@@ -697,7 +697,7 @@ function buildWorld(pos, nrm, idx, cfg, city){
 
   // 8. заборы и стены (визуально + столкновения)
   const fences = [newG(), newG()], extra = [];
-  // ===================== ЗАБОРЫ И ВОРОТЦА (v1.1.230) =====================
+  // ===================== ЗАБОРЫ И ВОРОТЦА (v0.1.230) =====================
   // Было: сегмент целиком выбрасывался, если рядом воротца. Сегменты в среднем
   // 24 м (макс 307), поэтому в заборе появлялись дыры по 24 метра.
   // Стало: сегмент РЕЖЕТСЯ. Воротца занимают ровно 3.5 м полотна.
@@ -805,7 +805,7 @@ function buildWorld(pos, nrm, idx, cfg, city){
     addToGrid(cityGrid, i, x0, x1, z0, z1);
   });
 
-  // v1.1.230: water = все водоёмы, rivers = полосы рек (для плавания и рендера)
+  // v0.1.230: water = все водоёмы, rivers = полосы рек (для плавания и рендера)
   const world = { plinth, cityGrid, water: city.w || [], rivers: city.rv || [], poi: city.poi || [],
                   segs, nSeg: nAll, nBuildSeg: nSeg, facades, roofs, green, walks, groups, areas, fences, roofT, roofGrid, places, city,
                   bounds: { minX, maxX, minZ, maxZ }, grid: buildGrid(segs, nAll) };
@@ -983,7 +983,7 @@ function makeLake(){
 }
 
 
-// ---- болото: тёмная вода с пятнами мха и кочками (v1.1.230) ----
+// ---- болото: тёмная вода с пятнами мха и кочками (v0.1.230) ----
 function makeSwamp(){
   const c = wrapCanvas(64, 64), rng = mulberry32(4417);
   const B = [38, 52, 34];
@@ -1515,7 +1515,7 @@ function makeSkyTexture(){
    ШЕЙДЕР В СТИЛЕ PS1: покадровая «решётка» вершин, пер-вершинный свет, дымка, 5-бит цвет с дизерингом
    ===================================================================== */
 const VS = `
-// v1.1.230: affine warping удалён. На наших текстурах (6 фасадов с UV в пролётах)
+// v0.1.230: affine warping удалён. На наших текстурах (6 фасадов с UV в пролётах)
 // даже 5% искажения рвало фасад вблизи и разрывало билборды деревьев надвое —
 // у quad'а дерева w сильно меняется по вершинам, любая нелинейность видна.
 uniform vec2 uSnap; uniform vec3 uSun;
@@ -1544,7 +1544,7 @@ void main(){
   vec3 c = tx.rgb * vLight;
   float f = clamp((vDepth - uFogRange.x) / (uFogRange.y - uFogRange.x), 0.0, 1.0);
   c = mix(c, uFog, f);
-  // гамма и яркость: 1.0 / 1.0 = эталон, как было до v1.1.230
+  // гамма и яркость: 1.0 / 1.0 = эталон, как было до v0.1.230
   c = pow(max(c, vec3(0.0)), vec3(1.0 / max(uGamma, 0.05))) * uBright;
   if (uDither > 0.5){
     float dn = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5;
@@ -1562,7 +1562,7 @@ const K = {};
 let locked = false, prevTime = performance.now(), bobT = 0, lastPlace = 0, splashT = 0;
 const $ = id => document.getElementById(id);
 
-// ===================== МЕНЮ И НАСТРОЙКИ (v1.1.230) =====================
+// ===================== МЕНЮ И НАСТРОЙКИ (v0.1.230) =====================
 // Одно меню на всё: старт, пауза, локации, настройки. B убран.
 const Settings = {
   DEFAULTS: { scale: 3, snap: true, dither: true, far: 360, fov: 72, gamma: 1, bright: 1 },
@@ -1631,7 +1631,7 @@ let intentionalUnlock = false;   // чтобы pointerlockchange не откры
 
 function showMenu(fromLock){
   $('menu').classList.add('on');
-  menuMusicPlay();          // v1.1.231: музыка звучит только в меню
+  menuMusicPlay();          // v0.1.231: музыка звучит только в меню
   $('place').style.display = 'none';
   $('instructions').style.display = 'none';   // иначе текст панели налезает на меню
   menuOpenedAt = performance.now();
@@ -1645,11 +1645,11 @@ function showMenu(fromLock){
 }
 function hideMenu(){
   $('menu').classList.remove('on');
-  menuMusicStop(0.9);       // v1.1.231: уходим в игру — музыка гаснет
+  menuMusicStop(0.9);       // v0.1.231: уходим в игру — музыка гаснет
   panelShow('pn-main');
   if (!locked && !dead) $('instructions').style.display = 'block';
 }
-// v1.1.231: меню показано с самого запуска — включаем музыку при первом клике
+// v0.1.231: меню показано с самого запуска — включаем музыку при первом клике
 document.addEventListener('pointerdown', function menuMusicKick(){
   if ($('menu').classList.contains('on')) menuMusicPlay();
   document.removeEventListener('pointerdown', menuMusicKick);
@@ -1723,7 +1723,7 @@ function init(){
   renderer.setClearColor(fogCol);
   container.appendChild(renderer.domElement);
 
-  Settings.load();          // v1.1.230: настройки из localStorage
+  Settings.load();          // v0.1.230: настройки из localStorage
   shared = {
     uSnap:     { value: new THREE.Vector2(0, 0) },
     uSun:      { value: new THREE.Vector3(SUN[0], SUN[1], SUN[2]) },
@@ -1734,7 +1734,7 @@ function init(){
     uBright:   { value: 1 }       // 1.0 = эталон; множитель яркости
   };
   onResize();
-  Settings.apply();         // v1.1.230: применить сохранённые настройки
+  Settings.apply();         // v0.1.230: применить сохранённые настройки
   window.addEventListener('resize', onResize);
 
   // небо (сфера, следует за камерой)
@@ -1837,7 +1837,7 @@ function init(){
   document.addEventListener('pointerlockchange', () => {
     locked = document.pointerLockElement === dom;
     const menuOpen = $('menu').classList.contains('on');
-    // v1.1.230: браузер сам снимает захват по Esc и не отдаёт событие в keydown.
+    // v0.1.230: браузер сам снимает захват по Esc и не отдаёт событие в keydown.
     // Поэтому меню открываем отсюда — иначе получалось два нажатия.
     if (!locked && !intentionalUnlock && gameStarted && !dead && !menuOpen){
       showMenu();
@@ -1856,7 +1856,7 @@ function init(){
     if (e.code === 'Space' || e.code.startsWith('Arrow')) e.preventDefault();
     if (e.code === 'KeyR' && world) respawn();
     if (e.code === 'F9'){ e.preventDefault(); hudToggle(); return; }
-    // v1.1.230: B убран. Открытие меню приходит из pointerlockchange
+    // v0.1.230: B убран. Открытие меню приходит из pointerlockchange
     // (браузер съедает первый Esc), здесь — только закрытие.
     // Метка времени защищает от двойного срабатывания на одном нажатии.
     if (e.code === 'Escape' && gameStarted && !dead){
@@ -1897,7 +1897,7 @@ function toast(txt){
 
 
 // ---- меню выбора локации ----
-// v1.1.230: адреса из кнопок убраны — только названия локаций
+// v0.1.230: адреса из кнопок убраны — только названия локаций
 const SPAWNS = {
   old:  { x: -78.2, z: -111.5, yaw: -0.2582 },
   len:  { x: -70.6, z: 2241.7, yaw: 0.7772 },
@@ -1932,7 +1932,7 @@ document.querySelectorAll('#menu .pick').forEach(el => {
   el.addEventListener('click', e => { e.stopPropagation(); startAt(el.dataset.spawn); });
 });
 
-// ---- кнопки единого меню (v1.1.230) ----
+// ---- кнопки единого меню (v0.1.230) ----
 (function initMenuHandlers(){
   const on = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener('click', e => { e.stopPropagation(); fn(); }); };
   // НАЧАТЬ ИГРУ: на старте → выбор локации, в игре → продолжить
@@ -2151,7 +2151,7 @@ function distRoad(g, px, pz){
   return best;
 }
 
-// ---- музыка меню (v1.1.231): Menu Theme, луп 96.16 с ----
+// ---- музыка меню (v0.1.231): Menu Theme, луп 96.16 с ----
 // Файл вшит как base64 OGG — без внешних запросов, работает локально через file://.
 // Точки лупа найдены по сетке: 0.16 → 96.32 с = ровно 40 тактов при 99.83 BPM.
 // Стык склеен кроссфейдом 50 мс, скачок амплитуды 0.03x от обычного шага.
@@ -2177,11 +2177,11 @@ function menuMusicLoad(){
   }
 }
 
-// v1.1.231: трек звучит ТОЛЬКО в открывающем меню — до первого старта игры.
+// v0.1.231: трек звучит ТОЛЬКО в открывающем меню — до первого старта игры.
 // Пауза внутри игры, настройки, выбор локации из паузы — тишина.
 function menuMusicPlay(){
   if (gameStarted) return;   // игра уже началась — больше не включаем
-  // v1.1.231: если уже «включено», но источник не создан (первый вызов был до
+  // v0.1.231: если уже «включено», но источник не создан (первый вызов был до
   // готовности буфера и повторы кончились) — запускаем заново, а не выходим.
   if (MENU_MUSIC.on && MENU_MUSIC.src) return;
   audioInit();
@@ -2740,7 +2740,7 @@ function buildCity(gltf){
   meshFrom(world.fences[1], makeMat(T.fence1, 0, true));
   // ---- озеро ----
   if (city.w && city.w.length){
-    // v1.1.230: ложе водоёмов ВЫКОПАНО (tools/carve_water.py), уровни лежат
+    // v0.1.230: ложе водоёмов ВЫКОПАНО (tools/carve_water.py), уровни лежат
     // в TERRAIN.wl. Берём их напрямую — раньше считали по кромке и вода
     // проваливалась под холмы внутри полигона.
     window.WATER_LEVELS = [];
@@ -2766,7 +2766,7 @@ function buildCity(gltf){
     console.log('уровней воды:', window.WATER_LEVELS.length, '| от', Math.min.apply(null,window.WATER_LEVELS).toFixed(1),
                 'до', Math.max.apply(null,window.WATER_LEVELS).toFixed(1));
   }
-  Water.load();   // v1.1.230: уровни из только что посчитанного WATER_LEVELS
+  Water.load();   // v0.1.230: уровни из только что посчитанного WATER_LEVELS
   const wg = newG(), wgB = newG();
   if (world.water){
     world.water.forEach((P, wi) => {
@@ -2783,7 +2783,7 @@ function buildCity(gltf){
   meshFrom(wg,  makeMat(T.lake,  2, true));
   meshFrom(wgB, makeMat(T.swamp, 2, true));
 
-  // ---- РЕКИ (v1.1.230): полоса вдоль линии, вода на высоте рельефа ----
+  // ---- РЕКИ (v0.1.230): полоса вдоль линии, вода на высоте рельефа ----
   // Плоскостью реку не нарисовать: она течёт по склону, и на 1.4 км перепад
   // доходит до десятков метров. Каждая вершина садится на свою высоту.
   const rg = newG();
@@ -2813,7 +2813,7 @@ function buildCity(gltf){
   }
   meshFrom(rg, makeMat(T.lake, 2, true));
 
-  // ===================== POI (v1.1.230) =====================
+  // ===================== POI (v0.1.230) =====================
   // Воротца — рамка В ПЛОСКОСТИ ЗАБОРА (берём направление из GATE_DIR),
   // той же высоты и толщины, что полотно. Никаких отдельных столбов поперёк.
   // Гидрант — ЛЮК В ЗЕМЛЕ: плоский круг 40 см, утоплен на 2 см.
@@ -3125,7 +3125,7 @@ function nearestOnEdge(P, x, z){
   }
   return best;
 }
-// v1.1.230: ВОДА БОЛЬШЕ НЕ ТОЛКАЕТ ИГРОКА.
+// v0.1.230: ВОДА БОЛЬШЕ НЕ ТОЛКАЕТ ИГРОКА.
 // Раньше wadeStep отбрасывал назад, и на реке это выглядело как «проваливание
 // в текстуры». Теперь вода определяет только визуальное состояние (inWater,
 // waterDepth) и звук шагов. Пройти можно везде, включая глубину.
@@ -3151,7 +3151,7 @@ function waterState(x, z){
   }
   return null;
 }
-// v1.1.230: только состояние, никакого выталкивания.
+// v0.1.230: только состояние, никакого выталкивания.
 function wadeStep(p){
   const w = waterState(p.x, p.z);
   if (!w){ p.inWater = false; p.waterDepth = 0; return; }

@@ -1,6 +1,6 @@
 import re
 
-P = '/home/user/city_v1.1.286.html'
+P = '/home/user/city_v0.1.286.html'
 s = open(P, encoding='utf-8').read()
 
 def sub1(pattern, repl, tag, flags=0):

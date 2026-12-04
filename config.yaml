@@ -1,0 +1,26 @@
+# Настройки сборки city-walk.
+# Всё, что раньше было вбито гвоздями в make*.py (пути, номера сеток,
+# имя файла релиза), живёт здесь. Скрипты читают этот файл, а не константы.
+
+version:
+  prefix: "v0.1."        # как версия пишется в имени файла и в HTML
+  series: "0.1"          # ведущая линия; после 0.1.999 идёт 0.2.000
+  scheme:
+    major: 0
+    minor: 1
+    patch_max: 999
+
+paths:
+  releases: releases     # готовые HTML, по одному на версию
+  patches: patches       # правки: одна версия — один файл
+  legacy_tools: legacy/tools
+  data_raw: data/raw
+  data_intermediate: data/intermediate
+  release_pattern: "city_{prefix}{n}.html"
+
+terrain:
+  grid_m: 10             # шаг сетки высот, метры (в v0.1.216 было 20)
+
+build:
+  verify_js: false       # node --check по каждому <script>; нужен node в PATH
+  keep_temp: false

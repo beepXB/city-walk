@@ -1,6 +1,6 @@
 {
   "source": "CITY/FOREST: gen_v226.py + lv_resolve.py с ОТКАЧЕННОЙ иерархией gkh2. TERRAIN: 226",
-  "version": "v1.1.227",
+  "version": "v0.1.227",
   "blocks": {
     "CITY": {
       "bytes": 512536,

@@ -5,7 +5,7 @@ with sync_playwright() as p:
     pg = br.new_page(viewport={'width':320,'height':200})
     errs=[]
     pg.on('pageerror', lambda e: errs.append('PAGEERR '+str(e)[:600]))
-    pg.goto('file:///home/user/city_v1.1.287.html', wait_until='load', timeout=240000)
+    pg.goto('file:///home/user/city_v0.1.287.html', wait_until='load', timeout=240000)
     time.sleep(50)
     print('ошибок загрузки:', len(errs), [e[:200] for e in errs[:2]])
     pg.evaluate("() => document.getElementById('btn-start')?.click()"); time.sleep(2)

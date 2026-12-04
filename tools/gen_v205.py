@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v1.1.205: сетка 20 м, маски через растр, кластеризация леса."""
+"""v0.1.205: сетка 20 м, маски через растр, кластеризация леса."""
 import xml.etree.ElementTree as ET, json, math, os
 import numpy as np
 from PIL import Image, ImageDraw
@@ -143,7 +143,7 @@ for wid, nds, t in ways:
     if am == 'parking' and closed(P): Ar.append([0,P[:-2]]); continue
     if lu == 'garages' and closed(P): Ar.append([3,P[:-2]]); continue
 
-# ============ МУЛЬТИПОЛИГОНЫ ЗДАНИЙ (v1.1.216) ============
+# ============ МУЛЬТИПОЛИГОНЫ ЗДАНИЙ (v0.1.216) ============
 # Раньше здания собирались только из way. relation type=multipolygon с building=*
 # терялись (школы №95/96/97/100/102/103/106/90 и ещё 4 здания).
 # Берём внешние кольца, сшиваем, выбираем самое большое. Дыры (inner) пока игнорируем.

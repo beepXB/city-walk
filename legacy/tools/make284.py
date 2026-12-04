@@ -1,6 +1,6 @@
 import re, subprocess
 
-s = open('/home/user/city_v1.1.283.html', encoding='utf-8').read()
+s = open('/home/user/city_v0.1.283.html', encoding='utf-8').read()
 
 def rep(old, new, tag, cnt=1):
     global s
@@ -16,7 +16,7 @@ rep("""    const fallV = 12.0 + 10.0 * WEATHER.precip;
     rm.uLen.value = 0.028 * fallV;""",
 """    const fallV = 12.0 + 10.0 * WEATHER.precip;
     rm.uPhase.value += fallV * dt;
-    // v1.1.284: длина штриха ФИКСИРОВАНА. Пропорциональная скорость давала
+    // v0.1.284: длина штриха ФИКСИРОВАНА. Пропорциональная скорость давала
     // «сосульки» в ливень. 0.42 м — между прежними 0.34 и 0.62.
     rm.uLen.value = 0.42;""", 'rain-len')
 
@@ -29,7 +29,7 @@ const GRAIN_W = 640, GRAIN_H = 360;
 function grainInit(){
   const cv = document.getElementById('grain');
   if (!cv) return;
-  // v1.1.284: было 160x120 — на весь экран это давало огромные квадраты.
+  // v0.1.284: было 160x120 — на весь экран это давало огромные квадраты.
   // 640x360 при 1600x900 даёт увеличение 2.5x, зерно читается как шум, а не как плитка.
   cv.width = GRAIN_W; cv.height = GRAIN_H;
   const ctx = cv.getContext('2d');
@@ -41,7 +41,7 @@ function updateGrain(dt){
   const c = Settings.cur || {};
   const amt = (typeof c.grain === 'number' ? c.grain : 100) / 100;
   const p = WEATHER.precip;
-  // v1.1.284: шкала перенормирована. Раньше максимум был 0.20 непрозрачности,
+  // v0.1.284: шкала перенормирована. Раньше максимум был 0.20 непрозрачности,
   // и «100%» на ползунке означало всего пятую часть. Теперь 0.20 = 100% при
   // полном дожде, а ползунок масштабирует уже от этой базы.
   const o = p < 0.02 ? 0 : Math.min(0.60, 0.20 * amt * Math.pow(p, 0.55));
@@ -69,7 +69,7 @@ rep("const RIPPLE_N = 260, DROPLET_N = 220;", "const RIPPLE_N = 300, DROPLET_N =
 rep("""      const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * 15;
       const x = player.x + Math.cos(a) * r, z = player.z + Math.sin(a) * r;
       const wl = Water.at(x, z);""",
-"""      // v1.1.284: радиус 15 -> 24 м
+"""      // v0.1.284: радиус 15 -> 24 м
       const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * 24;
       const x = player.x + Math.cos(a) * r, z = player.z + Math.sin(a) * r;
       const wl = Water.at(x, z);""", 'rip-r')
@@ -89,7 +89,7 @@ rep("""    D.acc += 320 * rate * dt;
       D.vel[i * 3 + 2] = (Math.random() - 0.5) * 0.5;
       D.tt[i] = 0; D.life[i] = 0.30 + Math.random() * 0.25; D.age[i] = 0;
     }""",
-"""    // v1.1.284: радиус 11 -> 19 м, и на каждый удар не одна капля, а 2-3
+"""    // v0.1.284: радиус 11 -> 19 м, и на каждый удар не одна капля, а 2-3
     D.acc += 150 * rate * dt;
     while (D.acc >= 1){
       D.acc -= 1;
@@ -120,7 +120,7 @@ rep("""  for (let k = 0; k < N; k++){
       d[k] = s[k] * Math.cos(t * Math.PI * 0.5) + s[N + k] * Math.sin(t * Math.PI * 0.5);
     } else d[k] = s[k];
   }""",
-"""  // v1.1.284: ГЛАВНАЯ ПРИЧИНА ЩЕЛЧКА НА СТЫКЕ. sin и cos стояли наоборот.
+"""  // v0.1.284: ГЛАВНАЯ ПРИЧИНА ЩЕЛЧКА НА СТЫКЕ. sin и cos стояли наоборот.
   //
   // Было: d[0] = s[0] (cos(0)=1), d[N-1] = s[N-1]. При зацикливании после
   // d[N-1] идёт d[0], то есть стык s[N-1] -> s[0] — РАЗРЫВ сигнала.
@@ -145,7 +145,7 @@ NEW_AMB = r'''function ambientInit(){
   FOOT_BUS = g(1); FOOT_BUS.connect(AC.destination);
 
   // ---- дождь ----
-  // v1.1.284: LFO больше не пишет в тот же AudioParam, что и audioUpdate.
+  // v0.1.284: LFO больше не пишет в тот же AudioParam, что и audioUpdate.
   // Раньше два источника спорили за rainG.gain: setTargetAtTime каждый кадр
   // плюс сигнал LFO — отсюда «дышит и не выключается».
   // Теперь цепочка: слои -> rainG (управляет audioUpdate) -> rainMod (управляет LFO) -> выход.
@@ -201,10 +201,10 @@ s = s.replace(old_amb, NEW_AMB)
 # audioUpdate: линейные рампы + жёсткое глушение
 # ВАЖНО: в 283 между audioUpdate и шагами лежит ещё burst() — его надо сохранить
 _burst = s[s.index("function burst(o){"):s.index("\n}\n", s.index("function burst(o){")) + 3]
-old_upd = s[s.index("function audioUpdate(dt){"):s.index("// v1.1.283: шаги переписаны")]
+old_upd = s[s.index("function audioUpdate(dt){"):s.index("// v0.1.283: шаги переписаны")]
 assert "function burst" in old_upd
-NEW_UPD = r'''// v1.1.283: плавное изменение без «залипания» на нуле.
-// v1.1.284: setTargetAtTime вызывался КАЖДЫЙ КАДР, то есть создавал тысячи
+NEW_UPD = r'''// v0.1.283: плавное изменение без «залипания» на нуле.
+// v0.1.284: setTargetAtTime вызывался КАЖДЫЙ КАДР, то есть создавал тысячи
 // событий в timeline параметра и никогда не доходил до цели. Заменено на
 // linearRampToValueAtTime, и только когда цель реально изменилась.
 // Ниже 2% громкость ставится ровно в 0 — слой физически замолкает.
@@ -250,11 +250,11 @@ function audioUpdate(dt){
 s = s.replace(old_upd, NEW_UPD + _burst)
 
 # версия
-rep("const VERSION = 'v1.1.283';", "const VERSION = 'v1.1.284';", 'ver')
-rep("<title>PS1 City Walker — v1.1.283</title>", "<title>PS1 City Walker — v1.1.284</title>", 'title')
-rep("<h3>PS1 City Explorer — v1.1.283</h3>", "<h3>PS1 City Explorer — v1.1.284</h3>", 'h3')
+rep("const VERSION = 'v0.1.283';", "const VERSION = 'v0.1.284';", 'ver')
+rep("<title>PS1 City Walker — v0.1.283</title>", "<title>PS1 City Walker — v0.1.284</title>", 'title')
+rep("<h3>PS1 City Explorer — v0.1.283</h3>", "<h3>PS1 City Explorer — v0.1.284</h3>", 'h3')
 
-open('/home/user/city_v1.1.284.html', 'w', encoding='utf-8').write(s)
+open('/home/user/city_v0.1.284.html', 'w', encoding='utf-8').write(s)
 print('байт:', len(s.encode()))
 for k, blk in enumerate(re.findall(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", s, flags=re.S)):
     fn = f'/tmp/p284_{k}.js'

@@ -10,9 +10,9 @@ def get(p):
 
 head = get("/git/ref/heads/main")["object"]["sha"]
 tree = get("/git/trees/" + get("/git/commits/" + head)["tree"]["sha"] + "?recursive=1")["tree"]
-blob = [x for x in tree if x["path"] == "releases/city_v1.1.287.html"][0]
+blob = [x for x in tree if x["path"] == "releases/city_v0.1.287.html"][0]
 s = base64.b64decode(get("/git/blobs/" + blob["sha"])["content"]).decode("utf-8")
-open("/home/user/city_v1.1.287.html", "w", encoding="utf-8").write(s)
+open("/home/user/city_v0.1.287.html", "w", encoding="utf-8").write(s)
 print("287 из репо:", len(s.encode()), "байт", head[:10])
 
 def rep(old, new, tag, cnt=1):
@@ -26,7 +26,7 @@ rep("  const o = p < 0.02 ? 0 : 0.30 * Math.pow(p, 0.55);", "  const o = p < 0.0
 
 # 2. дождь: подложка уходит в ноль на малых осадках, редкие щелчки капель
 rep("""  if (pr >= 0.02){
-    // v1.1.285: слабый дождь — больше отдельных капель и меньше глухой подложки
+    // v0.1.285: слабый дождь — больше отдельных капель и меньше глухой подложки
     const pw = Math.min(1, pr);
     setGain(AMB.rain.bed,  'bed',  0.50 + 0.50 * pw, t);
     setGain(AMB.rain.drop, 'drop', 1.80 - 1.20 * pw, t);
@@ -45,7 +45,7 @@ rep("""  if (pr >= 0.02){
   } else AMB.rain.dT = 0;""", "rain-sched")
 rep("bed: { g: rainBed, cur: -1 }, drop: { g: rainDrop, cur: -1 } },",
     "bed: { g: rainBed, cur: -1 }, drop: { g: rainDrop, cur: -1 }, dT: 0 },", "rain-obj")
-rep("function sfxDrop(vol_){", """// v1.1.288: одна капля — короткий низкочастотный щелчок, без шипения.
+rep("function sfxDrop(vol_){", """// v0.1.288: одна капля — короткий низкочастотный щелчок, без шипения.
 function rainClick(v){
   if (!AC || v <= 0.002) return;
   burst({ dur: 0.045, f0: 2200 + Math.random() * 1400, f1: 1000 + Math.random() * 400,
@@ -175,11 +175,11 @@ rep("      </div><!-- /pane-gfx -->", """        <div class="row"><label>Эфф�
           <input type="range" id="s-crtAmt" min="0" max="100" step="5"><span class="val" id="v-crtAmt"></span></div>
       </div><!-- /pane-gfx -->""", "ui-crt")
 
-rep("const VERSION = 'v1.1.287';", "const VERSION = 'v1.1.288';", "ver")
-rep("<title>PS1 City Walker — v1.1.287</title>", "<title>PS1 City Walker — v1.1.288</title>", "title")
-rep("<h3>PS1 City Explorer — v1.1.287</h3>", "<h3>PS1 City Explorer — v1.1.288</h3>", "h3")
+rep("const VERSION = 'v0.1.287';", "const VERSION = 'v0.1.288';", "ver")
+rep("<title>PS1 City Walker — v0.1.287</title>", "<title>PS1 City Walker — v0.1.288</title>", "title")
+rep("<h3>PS1 City Explorer — v0.1.287</h3>", "<h3>PS1 City Explorer — v0.1.288</h3>", "h3")
 
-open("/home/user/city_v1.1.288.html", "w", encoding="utf-8").write(s)
+open("/home/user/city_v0.1.288.html", "w", encoding="utf-8").write(s)
 print("288 собран:", len(s.encode()), "байт")
 for k, blk in enumerate(re.findall(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", s, flags=re.S)):
     fn = f"/tmp/u288_{k}.js"

@@ -1,6 +1,6 @@
 {
-  "source": "v1.1.229: вода выкопана (carve_water), POI 454",
-  "version": "v1.1.229",
+  "source": "v0.1.229: вода выкопана (carve_water), POI 454",
+  "version": "v0.1.229",
   "blocks": {
     "CITY": {
       "bytes": 574570,

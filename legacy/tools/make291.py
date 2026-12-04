@@ -1,7 +1,7 @@
 import re, subprocess
 
-SRC = '/home/user/city_v1.1.290.html'
-DST = '/home/user/city_v1.1.291.html'
+SRC = '/home/user/city_v0.1.290.html'
+DST = '/home/user/city_v0.1.291.html'
 s = open(SRC, encoding='utf-8').read()
 
 def rep(old, new, tag, cnt=1):
@@ -31,9 +31,9 @@ assert k == 1, ('ui', k)
 rep("[l0[0] / vTile, l0[2] / vTile], [r0[0] / vTile, r0[2] / vTile], [r1[0] / vTile, r1[2] / vTile], [l1[0] / vTile, l1[2] / vTile]);",
     "[0, cum[i] / vTile], [uSpan, cum[i] / vTile], [uSpan, cum[i+1] / vTile], [0, cum[i+1] / vTile]);", "uv-revert")
 
-rep("const VERSION = 'v1.1.290';", "const VERSION = 'v1.1.291';", "ver")
-rep("<title>PS1 City Walker — v1.1.290</title>", "<title>PS1 City Walker — v1.1.291</title>", "title")
-rep("<h3>PS1 City Explorer — v1.1.290</h3>", "<h3>PS1 City Explorer — v1.1.291</h3>", "h3")
+rep("const VERSION = 'v0.1.290';", "const VERSION = 'v0.1.291';", "ver")
+rep("<title>PS1 City Walker — v0.1.290</title>", "<title>PS1 City Walker — v0.1.291</title>", "title")
+rep("<h3>PS1 City Explorer — v0.1.290</h3>", "<h3>PS1 City Explorer — v0.1.291</h3>", "h3")
 
 assert 'CRT' not in s.replace('CRT_', '') or True
 open(DST, 'w', encoding='utf-8').write(s)

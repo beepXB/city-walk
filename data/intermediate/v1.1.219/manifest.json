@@ -1,6 +1,6 @@
 {
   "source": "tools/gen_v219.py",
-  "version": "v1.1.219",
+  "version": "v0.1.219",
   "blocks": {
     "CITY": {
       "bytes": 512536,

@@ -1,6 +1,6 @@
 import re, subprocess
 
-s = open('/home/user/city_v1.1.281.html', encoding='utf-8').read()
+s = open('/home/user/city_v0.1.281.html', encoding='utf-8').read()
 
 def rep(old, new, tag, cnt=1):
     global s
@@ -284,11 +284,11 @@ rep("    if (player.onGround) bobT += spd * dt * 1.5;",
 rep("  sky.position.copy(camera.position);", "  updateSplashes(dt);\n  audioUpdate(dt);\n  sky.position.copy(camera.position);", 'frame-calls')
 
 # ===================== ВЕРСИЯ =====================
-rep("const VERSION = 'v1.1.281';", "const VERSION = 'v1.1.282';", 'ver')
-rep("<title>PS1 City Walker — v1.1.281</title>", "<title>PS1 City Walker — v1.1.282</title>", 'title')
-rep("<h3>PS1 City Explorer — v1.1.281</h3>", "<h3>PS1 City Explorer — v1.1.282</h3>", 'h3')
+rep("const VERSION = 'v0.1.281';", "const VERSION = 'v0.1.282';", 'ver')
+rep("<title>PS1 City Walker — v0.1.281</title>", "<title>PS1 City Walker — v0.1.282</title>", 'title')
+rep("<h3>PS1 City Explorer — v0.1.281</h3>", "<h3>PS1 City Explorer — v0.1.282</h3>", 'h3')
 
-open('/home/user/city_v1.1.282.html', 'w', encoding='utf-8').write(s)
+open('/home/user/city_v0.1.282.html', 'w', encoding='utf-8').write(s)
 print('байт:', len(s.encode()))
 for k, blk in enumerate(re.findall(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", s, flags=re.S)):
     fn = f'/tmp/m282_{k}.js'

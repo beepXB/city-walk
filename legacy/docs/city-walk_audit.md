@@ -27,7 +27,7 @@
 | S2 | **Явный список «нельзя трогать без согласования»** (buildWorld, collide, physics, decodeCity, медведи, звук, STYLE_*, paint*, CELL и т.д.). Это защита от регрессий. | DEVLOG §7 |
 | S3 | **Версионирование релизов** — каждый HTML самодостаточен, есть `RELEASES.md` с таблицами (кол-во зданий, дорог, полигонов, вершин по версии). | `RELEASES.md` |
 | S4 | **Документирована обратная проверка ориентации** (N→−Z, E→+X, знак `z = −(y−OY)·10`), с контрольными объектами (ДК Ленина 23, дом 24 60 лет ВЛКСМ и т.д.). Такое обычно теряют первым. | DEVLOG §14 |
-| S5 | **Отслеживаются источники данных и лицензии.** Встроен атрибут OpenStreetMap в HTML (ODbL требует). | `city_v1.1.215.html`, `city_v1.1.216.html` |
+| S5 | **Отслеживаются источники данных и лицензии.** Встроен атрибут OpenStreetMap в HTML (ODbL требует). | `city_v0.1.215.html`, `city_v0.1.216.html` |
 | S6 | **Есть тулинг без сторонних библиотек** (`glb_dump.py` — stdlib-парсер glTF). | `1.0/glb_dump.py` |
 | S7 | **Пайплайн разбит на стадии**: OSM → JSON → HTML, и есть отдельная стадия классификации зданий (`lv_resolve.py`, `gen_city.py`) с приоритетом источников этажности (manual → gkh2 → OSM → оценка). | `tools/lv_resolve.py`, `gen_city.py` |
 | S8 | **Честные планы и «что не делать»** (DEVLOG §«ПЛАНЫ», «ЧТО НЕ БРАТЬ»). | DEVLOG |
@@ -54,8 +54,8 @@
 - `map/game_data/` в x1 и x2 — **разный состав** (`all_features/landuse/poi/roads/water` vs `addresses/buildings/infrastructure/other/railways_transport/vegetation`). Какой из них «правильный» — не задокументировано.
 
 **P4 — ВЫСОКАЯ. Дубли и мусор в релизах.**
-- `CITY_v1.1.204.json` … `CITY_v1.1.208.json` (x2) — **md5 одинаковый** (`ed77f24c…`). То есть пять версий данных совпадают байт в байт. Либо версия не менялась, либо сборка не пересобирала данные.
-- Нет релизов 209–214 в виде HTML (есть только в DEVLOG). Есть `city_v1.1.215.html` (x1) и `city_v1.1.216.html` (x2) — **два разных «последних»** из разных веток.
+- `CITY_v0.1.204.json` … `CITY_v0.1.208.json` (x2) — **md5 одинаковый** (`ed77f24c…`). То есть пять версий данных совпадают байт в байт. Либо версия не менялась, либо сборка не пересобирала данные.
+- Нет релизов 209–214 в виде HTML (есть только в DEVLOG). Есть `city_v0.1.215.html` (x1) и `city_v0.1.216.html` (x2) — **два разных «последних»** из разных веток.
 - DEVLOG упоминает `city_v7_zeleznogorsk.html` (1.85 МБ) как «МОЯ ПРОВАЛЬНАЯ СБОРКА» — в архивах его нет, что правильно, но в `RELEASES.md` его надо явно пометить как «отброшено».
 - Объём: `releases/` ≈ 32 МБ, весь репозиторий 36–42 МБ на каждый архив. Каждая версия HTML (3–5 МБ) — копия почти всего проекта. В git это будет расти линейно и быстро.
 
@@ -100,7 +100,7 @@
 **Фаза 0 — спасение (сделать сегодня):**
 1. Скачать свежий `git clone` с GitHub. Сравнить с архивами (`diff -rq`), понять, что из архивов в репо уже есть, а что нет.
 2. Сохранить **все** `/home/user/*.json` (CITY/TERRAIN/FOREST/spawns/statue/dem_raw.npy/dem_meta.json), если они где-то есть у автора. Если нет — пересобрать из `map.osm` + DEM, зафиксировав хэш.
-3. Зафиксировать текущий «эталон» — выбрать **один** `city_v1.1.216.html` или `215`, пометить тегом `v1.1.216-ref` и написать в `RELEASES.md`, что это базовая точка.
+3. Зафиксировать текущий «эталон» — выбрать **один** `city_v0.1.216.html` или `215`, пометить тегом `v0.1.216-ref` и написать в `RELEASES.md`, что это базовая точка.
 
 **Фаза 1 — гигиена репо (1–2 дня):**
 4. Добавить `.gitignore`:
@@ -115,7 +115,7 @@
    ```
 5. Удалить из git: `.DS_Store`, `__pycache__`, `start` (если не нужен — задокументировать), `city_v6.txt` (дубль).
 6. Перенести HTML-релизы в **GitHub Releases** (артефакты), в git оставить только `CHANGELOG.md`, `RELEASES.md` и манифест `releases.json` с md5/sha256.
-7. Схлопнуть `releases/CITY_v1.1.204…208.json` — оставить один файл с отметкой «данные не менялись в 204–208».
+7. Схлопнуть `releases/CITY_v0.1.204…208.json` — оставить один файл с отметкой «данные не менялись в 204–208».
 8. Объединить два архива в один репо. Дубли `map/game_data` — выбрать один набор, второй описать в `DATA_SOURCES.md`.
 
 **Фаза 2 — воспроизводимость (2–4 дня):**
@@ -203,7 +203,7 @@
    ## Перед работой
    1. git pull
    2. Прочитать DEVLOG.md §7 («не трогать») и RELEASES.md (последняя версия).
-   3. Эталон: tag v1.1.216-ref (или актуальный).
+   3. Эталон: tag v0.1.216-ref (или актуальный).
 
    ## Правила
    - Не трогать: buildWorld, collide, physics, decodeCity, bear*, audio*, STYLE_*, paint*, CELL, ROAD_DEF, CAT_STYLE.
@@ -215,7 +215,7 @@
 
    ## После изменений
    - Обновить RELEASES.md (счётчики), CHANGELOG.md
-   - Commit с префиксом версии: `v1.1.217: ...`
+   - Commit с префиксом версии: `v0.1.217: ...`
    ```
 
 4. **Про GitHub и «нейронка перестала с ним работать».** Проверьте по порядку: (а) не истёк ли токен / PAT у ИИ-инструмента; (б) не переименован ли репозиторий (`city-walk-main` в архиве — это имя ZIP-загрузки с GitHub, т.е. ветка `main`, без `.git`); (в) нет ли конфликта с LFS, если вы что-то перетаскивали. Если нет доступа к push — проще сделать новую ветку `ai/session-XX` и PR, чем править `main`.
@@ -242,7 +242,7 @@ x2 (city-walk-main_02.zip, 47 файлов, ~9 МБ):
   map/        map.osm (10.7 МБ), game_data/*.geojson (6 шт.), siberian-fed-district/*.gpkg (10 шт.), .DS_Store
   start       (2 байта, "1")
   tools/      build_v202/204/206/208.py, gen_city.py, gen_v205/207.py, lv_resolve.py, __pycache__/gen_v205.cpython-313.pyc
-  releases/   CITY 203–208 (204–208 одинаковы), FOREST 205/207, TERRAIN 205/207, spawns_v1.1.204.json, city_v 200–202, 216 (.html)
+  releases/   CITY 203–208 (204–208 одинаковы), FOREST 205/207, TERRAIN 205/207, spawns_v0.1.204.json, city_v 200–202, 216 (.html)
 ```
 
 ## Приложение B. Технический блок (для ИИ/инженеров)
@@ -259,11 +259,11 @@ COORDS:  Web Mercator, units = decimeters, worldScale = cos(56.25deg)=0.55559
 BUILD:   Python 3 (numpy, scipy.ndimage, scipy.spatial.cKDTree, PIL, stdlib xml/json/csv/base64)
          scripts hardcode /home/user/{CITY,TERRAIN,FOREST,spawns,statue}.json and dem_raw.npy
          -> NOT reproducible from repo
-         releases: city_v1.1.200..216.html (3-5 MB each), CITY/TERRAIN/FOREST JSON per version
+         releases: city_v0.1.200..216.html (3-5 MB each), CITY/TERRAIN/FOREST JSON per version
 VCS:     none in archives (no .git). DEVLOG references commit cca548d and DANil Game.rar (absent)
 TESTS:   none. CI: none. Deps file: none. README/LICENSE: none.
 RISK:    single-machine state; no source of truth outside author's home dir
-FIX-0:   git clone + diff; restore/regenerate /home/user/*.json; tag v1.1.216-ref
+FIX-0:   git clone + diff; restore/regenerate /home/user/*.json; tag v0.1.216-ref
 FIX-1:   .gitignore; move HTML to GitHub Releases; config.yaml; Makefile; requirements.txt
 FIX-2:   golden tests (counts from RELEASES.md, control points from DEVLOG §14); CI pytest + Playwright smoke
 FIX-3:   AGENTS.md entry point; ARCHITECTURE/DATA_SOURCES/CHANGELOG; ATTRIBUTION (ODbL, Copernicus, ESA)

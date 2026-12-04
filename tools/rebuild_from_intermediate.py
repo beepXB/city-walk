@@ -10,9 +10,9 @@
 
     # собрать новый релиз
     python3 tools/rebuild_from_intermediate.py \
-        --template releases/city_v1.1.216.html \
-        --data data/intermediate/v1.1.217 \
-        --out releases/city_v1.1.217.html
+        --template releases/city_v0.1.216.html \
+        --data data/intermediate/v0.1.217 \
+        --out releases/city_v0.1.217.html
 
 2026-11-06 11:18 · claude-haiku-5-5
 """
@@ -51,7 +51,7 @@ def check():
     """Собрать 215 и 216 из их же данных и сравнить с оригиналами байт-в-байт."""
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     ok = True
-    for ver in ('v1.1.215', 'v1.1.216', 'v1.1.217', 'v1.1.218', 'v1.1.219', 'v1.1.220', 'v1.1.221', 'v1.1.222', 'v1.1.223', 'v1.1.224', 'v1.1.225', 'v1.1.226', 'v1.1.227', 'v1.1.228', 'v1.1.229', 'v1.1.230', 'v1.1.236'):
+    for ver in ('v0.1.215', 'v0.1.216', 'v0.1.217', 'v0.1.218', 'v0.1.219', 'v0.1.220', 'v0.1.221', 'v0.1.222', 'v0.1.223', 'v0.1.224', 'v0.1.225', 'v0.1.226', 'v0.1.227', 'v0.1.228', 'v0.1.229', 'v0.1.230', 'v0.1.236'):
         src = os.path.join(root, 'releases', 'city_%s.html' % ver)
         data = os.path.join(root, 'data', 'intermediate', ver)
         tmp = '/tmp/rebuild_%s.html' % ver

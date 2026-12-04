@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Собирает city_v1.1.201.html из city_v6.html (движок дословно) + новые данные."""
+"""Собирает city_v0.1.201.html из city_v6.html (движок дословно) + новые данные."""
 import json, os, base64, re
 
 SRC='/tmp/cw2/1.0/city_v6.html'
-OUT='/home/user/build/city_v1.1.201.html'
+OUT='/home/user/build/city_v0.1.201.html'
 html=open(SRC,encoding='utf-8').read()
 CITY=open('/tmp/CITY.json',encoding='utf-8').read()
 SP=json.load(open('/tmp/spawns.json',encoding='utf-8'))
@@ -332,8 +332,8 @@ assert old_url in html
 html = html.replace(old_url, "  modelUrl:    'data:model/gltf-binary;base64," + glb64 + "',")
 
 # заголовок и комментарий
-html = html.replace('<title>PS1 City Walker — v5</title>', '<title>PS1 City Walker — v1.1.201</title>')
-html = html.replace('<h3>PS1 City Explorer — v5</h3>', '<h3>PS1 City Explorer — v1.1.201</h3>')
+html = html.replace('<title>PS1 City Walker — v5</title>', '<title>PS1 City Walker — v0.1.201</title>')
+html = html.replace('<h3>PS1 City Explorer — v5</h3>', '<h3>PS1 City Explorer — v0.1.201</h3>')
 html = html.replace("""Данные города из OSM (full_map_export.json): здания по типам, дороги, площадки, заборы, рельсы, названия.
    Координаты — дециметры в системе модели k26.glb. */""",
 """Данные города из OSM (map/map.osm, bbox 56.2195–56.2718 N, 93.4622–93.5721 E):

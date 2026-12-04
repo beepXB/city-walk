@@ -1,6 +1,6 @@
 import re, subprocess
 
-s = open('/home/user/city_v1.1.285.html', encoding='utf-8').read()
+s = open('/home/user/city_v0.1.285.html', encoding='utf-8').read()
 
 def rep(old, new, tag, cnt=1):
     global s
@@ -24,7 +24,7 @@ rep("    // всплеск при ходьбе по мелководью\n", "",
 rep(", lastPlace = 0, splashT = 0;", ", lastPlace = 0;", 'splashT-decl')
 
 # sfxSplash и sfxLap убираем, на их месте — волновой цикл озера
-cut("function sfxSplash(vol_){", "function sfxDrop(vol_){", """// v1.1.286: накат-удар-откат. Озеро — отдельный ambient-цикл, не реакция на игрока.
+cut("function sfxSplash(vol_){", "function sfxDrop(vol_){", """// v0.1.286: накат-удар-откат. Озеро — отдельный ambient-цикл, не реакция на игрока.
 // Накат: широкий шум через ФНЧ, который растёт и затем падает. Удар: короткий полосовой
 // всплеск в пике. Откат: ещё один проход ФНЧ вниз, тише. Период случайный, от ветра.
 function lakeWave(v){
@@ -77,7 +77,7 @@ rep("""    thud({ dur: 0.11 * sh, att: 0.014,
 # земля: глухой низ, мягкая атака, тихий короткий шорох вместо снежного хруста
 cut("    // земля: прежний «мокрый берег» без изменений — его одобрили",
     "function lakeWave(v){",
-"""    // земля: глухой низ и тихий короткий шорох (v1.1.286)
+"""    // земля: глухой низ и тихий короткий шорох (v0.1.286)
     thud({ dur: 0.14 * sh, att: 0.012,
            lf0: 200 * pv, lf1: 100 * pv, lq: 0.7, lg: 1.0,
            hf0: 1200 * pv, hf1: 700 * pv, hq: 1.2, hg: 0.12,
@@ -116,11 +116,11 @@ rep("        c *= mix(vec3(1.0), uWarm, toward * uWarmAmt * (0.30 + 0.70 * hz));
     "        c *= mix(vec3(1.0), uWarm, toward * uWarmAmt * hz);", 'sky-warm')
 
 # ---------- 6. ВЕРСИЯ ----------
-rep("const VERSION = 'v1.1.285';", "const VERSION = 'v1.1.286';", 'ver')
-rep("<title>PS1 City Walker — v1.1.285</title>", "<title>PS1 City Walker — v1.1.286</title>", 'title')
-rep("<h3>PS1 City Explorer — v1.1.285</h3>", "<h3>PS1 City Explorer — v1.1.286</h3>", 'h3')
+rep("const VERSION = 'v0.1.285';", "const VERSION = 'v0.1.286';", 'ver')
+rep("<title>PS1 City Walker — v0.1.285</title>", "<title>PS1 City Walker — v0.1.286</title>", 'title')
+rep("<h3>PS1 City Explorer — v0.1.285</h3>", "<h3>PS1 City Explorer — v0.1.286</h3>", 'h3')
 
-open('/home/user/city_v1.1.286.html', 'w', encoding='utf-8').write(s)
+open('/home/user/city_v0.1.286.html', 'w', encoding='utf-8').write(s)
 print('байт:', len(s.encode()))
 for w in ("sfxSplash", "sfxLap", "splashT", "volSplash", "lapAcc"):
     print(f'  {w}:', s.count(w))
@@ -131,12 +131,12 @@ for k, blk in enumerate(re.findall(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>"
     r = subprocess.run(['node', '--check', fn], capture_output=True, text=True)
     print('script', k, 'OK' if r.returncode == 0 else 'FAIL ' + r.stderr[:400])
 
-# ---- v1.1.286: пятно на куполе — азимут у зенита ----
-s = open('/home/user/city_v1.1.286.html', encoding='utf-8').read()
+# ---- v0.1.286: пятно на куполе — азимут у зенита ----
+s = open('/home/user/city_v0.1.286.html', encoding='utf-8').read()
 old_a = """        vec3 vh = normalize(vec3(vDir.x, 1e-5, vDir.z));
         vec3 sh = normalize(vec3(uSunDir.x, 1e-5, uSunDir.z));
         float toSun  = max(dot(vh, sh), 0.0);"""
-new_a = """        // v1.1.286: у зенита горизонтальная часть вектора ~0, normalize усиливал
+new_a = """        // v0.1.286: у зенита горизонтальная часть вектора ~0, normalize усиливал
         // шум по азимуту -> сектор у солнца («пятно на темечке»). Теперь азимут
         // берётся только где горизонтальная длина заметна, и плавно гаснет к зениту.
         float hl = length(vDir.xz);
@@ -146,4 +146,4 @@ new_a = """        // v1.1.286: у зенита горизонтальная ч�
         float toSun  = max(dot(vh, sh), 0.0) * horiz;"""
 assert s.count(old_a) == 1
 s = s.replace(old_a, new_a)
-open('/home/user/city_v1.1.286.html', 'w', encoding='utf-8').write(s)
+open('/home/user/city_v0.1.286.html', 'w', encoding='utf-8').write(s)

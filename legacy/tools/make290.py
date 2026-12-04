@@ -1,7 +1,7 @@
 import re, subprocess
 
-SRC = '/home/user/city_v1.1.289.html'
-DST = '/home/user/city_v1.1.290.html'
+SRC = '/home/user/city_v0.1.289.html'
+DST = '/home/user/city_v0.1.290.html'
 s = open(SRC, encoding='utf-8').read()
 
 def rep(old, new, tag, cnt=1):
@@ -178,9 +178,9 @@ rep("      </div><!-- /pane-gfx -->", """        <div class="row"><label>Эфф�
           <input type="range" id="s-crtAmt" min="0" max="100" step="5"><span class="val" id="v-crtAmt"></span></div>
       </div><!-- /pane-gfx -->""", "ui")
 
-rep("const VERSION = 'v1.1.289';", "const VERSION = 'v1.1.290';", "ver")
-rep("<title>PS1 City Walker — v1.1.289</title>", "<title>PS1 City Walker — v1.1.290</title>", "title")
-rep("<h3>PS1 City Explorer — v1.1.289</h3>", "<h3>PS1 City Explorer — v1.1.290</h3>", "h3")
+rep("const VERSION = 'v0.1.289';", "const VERSION = 'v0.1.290';", "ver")
+rep("<title>PS1 City Walker — v0.1.289</title>", "<title>PS1 City Walker — v0.1.290</title>", "title")
+rep("<h3>PS1 City Explorer — v0.1.289</h3>", "<h3>PS1 City Explorer — v0.1.290</h3>", "h3")
 
 open(DST, 'w', encoding='utf-8').write(s)
 print('байт:', len(s.encode()))

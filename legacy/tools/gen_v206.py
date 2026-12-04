@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v1.1.205: сетка 20 м, маски через растр, кластеризация леса."""
+"""v0.1.205: сетка 20 м, маски через растр, кластеризация леса."""
 import xml.etree.ElementTree as ET, json, math, os
 import numpy as np
 from PIL import Image, ImageDraw

@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     br = p.chromium.launch(args=['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
     pg = br.new_page(viewport={'width':400,'height':225})
-    pg.goto('file:///home/user/city_v1.1.283.html', wait_until='load', timeout=240000)
+    pg.goto('file:///home/user/city_v0.1.283.html', wait_until='load', timeout=240000)
     time.sleep(45)
     pg.evaluate("() => document.getElementById('btn-start')?.click()"); time.sleep(2)
     pg.evaluate("() => document.querySelector(\"#menu .pick[data-spawn='lake']\").click()"); time.sleep(6)
