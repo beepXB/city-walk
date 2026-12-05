@@ -16,13 +16,19 @@ import argparse, hashlib, json, os, re, sys
 
 BLOCKS = ('CITY', 'TERRAIN', 'FOREST')
 
+# Нумерация одна: v0.1.<N>. Старые релизы писались как v1.1.<N> — читаем оба,
+# но манифест всегда в каноне v0.1.
+VERSION_RE = r'v(?:0\.1|1\.1)\.(\d+)'
+
+
+def pick_version(text):
+    m = re.search(VERSION_RE, text)
+    return 'v0.1.' + m.group(1) if m else 'unknown'
+
 
 def extract(html_path, out_dir):
     html = open(html_path, encoding='utf-8').read()
-    version = 'unknown'
-    m = re.search(r'v1\.1\.(\d+)', html)
-    if m:
-        version = 'v0.1.' + m.group(1)
+    version = pick_version(html)
 
     os.makedirs(out_dir, exist_ok=True)
     manifest = {'source': os.path.basename(html_path), 'version': version, 'blocks': {}}
@@ -55,8 +61,7 @@ def main():
     a = ap.parse_args()
 
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    m = re.search(r'v1\.1\.(\d+)', os.path.basename(a.html))
-    out = a.out or os.path.join(root, 'data', 'intermediate', 'v0.1.' + (m.group(1) if m else 'x'))
+    out = a.out or os.path.join(root, 'data', 'intermediate', pick_version(os.path.basename(a.html)))
     print('извлекаю', a.html, '->', out)
     extract(a.html, out)
 
