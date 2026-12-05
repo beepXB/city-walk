@@ -53,12 +53,19 @@ def load_gkh():
         idx.setdefault(key, []).append({'lv': lv, 'year': r[2], 'series': r[3]})
     return idx
 
+# v0.1.294: колонки, которые заполняет tools/db_enrich.py (кадастр + жилфонд).
+# lv_resolve их не считает, но обязан протащить через себя, иначе прогон их сотрёт.
+EXTRA = ['year_built','series','condition','rooms','uk','cadastral',
+         'area_house','fund_condition','demolished']
+
 def load_old_manual():
+    """Возвращает старое содержимое строк: manual_levels/comment + колонки db_enrich."""
     if not os.path.exists(OLD): return {}
+    keep = ['manual_levels', 'comment'] + EXTRA
     out = {}
     with open(OLD, encoding='utf-8') as f:
         for r in csv.DictReader(f):
-            out[r['osm_id']] = {k: r.get(k, '') for k in ('manual_levels', 'comment')}
+            out[r['osm_id']] = {k: r.get(k, '') for k in keep}
     return out
 
 def main():
@@ -131,6 +138,8 @@ def main():
                 final = DEFAULT_LV.get(cat, 2); src = 'оценка'
         man = manual.get(r['osm_id'], {})
         r['manual_levels'] = man.get('manual_levels', '')
+        for _k in EXTRA:
+            r[_k] = man.get(_k, '')
         # v0.1.220: если ручного комментария нет — берём note/description из OSM (ставится в JOSM)
         r['comment'] = man.get('comment', '') or r.get('osm_note', '')
         if r['manual_levels']:
@@ -141,7 +150,8 @@ def main():
         counts[src] = counts.get(src, 0) + 1
 
     cols = ['osm_type','osm_id','lat','lon','area_m2','building','cat','name','street','housenumber',
-            'osm_levels','gkh_levels','final_levels','lv_src','manual_levels','osm_note','comment']
+            'osm_levels','gkh_levels','final_levels','lv_src'] + EXTRA + \
+           ['manual_levels','osm_note','comment']
     with open(OUT, 'w', encoding='utf-8', newline='') as f:
         w = csv.DictWriter(f, fieldnames=cols, extrasaction='ignore')
         w.writeheader(); w.writerows(rows)
